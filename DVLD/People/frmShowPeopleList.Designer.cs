@@ -279,6 +279,7 @@
             this.Name = "frmShowPeopleList";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Manage People";
+            this.Load += new System.EventHandler(this.frmShowPeopleList_Load_1);
             ((System.ComponentModel.ISupportInitialize)(this.dgvPeople)).EndInit();
             this.cmsPeople.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pbPersonImage)).EndInit();
