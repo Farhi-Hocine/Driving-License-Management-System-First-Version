@@ -26,5 +26,10 @@ namespace DVLD.People
         {
 
         }
+
+        private void frmShowPeopleList_Load_1(object sender, EventArgs e)
+        {
+            MessageBox.Show("This is a test message.");
+        }
     }
 }
