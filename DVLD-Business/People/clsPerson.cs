@@ -1,16 +1,13 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using DVLD_DataAccess.People;
 
 namespace DVLD_Business.People
 {
     internal class clsPerson
     {
 
-        public  int PersonId { get; set; }
-        public  int NationalNo { get; set; }
+        public int PersonId { get; set; }
+        public int NationalNo { get; set; }
         public string FirstName { set; get; }
         public string SecondName { set; get; }
         public string ThirdName { set; get; }
@@ -40,7 +37,45 @@ namespace DVLD_Business.People
             CountryID = -1;
         }
 
+        //Parameterized Constructor
+        public clsPerson(int personId, int nationalNo, string firstName, string secondName, string thirdName, string lastName, string email, string phone, string address, DateTime dateOfBirth, string imagePath, int countryID)
+        {
+            PersonId = personId;
+            NationalNo = nationalNo;
+            FirstName = firstName;
+            SecondName = secondName;
+            ThirdName = thirdName;
+            LastName = lastName;
+            Email = email;
+            Phone = phone;
+            Address = address;
+            DateOfBirth = dateOfBirth;
+            ImagePath = imagePath;
+            CountryID = countryID;
+        }
+        public static clsPerson Find(int ID)
+        {
+            int nationalNo = -1;
+            string firstName = "";
+            string secondName = "";
+            string thirdName = "";
+            string lastName = "";
+            string email = "";
+            string phone = "";
+            string address = "";
+            DateTime dateOfBirth = DateTime.Now;
+            string imagePath = "";
+            int countryID = -1;
 
+            if (PersonDataAccess.GetPersonById(ID,ref nationalNo,ref firstName,ref secondName,ref thirdName,ref lastName,
+                ref email,ref phone,ref address,ref dateOfBirth,ref countryID,ref imagePath))
+            {
+                return new clsPerson(ID, nationalNo, firstName, secondName, thirdName, lastName,
+                    email, phone, address, dateOfBirth, imagePath, countryID);
+            }
+            return null;
+
+        }
 
     }
 }
