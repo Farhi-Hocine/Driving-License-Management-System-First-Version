@@ -49,6 +49,17 @@
             this.btnClose = new System.Windows.Forms.Button();
             this.btnAddPerson = new System.Windows.Forms.Button();
             this.pbPersonImage = new System.Windows.Forms.PictureBox();
+            this.colPersonID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colNationalNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colFirstName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colSecondName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colThirdName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colLastName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colGendor = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colDateOfBirth = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colNationality = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colPhone = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colEmail = new System.Windows.Forms.DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)(this.dgvPeople)).BeginInit();
             this.cmsPeople.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbPersonImage)).BeginInit();
@@ -61,6 +72,18 @@
             this.dgvPeople.AllowUserToResizeRows = false;
             this.dgvPeople.BackgroundColor = System.Drawing.Color.White;
             this.dgvPeople.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvPeople.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.colPersonID,
+            this.colNationalNo,
+            this.colFirstName,
+            this.colSecondName,
+            this.colThirdName,
+            this.colLastName,
+            this.colGendor,
+            this.colDateOfBirth,
+            this.colNationality,
+            this.colPhone,
+            this.colEmail});
             this.dgvPeople.ContextMenuStrip = this.cmsPeople;
             this.dgvPeople.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically;
             this.dgvPeople.Location = new System.Drawing.Point(12, 291);
@@ -255,6 +278,94 @@
             this.pbPersonImage.TabIndex = 86;
             this.pbPersonImage.TabStop = false;
             // 
+            // colPersonID
+            // 
+            this.colPersonID.HeaderText = "Person ID";
+            this.colPersonID.MinimumWidth = 8;
+            this.colPersonID.Name = "colPersonID";
+            this.colPersonID.ReadOnly = true;
+            this.colPersonID.Width = 150;
+            // 
+            // colNationalNo
+            // 
+            this.colNationalNo.HeaderText = "National No";
+            this.colNationalNo.MinimumWidth = 8;
+            this.colNationalNo.Name = "colNationalNo";
+            this.colNationalNo.ReadOnly = true;
+            this.colNationalNo.Width = 150;
+            // 
+            // colFirstName
+            // 
+            this.colFirstName.HeaderText = "First Name";
+            this.colFirstName.MinimumWidth = 8;
+            this.colFirstName.Name = "colFirstName";
+            this.colFirstName.ReadOnly = true;
+            this.colFirstName.Width = 150;
+            // 
+            // colSecondName
+            // 
+            this.colSecondName.HeaderText = "Second Name";
+            this.colSecondName.MinimumWidth = 8;
+            this.colSecondName.Name = "colSecondName";
+            this.colSecondName.ReadOnly = true;
+            this.colSecondName.Width = 150;
+            // 
+            // colThirdName
+            // 
+            this.colThirdName.HeaderText = "Third Name";
+            this.colThirdName.MinimumWidth = 8;
+            this.colThirdName.Name = "colThirdName";
+            this.colThirdName.ReadOnly = true;
+            this.colThirdName.Width = 150;
+            // 
+            // colLastName
+            // 
+            this.colLastName.HeaderText = "Last Name";
+            this.colLastName.MinimumWidth = 8;
+            this.colLastName.Name = "colLastName";
+            this.colLastName.ReadOnly = true;
+            this.colLastName.Width = 150;
+            // 
+            // colGendor
+            // 
+            this.colGendor.HeaderText = "Gendor";
+            this.colGendor.MinimumWidth = 8;
+            this.colGendor.Name = "colGendor";
+            this.colGendor.ReadOnly = true;
+            this.colGendor.Width = 150;
+            // 
+            // colDateOfBirth
+            // 
+            this.colDateOfBirth.HeaderText = "Date of Birth";
+            this.colDateOfBirth.MinimumWidth = 8;
+            this.colDateOfBirth.Name = "colDateOfBirth";
+            this.colDateOfBirth.ReadOnly = true;
+            this.colDateOfBirth.Width = 150;
+            // 
+            // colNationality
+            // 
+            this.colNationality.HeaderText = "Nationality";
+            this.colNationality.MinimumWidth = 8;
+            this.colNationality.Name = "colNationality";
+            this.colNationality.ReadOnly = true;
+            this.colNationality.Width = 150;
+            // 
+            // colPhone
+            // 
+            this.colPhone.HeaderText = "Phone";
+            this.colPhone.MinimumWidth = 8;
+            this.colPhone.Name = "colPhone";
+            this.colPhone.ReadOnly = true;
+            this.colPhone.Width = 150;
+            // 
+            // colEmail
+            // 
+            this.colEmail.HeaderText = "Email";
+            this.colEmail.MinimumWidth = 8;
+            this.colEmail.Name = "colEmail";
+            this.colEmail.ReadOnly = true;
+            this.colEmail.Width = 150;
+            // 
             // frmShowPeopleList
             // 
             this.AcceptButton = this.btnAddPerson;
@@ -262,7 +373,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
             this.CancelButton = this.btnClose;
-            this.ClientSize = new System.Drawing.Size(1520, 740);
+            this.ClientSize = new System.Drawing.Size(1504, 730);
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.btnAddPerson);
             this.Controls.Add(this.lblTitle);
@@ -309,5 +420,16 @@
         private System.Windows.Forms.Label lblTitle;
         private System.Windows.Forms.Button btnAddPerson;
         private System.Windows.Forms.Button btnClose;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colPersonID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colNationalNo;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colFirstName;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colSecondName;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colThirdName;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colLastName;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colGendor;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colDateOfBirth;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colNationality;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colPhone;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colEmail;
     }
 }
