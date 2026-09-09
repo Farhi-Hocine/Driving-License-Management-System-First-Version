@@ -18,7 +18,7 @@ namespace DVLD
 
         private void pictureBox1_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("This is a test message.");
+
         }
 
         private void peopleToolStripMenuItem_Click(object sender, EventArgs e)
