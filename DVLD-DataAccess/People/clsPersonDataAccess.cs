@@ -1,13 +1,15 @@
 ﻿using System;
+using System.Data;
 using System.Data.SqlClient;
 using System.Net;
+using System.Net.Http.Headers;
 using System.Security.Policy;
 
 namespace DVLD_DataAccess.People
 {
     public class clsPersonDataAccess
     {
-        public static bool GetPersonById(int ID,ref string NationalNo,ref string FirstName,ref string SecondName,
+        public static bool GetPersonById(int ID, ref string NationalNo, ref string FirstName, ref string SecondName,
             ref string ThirdName,
             ref string LastName,
             ref string Email,
@@ -67,6 +69,41 @@ namespace DVLD_DataAccess.People
 
             return isFound;
 
+        }
+
+        public static DataTable GetAllPeople()
+        {
+            DataTable dt = new DataTable();
+            SqlConnection connection = new SqlConnection(DVLD_DataAccess.clsDataAccessSettings.ConnectionString);
+
+            string query = @"select * from People;";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            try
+            {
+                connection.Open();
+
+                SqlDataReader reader = command.ExecuteReader();
+
+                if (reader.HasRows)
+
+                {
+                    dt.Load(reader);
+                }
+
+                reader.Close();
+            }
+            catch (Exception ex)
+            {
+                dt = null;
+            }
+            finally
+            {
+                connection.Close();
+
+            }
+            return dt;
         }
     }
 }
