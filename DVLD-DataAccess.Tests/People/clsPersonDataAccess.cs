@@ -1,5 +1,6 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using DVLD_DataAccess.People;
+using System.Data;
 
 namespace DVLD_DataAccess.Tests.People
 {
@@ -41,6 +42,47 @@ namespace DVLD_DataAccess.Tests.People
 
             // Assert
             Assert.IsTrue(result);
+        }
+
+        [TestMethod]
+        public void GetAllPeople_ResultIsNotNull()
+        {
+            // Arrange
+            
+            // Act
+
+            DataTable dt = DVLD_DataAccess.People.clsPersonDataAccess.GetAllPeople();
+
+            // Assert
+            Assert.IsNotNull(dt);
+        }
+
+        [TestMethod]
+        public void GetAllPeople_HasRows()
+        {
+            // Arrange
+            
+            // Act
+
+            DataTable dt = DVLD_DataAccess.People.clsPersonDataAccess.GetAllPeople();
+
+            // Assert
+            Assert.IsTrue(dt.Rows.Count >0);
+        }
+
+        [TestMethod]
+        public void GetAllPeople_ContainsExpectedColumns()
+        {
+            // Act
+            DataTable dt = DVLD_DataAccess.People.clsPersonDataAccess.GetAllPeople();
+
+            // Assert
+            Assert.IsTrue(dt.Columns.Contains("PersonID"));
+            Assert.IsTrue(dt.Columns.Contains("NationalNo"));
+            Assert.IsTrue(dt.Columns.Contains("FirstName"));
+            Assert.IsTrue(dt.Columns.Contains("SecondName"));
+            Assert.IsTrue(dt.Columns.Contains("ThirdName"));
+            Assert.IsTrue(dt.Columns.Contains("LastName"));
         }
     }
 }
