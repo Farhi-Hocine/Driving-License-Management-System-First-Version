@@ -3,11 +3,11 @@ using DVLD_DataAccess.People;
 
 namespace DVLD_Business.People
 {
-    internal class clsPerson
+    public class clsPerson
     {
 
         public int PersonId { get; set; }
-        public int NationalNo { get; set; }
+        public string NationalNo { get; set; }
         public string FirstName { set; get; }
         public string SecondName { set; get; }
         public string ThirdName { set; get; }
@@ -24,7 +24,7 @@ namespace DVLD_Business.People
         public clsPerson()
         {
             PersonId = -1;
-            NationalNo = -1;
+            NationalNo ="";
             FirstName = string.Empty;
             SecondName = string.Empty;
             ThirdName = string.Empty;
@@ -38,7 +38,7 @@ namespace DVLD_Business.People
         }
 
         //Parameterized Constructor
-        public clsPerson(int personId, int nationalNo, string firstName, string secondName, string thirdName, string lastName, string email, string phone, string address, DateTime dateOfBirth, string imagePath, int countryID)
+        public clsPerson(int personId, string nationalNo, string firstName, string secondName, string thirdName, string lastName, string email, string phone, string address, DateTime dateOfBirth, string imagePath, int countryID)
         {
             PersonId = personId;
             NationalNo = nationalNo;
@@ -55,7 +55,7 @@ namespace DVLD_Business.People
         }
         public static clsPerson Find(int ID)
         {
-            int nationalNo = -1;
+            string nationalNo = "";
             string firstName = "";
             string secondName = "";
             string thirdName = "";
@@ -67,7 +67,7 @@ namespace DVLD_Business.People
             string imagePath = "";
             int countryID = -1;
 
-            if (PersonDataAccess.GetPersonById(ID,ref nationalNo,ref firstName,ref secondName,ref thirdName,ref lastName,
+            if (clsPersonDataAccess.GetPersonById(ID,ref nationalNo,ref firstName,ref secondName,ref thirdName,ref lastName,
                 ref email,ref phone,ref address,ref dateOfBirth,ref countryID,ref imagePath))
             {
                 return new clsPerson(ID, nationalNo, firstName, secondName, thirdName, lastName,
