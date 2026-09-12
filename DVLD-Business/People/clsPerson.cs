@@ -82,6 +82,12 @@ namespace DVLD_Business.People
         {
             return clsPersonDataAccess.GetAllPeople();
         }
+        public static string[] GetColumnsNameFromPeopleTable()
+        {
+            return clsPersonDataAccess.GetColumnsNameFromPeopleTable();
+        }
+
+
 
     }
 }

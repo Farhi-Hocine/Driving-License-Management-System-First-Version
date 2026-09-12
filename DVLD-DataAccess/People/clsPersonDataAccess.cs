@@ -102,5 +102,54 @@ namespace DVLD_DataAccess.People
             }
             return dt;
         }
+
+        public static string[] GetColumnsNameFromPeopleTable()
+        {
+        
+            string[] columnNames = new string[13];
+            SqlConnection connection = new SqlConnection(DVLD_DataAccess.clsDataAccessSettings.ConnectionString);
+
+            string query = @"SELECT COLUMN_NAME
+                                    FROM INFORMATION_SCHEMA.COLUMNS
+                                    WHERE TABLE_SCHEMA = 'dbo'
+                                      AND TABLE_NAME = 'People'
+                                      AND COLUMN_NAME NOT IN (
+                                          'ImagePath',
+                                          'NationalityCountryID',
+                                          'DateOfBirth'
+                                      )
+                                    ORDER BY ORDINAL_POSITION;";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            try
+            {
+                connection.Open();
+
+                SqlDataReader reader = command.ExecuteReader();
+
+                int i = 1;
+                columnNames[0] = "None";
+                while (reader.Read())
+                {
+                    columnNames[i] = (string)reader["COLUMN_NAME"];
+                    i++;
+                }
+
+                reader.Close();
+            }
+            catch (Exception ex)
+            {
+                columnNames = null;
+            }
+            finally
+            {
+                connection.Close();
+
+            }
+            return columnNames;
+        }
+
+
     }
 }
