@@ -1,9 +1,6 @@
 ﻿using System;
 using System.Data;
 using System.Data.SqlClient;
-using System.Net;
-using System.Net.Http.Headers;
-using System.Security.Policy;
 
 namespace DVLD_DataAccess.People
 {

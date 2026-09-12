@@ -1,6 +1,6 @@
-﻿using System;
+﻿using DVLD.People;
+using System;
 using System.Windows.Forms;
-using DVLD.People;
 
 namespace DVLD
 {

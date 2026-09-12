@@ -1,6 +1,4 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using DVLD_DataAccess.People;
-using System.Data;
+﻿using System.Data;
 
 namespace DVLD_DataAccess.Tests.People
 {
@@ -48,7 +46,7 @@ namespace DVLD_DataAccess.Tests.People
         public void GetAllPeople_ResultIsNotNull()
         {
             // Arrange
-            
+
             // Act
 
             DataTable dt = DVLD_DataAccess.People.clsPersonDataAccess.GetAllPeople();
@@ -61,13 +59,13 @@ namespace DVLD_DataAccess.Tests.People
         public void GetAllPeople_HasRows()
         {
             // Arrange
-            
+
             // Act
 
             DataTable dt = DVLD_DataAccess.People.clsPersonDataAccess.GetAllPeople();
 
             // Assert
-            Assert.IsTrue(dt.Rows.Count >0);
+            Assert.IsTrue(dt.Rows.Count > 0);
         }
 
         [TestMethod]
