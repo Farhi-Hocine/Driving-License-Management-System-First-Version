@@ -1,5 +1,7 @@
-﻿using System;
+﻿using DVLD_Business.People;
+using System;
 using System.Windows.Forms;
+
 
 namespace DVLD.People
 {
@@ -8,6 +10,8 @@ namespace DVLD.People
         public frmShowPeopleList()
         {
             InitializeComponent();
+            dgvPeople.DataSource = clsPerson.GetAllPeople();
+
         }
 
         private void frmShowPeopleList_Load(object sender, EventArgs e)
@@ -15,10 +19,6 @@ namespace DVLD.People
 
         }
 
-        private void dgvPeople_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-
-        }
 
         private void frmShowPeopleList_Load_1(object sender, EventArgs e)
         {

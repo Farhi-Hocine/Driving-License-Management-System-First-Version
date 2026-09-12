@@ -1,5 +1,6 @@
-﻿using System;
-using DVLD_DataAccess.People;
+﻿using DVLD_DataAccess.People;
+using System;
+using System.Data;
 
 namespace DVLD_Business.People
 {
@@ -24,7 +25,7 @@ namespace DVLD_Business.People
         public clsPerson()
         {
             PersonId = -1;
-            NationalNo ="";
+            NationalNo = "";
             FirstName = string.Empty;
             SecondName = string.Empty;
             ThirdName = string.Empty;
@@ -67,14 +68,19 @@ namespace DVLD_Business.People
             string imagePath = "";
             int countryID = -1;
 
-            if (clsPersonDataAccess.GetPersonById(ID,ref nationalNo,ref firstName,ref secondName,ref thirdName,ref lastName,
-                ref email,ref phone,ref address,ref dateOfBirth,ref countryID,ref imagePath))
+            if (clsPersonDataAccess.GetPersonById(ID, ref nationalNo, ref firstName, ref secondName, ref thirdName, ref lastName,
+                ref email, ref phone, ref address, ref dateOfBirth, ref countryID, ref imagePath))
             {
                 return new clsPerson(ID, nationalNo, firstName, secondName, thirdName, lastName,
                     email, phone, address, dateOfBirth, imagePath, countryID);
             }
             return null;
 
+        }
+
+        public static DataTable GetAllPeople()
+        {
+            return clsPersonDataAccess.GetAllPeople();
         }
 
     }
