@@ -128,7 +128,8 @@ namespace DVLD_DataAccess.People
 
                 SqlDataReader reader = command.ExecuteReader();
 
-                int i = 0;
+                int i = 1;
+                columnNames[0] = "None";
                 while (reader.Read())
                 {
                     columnNames[i] = (string)reader["COLUMN_NAME"];
