@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Data;
 using DVLD_DataAccess.People;
 
 namespace DVLD_Business.People
@@ -75,6 +76,11 @@ namespace DVLD_Business.People
             }
             return null;
 
+        }
+
+        public static DataTable GetAllPeople()
+        {
+            return clsPersonDataAccess.GetAllPeople();
         }
 
     }
