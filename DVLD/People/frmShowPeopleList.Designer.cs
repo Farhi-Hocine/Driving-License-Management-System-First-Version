@@ -81,6 +81,7 @@
             this.dgvPeople.Size = new System.Drawing.Size(1484, 371);
             this.dgvPeople.TabIndex = 0;
             this.dgvPeople.TabStop = false;
+            this.dgvPeople.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvPeople_CellContentClick);
             // 
             // cmsPeople
             // 
@@ -172,22 +173,11 @@
             // 
             this.cbFilterBy.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbFilterBy.FormattingEnabled = true;
-            this.cbFilterBy.Items.AddRange(new object[] {
-            "None",
-            "Person ID",
-            "National No.",
-            "First Name",
-            "Second Name",
-            "Third Name",
-            "Last Name",
-            "Nationality",
-            "Gendor",
-            "Phone",
-            "Email"});
             this.cbFilterBy.Location = new System.Drawing.Point(90, 252);
             this.cbFilterBy.Name = "cbFilterBy";
             this.cbFilterBy.Size = new System.Drawing.Size(210, 37);
             this.cbFilterBy.TabIndex = 7;
+            this.cbFilterBy.SelectedIndexChanged += new System.EventHandler(this.cbFilterBy_SelectedIndexChanged);
             // 
             // label2
             // 

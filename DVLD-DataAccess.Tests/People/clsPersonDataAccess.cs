@@ -1,5 +1,6 @@
 ﻿using System.Data;
 
+
 namespace DVLD_DataAccess.Tests.People
 {
     [TestClass]
@@ -82,5 +83,17 @@ namespace DVLD_DataAccess.Tests.People
             Assert.IsTrue(dt.Columns.Contains("ThirdName"));
             Assert.IsTrue(dt.Columns.Contains("LastName"));
         }
+
+        [TestMethod]
+        public void GetColumnsNameFromPeopleTable_IsNotEmpty()
+        {
+            // Act
+            string[] arr = DVLD_DataAccess.People.clsPersonDataAccess.GetColumnsNameFromPeopleTable();
+
+            // Assert
+            Assert.IsTrue(arr.Length > 0);
+
+        }
+
     }
 }

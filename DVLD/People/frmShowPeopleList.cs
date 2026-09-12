@@ -11,6 +11,7 @@ namespace DVLD.People
         {
             InitializeComponent();
             dgvPeople.DataSource = clsPerson.GetAllPeople();
+            cbFilterBy.DataSource = clsPerson.GetColumnsNameFromPeopleTable();
 
         }
 
@@ -21,6 +22,16 @@ namespace DVLD.People
 
 
         private void frmShowPeopleList_Load_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void dgvPeople_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void cbFilterBy_SelectedIndexChanged(object sender, EventArgs e)
         {
 
         }
