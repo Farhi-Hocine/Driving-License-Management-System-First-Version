@@ -19,7 +19,7 @@ namespace DVLD.People
 
             _LoadDgvPeopleWithData();
             _SetUpCbFilterOptions();
-
+            lblRecordsCount.Text = peopleData.Rows.Count.ToString();
         }
 
         private void _LoadDgvPeopleWithData()
@@ -102,6 +102,17 @@ namespace DVLD.People
                     e.Handled = true;
                 }
             }
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnAddPerson_Click(object sender, EventArgs e)
+        {
+            frmAddUpdatePerson frm = new frmAddUpdatePerson();
+            frm.ShowDialog();
         }
     }
 }
