@@ -16,6 +16,14 @@ namespace DVLD.People
         public frmAddUpdatePerson()
         {
             InitializeComponent();
+            InitializeDtpOfBirth();
+           
+        }
+
+        private void InitializeDtpOfBirth()
+        {
+            dtpDateOfBirth.MaxDate = DateTime.Now.AddYears(-18);
+            dtpDateOfBirth.Value = dtpDateOfBirth.MaxDate;
         }
 
         private void txtNationalNoValidation()
@@ -35,5 +43,7 @@ namespace DVLD.People
         {
             txtNationalNoValidation();
         }
+
+
     }
 }
