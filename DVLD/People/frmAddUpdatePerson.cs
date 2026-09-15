@@ -56,5 +56,31 @@ namespace DVLD.People
             if (rbFemale.Checked)
                 pbPersonImage.Image = Properties.Resources.Female_512;
         }
+
+        private void txtEmail_Leave(object sender, EventArgs e)
+        {
+            if (!IsValidEmail())
+                ShowEmailError();
+            else
+                ClearEmailError();
+
+        }
+
+        private void ClearEmailError()
+        {
+            errorProvider1.Clear();
+        }
+
+        private void ShowEmailError()
+        {
+            errorProvider1.SetError(txtEmail, "Email not valid");
+            txtEmail.Focus();
+        }
+
+        private bool IsValidEmail()
+        {
+            return (txtEmail.Text == string.Empty) || txtEmail.Text.Contains("@gmail.com");
+
+        }
     }
 }
