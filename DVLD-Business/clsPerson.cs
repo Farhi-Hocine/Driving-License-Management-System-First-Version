@@ -87,6 +87,10 @@ namespace DVLD_Business.People
             return clsPersonDataAccess.GetColumnsNameFromPeopleTable();
         }
 
+        public static bool IsPersonExists(string nationalNo)
+        {
+            return clsPersonDataAccess.IsPersonExists(nationalNo);
+        }
 
 
     }
