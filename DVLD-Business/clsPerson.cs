@@ -92,6 +92,16 @@ namespace DVLD_Business.People
             return clsPersonDataAccess.IsPersonExists(nationalNo);
         }
 
+        public static string[] GetAllCountries()
+        {
+            return clsPersonDataAccess.GetAllCountries();
+        }
+        public static DataTable GetCountries()
+        {
+            return clsPersonDataAccess.GetCountries();
+        }
+
+
 
     }
 }

@@ -1,7 +1,7 @@
 ﻿using System.Data;
 
 
-namespace DVLD_DataAccess.Tests.People
+namespace DVLD_DataAccess.Tests
 {
     [TestClass]
     public sealed class clsPersonDataAccess
@@ -25,7 +25,7 @@ namespace DVLD_DataAccess.Tests.People
             string imagePath = "";
 
             // Act
-            bool result = DVLD_DataAccess.People.clsPersonDataAccess.GetPersonById(
+            bool result = People.clsPersonDataAccess.GetPersonById(
                 personID,
                 ref nationalNo,
                 ref firstName,
@@ -50,7 +50,7 @@ namespace DVLD_DataAccess.Tests.People
 
             // Act
 
-            DataTable dt = DVLD_DataAccess.People.clsPersonDataAccess.GetAllPeople();
+            DataTable dt = People.clsPersonDataAccess.GetAllPeople();
 
             // Assert
             Assert.IsNotNull(dt);
@@ -63,7 +63,7 @@ namespace DVLD_DataAccess.Tests.People
 
             // Act
 
-            DataTable dt = DVLD_DataAccess.People.clsPersonDataAccess.GetAllPeople();
+            DataTable dt = People.clsPersonDataAccess.GetAllPeople();
 
             // Assert
             Assert.IsTrue(dt.Rows.Count > 0);
@@ -73,7 +73,7 @@ namespace DVLD_DataAccess.Tests.People
         public void GetAllPeople_ContainsExpectedColumns()
         {
             // Act
-            DataTable dt = DVLD_DataAccess.People.clsPersonDataAccess.GetAllPeople();
+            DataTable dt = People.clsPersonDataAccess.GetAllPeople();
 
             // Assert
             Assert.IsTrue(dt.Columns.Contains("PersonID"));
@@ -88,7 +88,7 @@ namespace DVLD_DataAccess.Tests.People
         public void GetColumnsNameFromPeopleTable_IsNotEmpty()
         {
             // Act
-            string[] arr = DVLD_DataAccess.People.clsPersonDataAccess.GetColumnsNameFromPeopleTable();
+            string[] arr = People.clsPersonDataAccess.GetColumnsNameFromPeopleTable();
 
             // Assert
             Assert.IsTrue(arr.Length > 0);
@@ -100,7 +100,7 @@ namespace DVLD_DataAccess.Tests.People
         {
             string NatationalNo = "n4";
             // Act
-            bool Exist = DVLD_DataAccess.People.clsPersonDataAccess.IsPersonExists(NatationalNo);
+            bool Exist = People.clsPersonDataAccess.IsPersonExists(NatationalNo);
             // Assert
             Assert.IsTrue(Exist);
 
@@ -111,9 +111,20 @@ namespace DVLD_DataAccess.Tests.People
         {
             string NatationalNo = "N";
             // Act
-            bool Exist = DVLD_DataAccess.People.clsPersonDataAccess.IsPersonExists(NatationalNo);
+            bool Exist = People.clsPersonDataAccess.IsPersonExists(NatationalNo);
             // Assert
             Assert.IsFalse(Exist);
+
+        }
+
+        [TestMethod]
+        public void GetAllCountries_ShouldNotBeEmpty()
+        {
+            // Act
+            string[] Countries = People.clsPersonDataAccess.GetAllCountries();
+            // Assert
+            Assert.IsNotNull(Countries);
+            Assert.IsTrue(Countries.Count() >0);
 
         }
 

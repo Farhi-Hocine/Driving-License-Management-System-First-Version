@@ -16,6 +16,26 @@ namespace DVLD.People
         public frmAddUpdatePerson()
         {
             InitializeComponent();
+            InitializeDtpOfBirth();
+            InitializeCbCountries();
+
+
+        }
+
+        private void InitializeCbCountries()
+        {
+            DataTable Countries = clsPerson.GetCountries();
+            cbCountry.DataSource = Countries;
+            cbCountry.DisplayMember = "CountryName";
+            cbCountry.ValueMember = "CountryID";
+            cbCountry.SelectedValue = 3;
+            
+        }
+
+        private void InitializeDtpOfBirth()
+        {
+            dtpDateOfBirth.MaxDate = DateTime.Now.AddYears(-18);
+            dtpDateOfBirth.Value = dtpDateOfBirth.MaxDate;
         }
 
         private void txtNationalNoValidation()
@@ -34,6 +54,45 @@ namespace DVLD.People
         private void txtNationalNo_Leave(object sender, EventArgs e)
         {
             txtNationalNoValidation();
+        }
+
+        private void rbMale_CheckedChanged(object sender, EventArgs e)
+        {
+            if (rbMale.Checked)
+                pbPersonImage.Image = Properties.Resources.Male_512;
+
+        }
+
+        private void rbFemale_CheckedChanged(object sender, EventArgs e)
+        {
+            if (rbFemale.Checked)
+                pbPersonImage.Image = Properties.Resources.Female_512;
+        }
+
+        private void txtEmail_Leave(object sender, EventArgs e)
+        {
+            if (!IsValidEmail())
+                ShowEmailError();
+            else
+                ClearEmailError();
+
+        }
+
+        private void ClearEmailError()
+        {
+            errorProvider1.Clear();
+        }
+
+        private void ShowEmailError()
+        {
+            errorProvider1.SetError(txtEmail, "Email not valid");
+            txtEmail.Focus();
+        }
+
+        private bool IsValidEmail()
+        {
+            return (txtEmail.Text == string.Empty) || txtEmail.Text.Contains("@gmail.com");
+
         }
     }
 }
