@@ -17,7 +17,7 @@ namespace DVLD.People
         {
             InitializeComponent();
             InitializeDtpOfBirth();
-           
+
         }
 
         private void InitializeDtpOfBirth()
@@ -44,6 +44,17 @@ namespace DVLD.People
             txtNationalNoValidation();
         }
 
+        private void rbMale_CheckedChanged(object sender, EventArgs e)
+        {
+            if (rbMale.Checked)
+                pbPersonImage.Image = Properties.Resources.Male_512;
 
+        }
+
+        private void rbFemale_CheckedChanged(object sender, EventArgs e)
+        {
+            if (rbFemale.Checked)
+                pbPersonImage.Image = Properties.Resources.Female_512;
+        }
     }
 }
