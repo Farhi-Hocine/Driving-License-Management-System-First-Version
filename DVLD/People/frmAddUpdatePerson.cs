@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DVLD_Business.People;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -15,6 +16,24 @@ namespace DVLD.People
         public frmAddUpdatePerson()
         {
             InitializeComponent();
+        }
+
+        private void txtNationalNoValidation()
+        {
+            if (clsPerson.IsPersonExists(txtNationalNo.Text))
+            {
+                errorProvider1.SetError(txtNationalNo, "Person With this NationalNo already Exist");
+                txtNationalNo.Focus();
+            }
+            else
+            {
+                errorProvider1.Clear();
+            }
+
+        }
+        private void txtNationalNo_Leave(object sender, EventArgs e)
+        {
+            txtNationalNoValidation();
         }
     }
 }

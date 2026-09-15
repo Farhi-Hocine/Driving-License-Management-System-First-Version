@@ -105,7 +105,7 @@ namespace DVLD_DataAccess.People
 
         public static string[] GetColumnsNameFromPeopleTable()
         {
-        
+
             string[] columnNames = new string[13];
             SqlConnection connection = new SqlConnection(DVLD_DataAccess.clsDataAccessSettings.ConnectionString);
 
@@ -150,6 +150,42 @@ namespace DVLD_DataAccess.People
             return columnNames;
         }
 
+        public static bool IsPersonExists(string nationalNo)
+        {
+            SqlConnection connection = new SqlConnection(DVLD_DataAccess.clsDataAccessSettings.ConnectionString);
+
+            string qurery = @"
+                        IF EXISTS (SELECT 1 FROM People WHERE NationalNo = @nationalNo)
+                        BEGIN
+                            SELECT 1;
+                        END
+                        ELSE
+                        BEGIN
+                            SELECT 0;
+                        END";
+            SqlCommand command = new SqlCommand(qurery, connection);
+
+            command.Parameters.AddWithValue("@nationalNo", nationalNo);
+            bool IsExist = false;
+
+            try
+            {
+                connection.Open();
+                int res = (int)command.ExecuteScalar();
+                IsExist = (res == 1) ? true : false;
+
+                
+            }
+            catch (Exception ex)
+            {
+
+            }
+            finally
+            {
+                connection.Close( );
+            }
+            return IsExist;
+        }
 
     }
 }

@@ -95,5 +95,27 @@ namespace DVLD_DataAccess.Tests.People
 
         }
 
+        [TestMethod]
+        public void IsPersonExists_ShouldReturnTrue()
+        {
+            string NatationalNo = "n4";
+            // Act
+            bool Exist = DVLD_DataAccess.People.clsPersonDataAccess.IsPersonExists(NatationalNo);
+            // Assert
+            Assert.IsTrue(Exist);
+
+        }
+
+        [TestMethod]
+        public void IsPersonExists_ShouldReturnFalse()
+        {
+            string NatationalNo = "N";
+            // Act
+            bool Exist = DVLD_DataAccess.People.clsPersonDataAccess.IsPersonExists(NatationalNo);
+            // Assert
+            Assert.IsFalse(Exist);
+
+        }
+
     }
 }
