@@ -187,5 +187,73 @@ namespace DVLD_DataAccess.People
             return IsExist;
         }
 
+        public static string[] GetAllCountries()
+        {
+            string[] Countries = null;
+            SqlConnection connection = new SqlConnection(DVLD_DataAccess.clsDataAccessSettings.ConnectionString);
+
+            string query = @"select CountryName from Countries;";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            try
+            {
+                connection.Open();
+
+                SqlDataReader reader = command.ExecuteReader();
+
+                //Get the number of Countries
+                int i = 0;
+                Countries = new string[194];
+
+                while (reader.Read())
+                {
+                    Countries[i] = (string)reader["CountryName"];
+                    i++;
+                }
+
+                reader.Close();
+            }
+            catch (Exception ex)
+            {
+                Countries = null;
+            }
+            finally
+            {
+                connection.Close();
+
+            }
+            return Countries;
+        }
+        public static DataTable GetCountries()
+        {
+            DataTable dt= new DataTable();
+            SqlConnection connection = new SqlConnection(DVLD_DataAccess.clsDataAccessSettings.ConnectionString);
+
+            string query = @"select * from Countries;";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            try
+            {
+                connection.Open();
+
+                SqlDataReader reader = command.ExecuteReader();
+
+               dt.Load(reader);
+
+                reader.Close();
+            }
+            catch (Exception ex)
+            {
+                dt = null;
+            }
+            finally
+            {
+                connection.Close();
+
+            }
+            return dt;
+        }
     }
 }

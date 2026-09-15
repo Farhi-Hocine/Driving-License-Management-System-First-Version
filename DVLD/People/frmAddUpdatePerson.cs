@@ -17,7 +17,19 @@ namespace DVLD.People
         {
             InitializeComponent();
             InitializeDtpOfBirth();
+            InitializeCbCountries();
 
+
+        }
+
+        private void InitializeCbCountries()
+        {
+            DataTable Countries = clsPerson.GetCountries();
+            cbCountry.DataSource = Countries;
+            cbCountry.DisplayMember = "CountryName";
+            cbCountry.ValueMember = "CountryID";
+            cbCountry.SelectedValue = 3;
+            
         }
 
         private void InitializeDtpOfBirth()
