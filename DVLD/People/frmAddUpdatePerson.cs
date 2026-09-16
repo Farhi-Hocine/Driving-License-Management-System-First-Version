@@ -1,13 +1,9 @@
 ﻿using DVLD_Business.People;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.ComponentModel.DataAnnotations;
+using System.Net.Mail;
 
 namespace DVLD.People
 {
@@ -29,7 +25,7 @@ namespace DVLD.People
             cbCountry.DisplayMember = "CountryName";
             cbCountry.ValueMember = "CountryID";
             cbCountry.SelectedValue = 3;
-            
+
         }
 
         private void InitializeDtpOfBirth()
@@ -87,12 +83,54 @@ namespace DVLD.People
         {
             errorProvider1.SetError(txtEmail, "Email not valid");
             txtEmail.Focus();
+
         }
 
         private bool IsValidEmail()
         {
-            return (txtEmail.Text == string.Empty) || txtEmail.Text.Contains("@gmail.com");
 
+            EmailAddressAttribute EMailValidator = new EmailAddressAttribute();
+            bool isValid = (txtEmail.Text == string.Empty) ? true : EMailValidator.IsValid(txtEmail.Text);
+
+            return isValid;
+        }
+
+        private void txtEmail_TextChanged(object sender, EventArgs e)
+        {
+            ClearEmailError();
+        }
+
+        private void txtPhone_Leave(object sender, EventArgs e)
+        {
+            if (!IsValidPhone())
+                ShowPhoneError();
+            else
+                ClearPhoneError();
+        }
+
+        private void ClearPhoneError()
+        {
+            errorProvider1.Clear();
+
+        }
+
+        private void ShowPhoneError()
+        {
+            errorProvider1.SetError(txtPhone, "Phone Number invalid");
+            txtPhone.Focus();
+        }
+
+        private bool IsValidPhone()
+        {
+            PhoneAttribute PhoneValidator = new PhoneAttribute();
+
+            bool isValid = PhoneValidator.IsValid(txtPhone.Text);
+            return isValid;
+        }
+
+        private void txtPhone_TextChanged(object sender, EventArgs e)
+        {
+            ClearPhoneError();
         }
     }
 }
