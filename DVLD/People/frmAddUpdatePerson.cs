@@ -1,13 +1,9 @@
 ﻿using DVLD_Business.People;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.ComponentModel.DataAnnotations;
+using System.Net.Mail;
 
 namespace DVLD.People
 {
@@ -87,12 +83,21 @@ namespace DVLD.People
         {
             errorProvider1.SetError(txtEmail, "Email not valid");
             txtEmail.Focus();
+            
         }
 
         private bool IsValidEmail()
         {
-            return (txtEmail.Text == string.Empty) || txtEmail.Text.Contains("@gmail.com");
 
+           EmailAddressAttribute EMailValidator= new EmailAddressAttribute();
+            bool isValid = EMailValidator.IsValid(txtEmail.Text);
+
+            return isValid;
+        }
+
+        private void txtEmail_TextChanged(object sender, EventArgs e)
+        {
+            ClearEmailError();
         }
     }
 }
