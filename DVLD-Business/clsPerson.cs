@@ -93,7 +93,11 @@ namespace DVLD_Business.People
 
         private bool _UpdatePerson()
         {
-            throw new NotImplementedException();
+            bool isUpdated = clsPersonDataAccess.UpdatePerson(PersonId, NationalNo, FirstName, SecondName, ThirdName, LastName, Email
+                            , Phone, Address, DateOfBirth, CountryID, ImagePath, Gendor);
+
+
+            return isUpdated;
         }
 
         private bool AddNewPerson()

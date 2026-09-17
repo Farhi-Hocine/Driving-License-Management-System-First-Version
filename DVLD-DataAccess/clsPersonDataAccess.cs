@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Data;
 using System.Data.SqlClient;
+using System.Net;
+using System.Security.Policy;
 
 namespace DVLD_DataAccess.People
 {
@@ -258,7 +260,7 @@ namespace DVLD_DataAccess.People
             return dt;
         }
 
-        public static int AddNewPerson( string NationalNo,  string FirstName,  string SecondName,
+        public static int AddNewPerson(string NationalNo, string FirstName, string SecondName,
              string ThirdName,
              string LastName,
              string Email,
@@ -266,7 +268,7 @@ namespace DVLD_DataAccess.People
              string Address,
              DateTime DateOfBirth,
              int CountryID,
-             string ImagePath,  int Gendor)
+             string ImagePath, int Gendor)
         {
             int ID = -1;
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
@@ -315,7 +317,8 @@ SELECT SCOPE_IDENTITY();";
                 }
                 connection.Close();
 
-            }catch (Exception ex)
+            }
+            catch (Exception ex)
             {
                 connection.Close();
             }
@@ -323,5 +326,70 @@ SELECT SCOPE_IDENTITY();";
 
         }
 
+        public static bool UpdatePerson(int personId, string nationalNo, string firstName, string secondName, string thirdName, string lastName, string email, string phone, string address, DateTime dateOfBirth, int countryID, string imagePath, int gendor)
+        {
+            int rowsAffected = 0;
+
+            string query = @"
+                UPDATE People
+                SET NationalNo = @NationalNo,
+                    FirstName = @FirstName,
+                    SecondName = @SecondName,
+                    ThirdName = @ThirdName,
+                    LastName = @LastName,
+                    Email = @Email,
+                    Phone = @Phone,
+                    Address = @Address,
+                    DateOfBirth = @DateOfBirth,
+                    NationalityCountryID = @NationalityCountryID,
+                    ImagePath = @ImagePath,
+                    Gendor = @Gendor
+                WHERE PersonID = @PersonID;";
+
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@PersonID", personId);
+            command.Parameters.AddWithValue("@NationalNo", nationalNo);
+            command.Parameters.AddWithValue("@FirstName", firstName);
+            command.Parameters.AddWithValue("@SecondName", secondName);
+            command.Parameters.AddWithValue("@LastName", lastName);
+            command.Parameters.AddWithValue("@Phone", phone);
+            command.Parameters.AddWithValue("@Address", address);
+            command.Parameters.AddWithValue("@DateOfBirth", dateOfBirth);
+            command.Parameters.AddWithValue("@NationalityCountryID", countryID);
+            command.Parameters.AddWithValue("@Gendor", gendor);
+
+            // Nullable fields
+            if (string.IsNullOrWhiteSpace(thirdName))
+                command.Parameters.AddWithValue("@ThirdName", DBNull.Value);
+            else
+                command.Parameters.AddWithValue("@ThirdName", thirdName);
+
+            if (string.IsNullOrWhiteSpace(email))
+                command.Parameters.AddWithValue("@Email", DBNull.Value);
+            else
+                command.Parameters.AddWithValue("@Email", email);
+
+            if (string.IsNullOrWhiteSpace(imagePath))
+                command.Parameters.AddWithValue("@ImagePath", DBNull.Value);
+            else
+                command.Parameters.AddWithValue("@ImagePath", imagePath);
+
+            try
+            {
+                connection.Open();
+                rowsAffected = command.ExecuteNonQuery();
+                connection.Close();
+            }
+            catch (Exception)
+            {
+                connection.Close();
+                return false;
+            }
+
+
+            return (rowsAffected > 0);
+        }
     }
 }
