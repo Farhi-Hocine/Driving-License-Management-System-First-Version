@@ -148,18 +148,18 @@ namespace DVLD_DataAccess.Tests
 
             // Act
             int newId = People.clsPersonDataAccess.AddNewPerson(
-                ref NationalNo,
-                ref FirstName,
-                ref SecondName,
-                ref ThirdName,
-                ref LastName,
-                ref Email,
-                ref Phone,
-                ref Address,
-                ref DateOfBirth,
-                ref CountryID,
-                ref ImagePath,
-                ref Gendor);
+                 NationalNo,
+                 FirstName,
+                 SecondName,
+                 ThirdName,
+                 LastName,
+                 Email,
+                 Phone,
+                 Address,
+                 DateOfBirth,
+                 CountryID,
+                 ImagePath,
+                 Gendor);
 
             // Assert
             Assert.IsTrue(newId > 0, $"Expected a positive new person ID, but got {newId}");

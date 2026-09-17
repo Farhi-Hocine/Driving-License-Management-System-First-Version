@@ -155,11 +155,10 @@ namespace DVLD.People
             DialogResult res = dlgSetImage.ShowDialog();
             if (res == DialogResult.OK)
             {
+
                 string imagePath = dlgSetImage.FileName;
                 pbPersonImage.ImageLocation = imagePath;
-                //Guid guid = Guid.NewGuid();
-                //string destination = "E:\\Images\\" + guid + Path.GetExtension(imagePath);
-                //File.Copy(imagePath, destination);
+
             }
         }
 
@@ -214,9 +213,63 @@ namespace DVLD.People
         {
             if (!CheckInformationValidation())
             {
-                MessageBox.Show("There are some Mistakes in the Form");
+                MessageBox.Show("There are some Mistakes in the Form","", MessageBoxButtons.OK ,MessageBoxIcon.Error);
+            }else
+            {
+                string OldImagePath = _Person.ImagePath;
+                FillPersonOject();
+
+                if (_Person.Save())
+                {
+                    //Copy Person Image to Image floder
+                    RemoveOldImageAndCopyNewImage(OldImagePath);
+                    
+                    MessageBox.Show("The Person was saved successfully","",MessageBoxButtons.OK,MessageBoxIcon.Information);
+                    lblPersonID.Text = _Person.PersonId.ToString();
+                    lblTitle.Text = "Update Person";
+                }
+                
+
             }
 
+
+        }
+
+        private void RemoveOldImageAndCopyNewImage(string OldImagePath)
+        {
+            if (!string.IsNullOrEmpty(OldImagePath))
+                File.Delete(OldImagePath);
+
+            if (!string.IsNullOrEmpty(_Person.ImagePath))
+            {
+                File.Copy(pbPersonImage.ImageLocation, _Person.ImagePath);
+            }
+ 
+
+        }
+
+        private void FillPersonOject()
+        {
+            _Person.NationalNo = txtNationalNo.Text;
+            _Person.FirstName = txtFirstName.Text;
+            _Person.SecondName = txtSecondName.Text;
+            _Person.ThirdName = txtThirdName.Text;
+            _Person.LastName = txtLastName.Text;
+            _Person.Email = txtEmail.Text;
+            _Person.Phone = txtPhone.Text;
+            _Person.Address = txtAddress.Text;
+            _Person.DateOfBirth = dtpDateOfBirth.Value;
+            _Person.CountryID = (int)cbCountry.SelectedValue;
+            _Person.Gendor = (rbMale.Checked ? 1 : 0);
+
+            Guid guid = Guid.NewGuid();
+            string imagePath = pbPersonImage.ImageLocation;
+            string destination = "";
+            if (!string.IsNullOrEmpty(imagePath))
+            {
+              destination = "E:\\Images\\" + guid + Path.GetExtension(imagePath);
+            }
+            _Person.ImagePath = destination;
 
         }
 
@@ -280,6 +333,11 @@ namespace DVLD.People
         private void txtFirstName_TextChanged(object sender, EventArgs e)
         {
 
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

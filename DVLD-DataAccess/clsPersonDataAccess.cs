@@ -258,15 +258,15 @@ namespace DVLD_DataAccess.People
             return dt;
         }
 
-        public static int AddNewPerson(ref string NationalNo, ref string FirstName, ref string SecondName,
-            ref string ThirdName,
-            ref string LastName,
-            ref string Email,
-            ref string Phone,
-            ref string Address,
-            ref DateTime DateOfBirth,
-            ref int CountryID,
-            ref string ImagePath, ref int Gendor)
+        public static int AddNewPerson( string NationalNo,  string FirstName,  string SecondName,
+             string ThirdName,
+             string LastName,
+             string Email,
+             string Phone,
+             string Address,
+             DateTime DateOfBirth,
+             int CountryID,
+             string ImagePath,  int Gendor)
         {
             int ID = -1;
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);

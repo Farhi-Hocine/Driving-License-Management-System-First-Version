@@ -7,12 +7,15 @@ namespace DVLD_Business.People
     public class clsPerson
     {
 
+        public enum enMode { AddNew = 0, Update = 1 };
+        enMode _Mode = enMode.AddNew;
         public int PersonId { get; set; }
         public string NationalNo { get; set; }
         public string FirstName { set; get; }
         public string SecondName { set; get; }
         public string ThirdName { set; get; }
         public string LastName { set; get; }
+        public int Gendor { set; get; }
         public string Email { set; get; }
         public string Phone { set; get; }
         public string Address { set; get; }
@@ -36,10 +39,14 @@ namespace DVLD_Business.People
             DateOfBirth = DateTime.MinValue;
             ImagePath = string.Empty;
             CountryID = -1;
+            Gendor = 0;
+
+            _Mode = enMode.AddNew;
+
         }
 
         //Parameterized Constructor
-        public clsPerson(int personId, string nationalNo, string firstName, string secondName, string thirdName, string lastName, string email, string phone, string address, DateTime dateOfBirth, string imagePath, int countryID)
+        public clsPerson(int personId, string nationalNo, string firstName, string secondName, string thirdName, string lastName, string email, string phone, string address, DateTime dateOfBirth, string imagePath, int countryID, int gendor)
         {
             PersonId = personId;
             NationalNo = nationalNo;
@@ -53,7 +60,50 @@ namespace DVLD_Business.People
             DateOfBirth = dateOfBirth;
             ImagePath = imagePath;
             CountryID = countryID;
+            Gendor = gendor;
+            _Mode = enMode.Update;
+
         }
+
+        public bool Save()
+        {
+            switch (_Mode)
+            {
+                case enMode.AddNew:
+                    if (AddNewPerson())
+                    {
+                        _Mode = enMode.Update;
+                        return true;
+                    }
+                    else
+                        return false;
+                case enMode.Update:
+                    if (_UpdatePerson())
+                    {
+                        return true;
+                    }
+                    else
+                        return false;
+
+                default: return false;
+
+            }
+
+        }
+
+        private bool _UpdatePerson()
+        {
+            throw new NotImplementedException();
+        }
+
+        private bool AddNewPerson()
+        {
+            PersonId = clsPersonDataAccess.AddNewPerson(NationalNo, FirstName, SecondName, ThirdName, LastName, Email
+              , Phone, Address, DateOfBirth, CountryID, ImagePath, Gendor);
+            return PersonId != -1;
+
+        }
+
         public static clsPerson Find(int ID)
         {
             string nationalNo = "";
@@ -66,13 +116,13 @@ namespace DVLD_Business.People
             string address = "";
             DateTime dateOfBirth = DateTime.Now;
             string imagePath = "";
-            int countryID = -1;
+            int countryID = -1, gendor = 0;
 
             if (clsPersonDataAccess.GetPersonById(ID, ref nationalNo, ref firstName, ref secondName, ref thirdName, ref lastName,
-                ref email, ref phone, ref address, ref dateOfBirth, ref countryID, ref imagePath))
+                ref email, ref phone, ref address, ref dateOfBirth, ref countryID, ref imagePath, ref gendor))
             {
                 return new clsPerson(ID, nationalNo, firstName, secondName, thirdName, lastName,
-                    email, phone, address, dateOfBirth, imagePath, countryID);
+                    email, phone, address, dateOfBirth, imagePath, countryID, gendor);
             }
             return null;
 
