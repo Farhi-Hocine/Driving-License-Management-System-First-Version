@@ -1,7 +1,7 @@
 ﻿using DVLD_Business.People;
 using System.Data;
 
-namespace DVLD_Business.Tests.People
+namespace DVLD_Business.Tests
 {
     [TestClass]
     public class clsPersonTests
@@ -60,6 +60,7 @@ namespace DVLD_Business.Tests.People
             Assert.IsTrue(dt.Columns.Contains("ThirdName"));
             Assert.IsTrue(dt.Columns.Contains("LastName"));
         }
+
 
     }
 }

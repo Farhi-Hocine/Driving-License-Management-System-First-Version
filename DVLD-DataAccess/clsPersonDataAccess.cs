@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Data;
 using System.Data.SqlClient;
+using System.Net;
+using System.Security.Policy;
 
 namespace DVLD_DataAccess.People
 {
@@ -14,7 +16,7 @@ namespace DVLD_DataAccess.People
             ref string Address,
             ref DateTime DateOfBirth,
             ref int CountryID,
-            ref string ImagePath)
+            ref string ImagePath, ref int Gendor)
         {
 
             SqlConnection connection = new SqlConnection(DVLD_DataAccess.clsDataAccessSettings.ConnectionString);
@@ -41,14 +43,16 @@ namespace DVLD_DataAccess.People
                     NationalNo = (string)reader["NationalNo"];
                     FirstName = (string)reader["FirstName"];
                     SecondName = (string)reader["SecondName"];
-                    ThirdName = (string)reader["ThirdName"];
+                    ThirdName = (reader["ThirdName"] != DBNull.Value) ? (string)reader["ThirdName"] : "";
                     LastName = (string)reader["LastName"];
-                    Email = (string)reader["Email"];
+                    Email = reader["Email"] == DBNull.Value ? "" : (string)reader["Email"];
                     Phone = (string)reader["Phone"];
                     Address = (string)reader["Address"];
                     DateOfBirth = (DateTime)reader["DateOfBirth"];
                     ImagePath = (reader["ImagePath"] != DBNull.Value) ? (string)reader["ImagePath"] : "";
                     CountryID = (int)reader["NationalityCountryID"];
+                    Gendor = (byte)reader["Gendor"];
+
 
                 }
                 reader.Close();
@@ -174,7 +178,7 @@ namespace DVLD_DataAccess.People
                 int res = (int)command.ExecuteScalar();
                 IsExist = (res == 1) ? true : false;
 
-                
+
             }
             catch (Exception ex)
             {
@@ -182,7 +186,7 @@ namespace DVLD_DataAccess.People
             }
             finally
             {
-                connection.Close( );
+                connection.Close();
             }
             return IsExist;
         }
@@ -227,7 +231,7 @@ namespace DVLD_DataAccess.People
         }
         public static DataTable GetCountries()
         {
-            DataTable dt= new DataTable();
+            DataTable dt = new DataTable();
             SqlConnection connection = new SqlConnection(DVLD_DataAccess.clsDataAccessSettings.ConnectionString);
 
             string query = @"select * from Countries;";
@@ -240,7 +244,7 @@ namespace DVLD_DataAccess.People
 
                 SqlDataReader reader = command.ExecuteReader();
 
-               dt.Load(reader);
+                dt.Load(reader);
 
                 reader.Close();
             }
@@ -254,6 +258,138 @@ namespace DVLD_DataAccess.People
 
             }
             return dt;
+        }
+
+        public static int AddNewPerson(string NationalNo, string FirstName, string SecondName,
+             string ThirdName,
+             string LastName,
+             string Email,
+             string Phone,
+             string Address,
+             DateTime DateOfBirth,
+             int CountryID,
+             string ImagePath, int Gendor)
+        {
+            int ID = -1;
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string query = @"INSERT INTO [dbo].[People]
+   ([NationalNo],[FirstName],[SecondName],[ThirdName],[LastName],[DateOfBirth],[Gendor],[Address],[Phone],[Email],[NationalityCountryID],[ImagePath])
+VALUES
+   (@NationalNo,@FirstName,@SecondName,@ThirdName,@LastName,@DateOfBirth,@Gendor,@Address,@Phone,@Email,@NationalityCountryID,@ImagePath);
+SELECT SCOPE_IDENTITY();";
+
+            SqlCommand cmd = new SqlCommand(query, connection);
+
+            cmd.Parameters.AddWithValue("@NationalNo", NationalNo);
+            cmd.Parameters.AddWithValue("@FirstName", FirstName);
+            cmd.Parameters.AddWithValue("@SecondName", SecondName);
+            cmd.Parameters.AddWithValue("@LastName", LastName);
+            cmd.Parameters.AddWithValue("@DateOfBirth", DateOfBirth);
+            cmd.Parameters.AddWithValue("@Gendor", Gendor);
+            cmd.Parameters.AddWithValue("@Address", Address);
+            cmd.Parameters.AddWithValue("@Phone", Phone);
+            cmd.Parameters.AddWithValue("@NationalityCountryID", CountryID);
+
+            if (string.IsNullOrEmpty(ThirdName))
+                cmd.Parameters.AddWithValue("@ThirdName", DBNull.Value);
+            else
+                cmd.Parameters.AddWithValue("@ThirdName", ThirdName);
+
+            if (string.IsNullOrEmpty(Email))
+                cmd.Parameters.AddWithValue("@Email", DBNull.Value);
+            else
+                cmd.Parameters.AddWithValue("@Email", Email);
+
+            if (string.IsNullOrEmpty(ImagePath))
+                cmd.Parameters.AddWithValue("@ImagePath", DBNull.Value);
+            else
+                cmd.Parameters.AddWithValue("@ImagePath", ImagePath);
+
+
+            try
+            {
+                connection.Open();
+                object result = cmd.ExecuteScalar();
+                if (result != null && int.TryParse(result.ToString(), out int value))
+                {
+                    ID = value;
+                }
+                connection.Close();
+
+            }
+            catch (Exception ex)
+            {
+                connection.Close();
+            }
+            return ID;
+
+        }
+
+        public static bool UpdatePerson(int personId, string nationalNo, string firstName, string secondName, string thirdName, string lastName, string email, string phone, string address, DateTime dateOfBirth, int countryID, string imagePath, int gendor)
+        {
+            int rowsAffected = 0;
+
+            string query = @"
+                UPDATE People
+                SET NationalNo = @NationalNo,
+                    FirstName = @FirstName,
+                    SecondName = @SecondName,
+                    ThirdName = @ThirdName,
+                    LastName = @LastName,
+                    Email = @Email,
+                    Phone = @Phone,
+                    Address = @Address,
+                    DateOfBirth = @DateOfBirth,
+                    NationalityCountryID = @NationalityCountryID,
+                    ImagePath = @ImagePath,
+                    Gendor = @Gendor
+                WHERE PersonID = @PersonID;";
+
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@PersonID", personId);
+            command.Parameters.AddWithValue("@NationalNo", nationalNo);
+            command.Parameters.AddWithValue("@FirstName", firstName);
+            command.Parameters.AddWithValue("@SecondName", secondName);
+            command.Parameters.AddWithValue("@LastName", lastName);
+            command.Parameters.AddWithValue("@Phone", phone);
+            command.Parameters.AddWithValue("@Address", address);
+            command.Parameters.AddWithValue("@DateOfBirth", dateOfBirth);
+            command.Parameters.AddWithValue("@NationalityCountryID", countryID);
+            command.Parameters.AddWithValue("@Gendor", gendor);
+
+            // Nullable fields
+            if (string.IsNullOrWhiteSpace(thirdName))
+                command.Parameters.AddWithValue("@ThirdName", DBNull.Value);
+            else
+                command.Parameters.AddWithValue("@ThirdName", thirdName);
+
+            if (string.IsNullOrWhiteSpace(email))
+                command.Parameters.AddWithValue("@Email", DBNull.Value);
+            else
+                command.Parameters.AddWithValue("@Email", email);
+
+            if (string.IsNullOrWhiteSpace(imagePath))
+                command.Parameters.AddWithValue("@ImagePath", DBNull.Value);
+            else
+                command.Parameters.AddWithValue("@ImagePath", imagePath);
+
+            try
+            {
+                connection.Open();
+                rowsAffected = command.ExecuteNonQuery();
+                connection.Close();
+            }
+            catch (Exception)
+            {
+                connection.Close();
+                return false;
+            }
+
+
+            return (rowsAffected > 0);
         }
     }
 }

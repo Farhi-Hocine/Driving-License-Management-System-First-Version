@@ -113,6 +113,8 @@ namespace DVLD.People
         {
             frmAddUpdatePerson frm = new frmAddUpdatePerson(-1);
             frm.ShowDialog();
+            peopleData = clsPerson.GetAllPeople();
+            _LoadDgvPeopleWithData();
         }
     }
 }
