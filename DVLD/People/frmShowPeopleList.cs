@@ -111,7 +111,7 @@ namespace DVLD.People
 
         private void btnAddPerson_Click(object sender, EventArgs e)
         {
-            frmAddUpdatePerson frm = new frmAddUpdatePerson();
+            frmAddUpdatePerson frm = new frmAddUpdatePerson(-1);
             frm.ShowDialog();
         }
     }
