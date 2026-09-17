@@ -23,6 +23,7 @@ namespace DVLD_DataAccess.Tests
             DateTime dateOfBirth = DateTime.Now;
             int countryID = -1;
             string imagePath = "";
+            int gendor = 0;
 
             // Act
             bool result = People.clsPersonDataAccess.GetPersonById(
@@ -37,7 +38,7 @@ namespace DVLD_DataAccess.Tests
                 ref address,
                 ref dateOfBirth,
                 ref countryID,
-                ref imagePath);
+                ref imagePath,ref gendor);
 
             // Assert
             Assert.IsTrue(result);
@@ -127,6 +128,78 @@ namespace DVLD_DataAccess.Tests
             Assert.IsTrue(Countries.Count() >0);
 
         }
+
+        [TestMethod]
+        public void AddNewPerson_ShouldReturnID()
+        {
+            // Arrange - use a reasonably unique NationalNo to avoid collisions
+            string NationalNo = "TST";
+            string FirstName = "Unit";
+            string SecondName = "Test";
+            string ThirdName = null; // will be stored as NULL
+            string LastName = "Person";
+            int Gendor = 1;
+            string Email = "unittest@example.com";
+            string Phone = "5551234567";
+            string Address = "123 Test Ave";
+            DateTime DateOfBirth = new DateTime(1990, 1, 1);
+            string ImagePath = null;
+            int CountryID = 2; // adjust if your Countries table uses a different seed ID
+
+            // Act
+            int newId = People.clsPersonDataAccess.AddNewPerson(
+                ref NationalNo,
+                ref FirstName,
+                ref SecondName,
+                ref ThirdName,
+                ref LastName,
+                ref Email,
+                ref Phone,
+                ref Address,
+                ref DateOfBirth,
+                ref CountryID,
+                ref ImagePath,
+                ref Gendor);
+
+            // Assert
+            Assert.IsTrue(newId > 0, $"Expected a positive new person ID, but got {newId}");
+
+            // Verify the inserted record can be retrieved and matches key fields
+            string nationalNo = "";
+            string firstName = "";
+            string secondName = "";
+            string thirdName = "";
+            string lastName = "";
+            string email = "";
+            string phone = "";
+            string address = "";
+            DateTime dateOfBirth = DateTime.MinValue;
+            int countryID = -1;
+            string imagePath = "";
+            int gendor = 0;
+
+            bool found = People.clsPersonDataAccess.GetPersonById(
+                newId,
+                ref nationalNo,
+                ref firstName,
+                ref secondName,
+                ref thirdName,
+                ref lastName,
+                ref email,
+                ref phone,
+                ref address,
+                ref dateOfBirth,
+                ref countryID,
+                ref imagePath,
+                ref gendor);
+
+            Assert.IsTrue(found, "Inserted person was not found by GetPersonById.");
+            Assert.AreEqual(NationalNo, nationalNo);
+            Assert.AreEqual(FirstName, firstName);
+            Assert.AreEqual(LastName, lastName);
+            Assert.AreEqual(CountryID, countryID);
+        }
+
 
     }
 }
