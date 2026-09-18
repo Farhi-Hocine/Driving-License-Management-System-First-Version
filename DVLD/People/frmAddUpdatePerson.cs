@@ -201,12 +201,18 @@ namespace DVLD.People
                 rbFemale.Checked = true;
             cbCountry.SelectedValue = _Person.CountryID;
 
+            if (!string.IsNullOrEmpty(_Person.ImagePath))
+                pbPersonImage.ImageLocation = _Person.ImagePath;
+            else
+                pbPersonImage.Image = (_Person.Gendor == 0 ? Properties.Resources.Male_512 : Properties.Resources.Female_512);
+
 
         }
 
         private void llRemoveImage_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-
+            pbPersonImage.ImageLocation =""; 
+            pbPersonImage.Image = (rbMale.Checked ? Properties.Resources.Male_512 : Properties.Resources.Female_512);
         }
 
         private void btnSave_Click(object sender, EventArgs e)
@@ -260,7 +266,7 @@ namespace DVLD.People
             _Person.Address = txtAddress.Text;
             _Person.DateOfBirth = dtpDateOfBirth.Value;
             _Person.CountryID = (int)cbCountry.SelectedValue;
-            _Person.Gendor = (rbMale.Checked ? 1 : 0);
+            _Person.Gendor = (rbMale.Checked ? 0 : 1);
 
             Guid guid = Guid.NewGuid();
             string imagePath = pbPersonImage.ImageLocation;

@@ -391,5 +391,36 @@ SELECT SCOPE_IDENTITY();";
 
             return (rowsAffected > 0);
         }
+
+        public static bool DeletPerson(int ID)
+        {
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string query = @"DELETE FROM People
+                                  WHERE PersonID = @PersonID ;";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@PersonID", ID);
+            int numberOfRowAffected=0;
+
+            try
+            {
+                connection.Open();
+                numberOfRowAffected = command.ExecuteNonQuery();
+
+                connection.Close();
+            }
+            catch (Exception ex)
+            {
+                connection.Close();
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return  numberOfRowAffected > 0;
+        }
     }
 }

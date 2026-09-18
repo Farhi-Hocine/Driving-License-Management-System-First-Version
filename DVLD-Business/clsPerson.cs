@@ -155,6 +155,12 @@ namespace DVLD_Business.People
             return clsPersonDataAccess.GetCountries();
         }
 
+        public static bool DeletePerson(int ID)
+        {
+
+            return clsPersonDataAccess.DeletPerson(ID);
+        }
+
 
 
     }
