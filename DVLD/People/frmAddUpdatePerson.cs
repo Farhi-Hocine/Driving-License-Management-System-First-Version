@@ -243,13 +243,12 @@ namespace DVLD.People
 
         private void RemoveOldImageAndCopyNewImage(string OldImagePath)
         {
-            if (!string.IsNullOrEmpty(OldImagePath))
-                File.Delete(OldImagePath);
 
             if (!string.IsNullOrEmpty(_Person.ImagePath))
-            {
                 File.Copy(pbPersonImage.ImageLocation, _Person.ImagePath);
-            }
+            
+            if (!string.IsNullOrEmpty(OldImagePath))
+                File.Delete(OldImagePath);
  
 
         }
