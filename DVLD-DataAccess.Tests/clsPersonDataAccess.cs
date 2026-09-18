@@ -133,7 +133,7 @@ namespace DVLD_DataAccess.Tests
         public void AddNewPerson_ShouldReturnID()
         {
             // Arrange - use a reasonably unique NationalNo to avoid collisions
-            string NationalNo = "TST";
+            string NationalNo = "TST" + Guid.NewGuid().ToString("N").Substring(0, 8);
             string FirstName = "Unit";
             string SecondName = "Test";
             string ThirdName = null; // will be stored as NULL
@@ -144,7 +144,7 @@ namespace DVLD_DataAccess.Tests
             string Address = "123 Test Ave";
             DateTime DateOfBirth = new DateTime(1990, 1, 1);
             string ImagePath = null;
-            int CountryID = 2; // adjust if your Countries table uses a different seed ID
+            int CountryID = 1; // adjust if your Countries table uses a different seed ID
 
             // Act
             int newId = People.clsPersonDataAccess.AddNewPerson(
@@ -202,7 +202,9 @@ namespace DVLD_DataAccess.Tests
 
         [TestMethod]
         public void UpdatePerson_ShouldReturnTrue()
+
         {
+
             // Arrange - create a new person to update
             string nationalNo = "UPD" + Guid.NewGuid().ToString("N").Substring(0, 8);
             string firstName = "Before";
@@ -304,6 +306,7 @@ namespace DVLD_DataAccess.Tests
             Assert.AreEqual(updatedCountryID, cid, "CountryID was not updated.");
             Assert.AreEqual(updatedGendor, gotGendor, "Gendor was not updated.");
         }
+
 
 
     }

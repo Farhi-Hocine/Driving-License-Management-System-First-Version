@@ -106,7 +106,7 @@ namespace DVLD.People
 
         private void btnClose_Click(object sender, EventArgs e)
         {
-
+            this.Close();
         }
 
         private void btnAddPerson_Click(object sender, EventArgs e)
@@ -115,6 +115,54 @@ namespace DVLD.People
             frm.ShowDialog();
             peopleData = clsPerson.GetAllPeople();
             _LoadDgvPeopleWithData();
+        }
+
+        private void tsmiAddNewPerson_Click(object sender, EventArgs e)
+        {
+            frmAddUpdatePerson frm = new frmAddUpdatePerson(-1);
+            frm.ShowDialog();
+            peopleData = clsPerson.GetAllPeople();
+            _LoadDgvPeopleWithData();
+        }
+
+        private void editToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (dgvPeople.SelectedRows.Count > 0)
+            {
+                int selectedPersonID = (int)dgvPeople.SelectedRows[0].Cells[0].Value;
+                frmAddUpdatePerson frm = new frmAddUpdatePerson(selectedPersonID);
+                frm.ShowDialog();
+                peopleData = clsPerson.GetAllPeople();
+                _LoadDgvPeopleWithData();
+            }
+
+        }
+
+        private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (dgvPeople.SelectedRows.Count > 0)
+            {
+                int selectedPersonID = (int)dgvPeople.SelectedRows[0].Cells[0].Value;
+                DialogResult result = MessageBox.Show($"Are you sure to delet the person with \n ID ={selectedPersonID} ?", "Delete Confirmation",
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
+
+                if (result == DialogResult.Yes)
+                {
+
+                    if (clsPerson.DeletePerson(selectedPersonID))
+                    {
+                        MessageBox.Show( "Successful Delete");
+                        peopleData = clsPerson.GetAllPeople();
+                        _LoadDgvPeopleWithData();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Person Can not be deleted because there are linked data to him !","",MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+
+                }
+
+            }
         }
     }
 }
