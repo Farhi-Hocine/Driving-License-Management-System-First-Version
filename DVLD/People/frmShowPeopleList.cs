@@ -1,4 +1,5 @@
-﻿using DVLD_Business.People;
+﻿using DVLD.Global;
+using DVLD_Business.People;
 using System;
 using System.Data;
 using System.Windows.Forms;
@@ -161,6 +162,17 @@ namespace DVLD.People
                     }
 
                 }
+
+            }
+        }
+
+        private void showDetailsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (dgvPeople.SelectedRows.Count > 0)
+            {
+                int selectedPersonID = (int)dgvPeople.SelectedRows[0].Cells[0].Value;
+                frmShowPersonDetails frm = new frmShowPersonDetails(selectedPersonID);
+                frm.ShowDialog();
 
             }
         }
