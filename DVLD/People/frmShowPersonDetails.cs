@@ -15,13 +15,12 @@ namespace DVLD.People
 {
     public partial class frmShowPersonDetails : Form
     {
-        int _PersonID = 0;
         clsPerson _Person;
 
-        public frmShowPersonDetails(int PersonID)
+        public frmShowPersonDetails(clsPerson Person)
         {
             InitializeComponent();
-            _PersonID = PersonID;
+            _Person = Person;
         }
 
         private void frmShowPersonDetails_Load(object sender, EventArgs e)
@@ -31,7 +30,15 @@ namespace DVLD.People
 
         private void uctrlShowPersonDetails1_Load(object sender, EventArgs e)
         {
-            uctrlShowPersonDetails1.LoadPerson(_PersonID);
+
+            
+
+            if (uctrlShowPersonDetails1.LoadPerson(_Person))
+                uctrlShowPersonDetails1.EditLink.Enabled = true;
+            else
+                MessageBox.Show("Person Not Found ", "",MessageBoxButtons.OK, MessageBoxIcon.Error);
+            
+              
         }
 
     }

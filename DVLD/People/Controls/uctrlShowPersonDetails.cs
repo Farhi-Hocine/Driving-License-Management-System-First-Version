@@ -1,4 +1,5 @@
-﻿using DVLD_Business;
+﻿using DVLD.People;
+using DVLD_Business;
 using DVLD_Business.People;
 using System;
 using System.Windows.Forms;
@@ -8,28 +9,33 @@ namespace DVLD.Global
 {
     public partial class uctrlShowPersonDetails : UserControl
     {
-        int _PersonID;
+ 
         clsPerson _Person;
         public uctrlShowPersonDetails()
         {
             InitializeComponent();
+        }
 
+        public LinkLabel EditLink
+        {
+            get { return llEditPersonInfo; }
         }
        
 
-        internal void LoadPerson(int ID)
+        internal bool LoadPerson(clsPerson Person)
         {
-            _PersonID = ID;
-            _Person = clsPerson.Find(_PersonID);
+
+            _Person = Person;
 
             if (_Person == null)
             {
-                MessageBox.Show($"Person Not Found with ID ={_PersonID} ", "", MessageBoxButtons.OK, MessageBoxIcon.Error);
-
+                MessageBox.Show($"Person Not Found with ID ={Person.PersonId} ", "", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
             }
             else
             {
                 FillTheFormDetails();
+                return true;
             }
         }
         private void uctrlShowPersonDetails_Load(object sender, EventArgs e)
@@ -39,7 +45,7 @@ namespace DVLD.Global
 
         private void FillTheFormDetails()
         {
-            lblPersonID.Text = _PersonID.ToString();
+            lblPersonID.Text = _Person.PersonId.ToString();
             lblFullName.Text = _Person.FirstName + " " + _Person.SecondName + " " + _Person.LastName;
             lblNationalNo.Text = _Person.NationalNo;
             lblGendor.Text = _Person.Gendor == 0 ? "Male" : "Female";
@@ -58,6 +64,20 @@ namespace DVLD.Global
         private void groupBox1_Enter(object sender, EventArgs e)
         {
 
+        }
+
+        private void llEditPersonInfo_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            frmAddUpdatePerson frm = new frmAddUpdatePerson(_Person.PersonId);
+            frm.PersonInfoBack += Frm_PersonInfoBack;
+            frm.ShowDialog();
+
+        }
+
+        private void Frm_PersonInfoBack(clsPerson Person)
+        {
+           _Person = Person;
+            LoadPerson(_Person);
         }
     }
 }

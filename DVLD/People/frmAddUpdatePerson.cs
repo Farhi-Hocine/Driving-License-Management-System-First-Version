@@ -30,6 +30,12 @@ namespace DVLD.People
 
         }
 
+        // Declare a delegate
+        public delegate void PersonInfoBackEvenHandler(clsPerson _Person);
+
+        //Event
+        public event PersonInfoBackEvenHandler PersonInfoBack;
+
         private void ModifyUI()
         {
             InitializeDtpOfBirth();
@@ -227,6 +233,9 @@ namespace DVLD.People
 
                 if (_Person.Save())
                 {
+                    // Invoke 
+                    PersonInfoBack?.Invoke(_Person);
+
                     //Copy Person Image to Image floder
                     RemoveOldImageAndCopyNewImage(OldImagePath);
                     
