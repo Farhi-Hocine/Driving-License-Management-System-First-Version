@@ -52,7 +52,7 @@ namespace DVLD.Global
             lblEmail.Text = _Person.Email;
             lblAddress.Text = _Person.Address;
             lblPhone.Text = _Person.Phone;
-            lblDateOfBirth.Text = _Person.DateOfBirth.ToString();
+            lblDateOfBirth.Text = _Person.DateOfBirth.ToString("dd /mm /yyyy");
             lblCountry.Text = clsCountry.FindCountry(_Person.CountryID).CountryName;
             if (string.IsNullOrEmpty(_Person.ImagePath))
                 pbPersonImage.Image = _Person.Gendor == 0 ? Properties.Resources.Male_512 : Properties.Resources.Female_512;

@@ -25,7 +25,7 @@ namespace DVLD.People
 
         private void _LoadDgvPeopleWithData()
         {
-
+            
             dgvPeople.DataSource = peopleData;
 
         }
