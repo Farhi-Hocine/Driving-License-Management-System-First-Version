@@ -40,7 +40,7 @@ namespace DVLD_Business.Tests
 
             // Act
 
-            DataTable dt = DVLD_DataAccess.People.clsPersonDataAccess.GetAllPeople();
+            DataTable dt = DVLD_DataAccess.People.clsPersonData.GetAllPeople();
 
             // Assert
             Assert.IsTrue(dt.Rows.Count > 0);
@@ -50,7 +50,7 @@ namespace DVLD_Business.Tests
         public void GetAllPeople_ContainsExpectedColumns()
         {
             // Act
-            DataTable dt = DVLD_DataAccess.People.clsPersonDataAccess.GetAllPeople();
+            DataTable dt = DVLD_DataAccess.People.clsPersonData.GetAllPeople();
 
             // Assert
             Assert.IsTrue(dt.Columns.Contains("PersonID"));

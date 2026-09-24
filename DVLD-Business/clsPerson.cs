@@ -22,6 +22,7 @@ namespace DVLD_Business.People
         public DateTime DateOfBirth { set; get; }
         public string ImagePath { set; get; }
         public int CountryID { set; get; }
+        public clsCountry CountryInfo;
 
 
         //Default Constructor
@@ -60,6 +61,7 @@ namespace DVLD_Business.People
             DateOfBirth = dateOfBirth;
             ImagePath = imagePath;
             CountryID = countryID;
+            CountryInfo = clsCountry.FindCountry(CountryID);
             Gendor = gendor;
             _Mode = enMode.Update;
 
@@ -70,7 +72,7 @@ namespace DVLD_Business.People
             switch (_Mode)
             {
                 case enMode.AddNew:
-                    if (AddNewPerson())
+                    if (_AddNewPerson())
                     {
                         _Mode = enMode.Update;
                         return true;
@@ -93,16 +95,16 @@ namespace DVLD_Business.People
 
         private bool _UpdatePerson()
         {
-            bool isUpdated = clsPersonDataAccess.UpdatePerson(PersonId, NationalNo, FirstName, SecondName, ThirdName, LastName, Email
+            bool isUpdated = clsPersonData.UpdatePerson(PersonId, NationalNo, FirstName, SecondName, ThirdName, LastName, Email
                             , Phone, Address, DateOfBirth, CountryID, ImagePath, Gendor);
 
 
             return isUpdated;
         }
 
-        private bool AddNewPerson()
+        private bool _AddNewPerson()
         {
-            PersonId = clsPersonDataAccess.AddNewPerson(NationalNo, FirstName, SecondName, ThirdName, LastName, Email
+            PersonId = clsPersonData.AddNewPerson(NationalNo, FirstName, SecondName, ThirdName, LastName, Email
               , Phone, Address, DateOfBirth, CountryID, ImagePath, Gendor);
             return PersonId != -1;
 
@@ -122,7 +124,7 @@ namespace DVLD_Business.People
             string imagePath = "";
             int countryID = -1, gendor = 0;
 
-            if (clsPersonDataAccess.GetPersonById(ID, ref nationalNo, ref firstName, ref secondName, ref thirdName, ref lastName,
+            if (clsPersonData.GetPersonById(ID, ref nationalNo, ref firstName, ref secondName, ref thirdName, ref lastName,
                 ref email, ref phone, ref address, ref dateOfBirth, ref countryID, ref imagePath, ref gendor))
             {
                 return new clsPerson(ID, nationalNo, firstName, secondName, thirdName, lastName,
@@ -134,31 +136,31 @@ namespace DVLD_Business.People
 
         public static DataTable GetAllPeople()
         {
-            return clsPersonDataAccess.GetAllPeople();
+            return clsPersonData.GetAllPeople();
         }
         public static string[] GetColumnsNameFromPeopleTable()
         {
-            return clsPersonDataAccess.GetColumnsNameFromPeopleTable();
+            return clsPersonData.GetColumnsNameFromPeopleTable();
         }
 
         public static bool IsPersonExists(string nationalNo)
         {
-            return clsPersonDataAccess.IsPersonExists(nationalNo);
+            return clsPersonData.Find(nationalNo);
         }
 
         public static string[] GetAllCountries()
         {
-            return clsPersonDataAccess.GetAllCountries();
+            return clsPersonData.GetAllCountries();
         }
         public static DataTable GetCountries()
         {
-            return clsPersonDataAccess.GetCountries();
+            return clsPersonData.GetCountries();
         }
 
         public static bool DeletePerson(int ID)
         {
 
-            return clsPersonDataAccess.DeletPerson(ID);
+            return clsPersonData.DeletPerson(ID);
         }
 
 

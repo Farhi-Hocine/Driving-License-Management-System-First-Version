@@ -1,12 +1,11 @@
 ﻿using System;
 using System.Data;
 using System.Data.SqlClient;
-using System.Net;
-using System.Security.Policy;
+
 
 namespace DVLD_DataAccess.People
 {
-    public class clsPersonDataAccess
+    public class clsPersonData
     {
         public static bool GetPersonById(int ID, ref string NationalNo, ref string FirstName, ref string SecondName,
             ref string ThirdName,
@@ -77,7 +76,20 @@ namespace DVLD_DataAccess.People
             DataTable dt = new DataTable();
             SqlConnection connection = new SqlConnection(DVLD_DataAccess.clsDataAccessSettings.ConnectionString);
 
-            string query = @"select * from People;";
+            string query = @"SELECT People.PersonID, People.NationalNo,
+              People.FirstName, People.SecondName, People.ThirdName, People.LastName,
+			  People.DateOfBirth, People.Gendor,  
+				  CASE
+                  WHEN People.Gendor = 0 THEN 'Male'
+
+                  ELSE 'Female'
+
+                  END as GendorCaption ,
+			  People.Address, People.Phone, People.Email, 
+              People.NationalityCountryID, Countries.CountryName, People.ImagePath
+              FROM            People INNER JOIN
+                         Countries ON People.NationalityCountryID = Countries.CountryID
+                ORDER BY People.FirstName";
 
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -154,7 +166,7 @@ namespace DVLD_DataAccess.People
             return columnNames;
         }
 
-        public static bool IsPersonExists(string nationalNo)
+        public static bool Find(string nationalNo)
         {
             SqlConnection connection = new SqlConnection(DVLD_DataAccess.clsDataAccessSettings.ConnectionString);
 

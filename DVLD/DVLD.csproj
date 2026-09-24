@@ -53,6 +53,10 @@
     <Compile Include="frmMain.Designer.cs">
       <DependentUpon>frmMain.cs</DependentUpon>
     </Compile>
+    <Compile Include="Globla Classes\clsFormat.cs" />
+    <Compile Include="Globla Classes\clsGlobal.cs" />
+    <Compile Include="Globla Classes\clsUtil.cs" />
+    <Compile Include="Globla Classes\clsValidation.cs" />
     <Compile Include="People\Controls\uctrlShowPersonDetails.cs">
       <SubType>UserControl</SubType>
     </Compile>
