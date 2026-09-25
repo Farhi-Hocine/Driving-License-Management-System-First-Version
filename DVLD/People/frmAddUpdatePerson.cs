@@ -1,12 +1,13 @@
-﻿using DVLD_Business.People;
+﻿using DVLD.Globla_Classes;
+using DVLD_Business;
+using DVLD_Business.People;
 using System;
-using System.Data;
-using System.Windows.Forms;
-using System.ComponentModel.DataAnnotations;
-using System.Net.Mail;
 using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.Data;
 using System.IO;
-using DVLD.Globla_Classes;
+using System.Net.Mail;
+using System.Windows.Forms;
 
 namespace DVLD.People
 {
@@ -145,34 +146,90 @@ namespace DVLD.People
             pbPersonImage.Image = (rbMale.Checked ? Properties.Resources.Male_512 : Properties.Resources.Female_512);
         }
 
+        private bool _HandlePersonImage()
+        {
+
+            //this procedure will handle the person image,
+            //it will take care of deleting the old image from the folder
+            //in case the image changed. and it will rename the new image with guid and 
+            // place it in the images folder.
+
+
+            //_Person.ImagePath contains the old Image, we check if it changed then we copy the new image
+            if (_Person.ImagePath != pbPersonImage.ImageLocation)
+            {
+                if (_Person.ImagePath != "")
+                {
+                    //first we delete the old image from the folder in case there is any.
+
+                    try
+                    {
+                        File.Delete(_Person.ImagePath);
+                    }
+                    catch (IOException)
+                    {
+                        // We could not delete the file.
+                        //log it later   
+                    }
+                }
+
+                if (pbPersonImage.ImageLocation != null)
+                {
+                    //then we copy the new image to the image folder after we rename it
+                    string SourceImageFile = pbPersonImage.ImageLocation.ToString();
+
+                    if (clsUtil.CopyImageToProjectImagesFolder(ref SourceImageFile))
+                    {
+                        pbPersonImage.ImageLocation = SourceImageFile;
+                        return true;
+                    }
+                    else
+                    {
+                        MessageBox.Show("Error Copying Image File", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        return false;
+                    }
+                }
+
+            }
+            return true;
+        }
+
         private void btnSave_Click(object sender, EventArgs e)
         {
-            if (!CheckInformationValidation())
-            {
-                MessageBox.Show("There are some Mistakes in the Form","", MessageBoxButtons.OK ,MessageBoxIcon.Error);
-            }else
-            {
-                string OldImagePath = _Person.ImagePath;
-                FillPersonOject();
 
-                if (_Person.Save())
-                {
-                    // Invoke 
-                    PersonInfoBack?.Invoke(_Person);
-
-                    //Copy Person Image to Image floder
-                    RemoveOldImageAndCopyNewImage(OldImagePath);
-                    
-                    MessageBox.Show("The Person was saved successfully","",MessageBoxButtons.OK,MessageBoxIcon.Information);
-                    lblPersonID.Text = _Person.PersonId.ToString();
-                    lblTitle.Text = "Update Person";
-                }
-                
+            if (!this.ValidateChildren())
+            {
+                //Here we dont continue becuase the form is not valid
+                MessageBox.Show("Some fileds are not valide!, put the mouse over the red icon(s) to see the erro", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
 
             }
 
+            if (!_HandlePersonImage())
+                return;
+            _FillPersonOject();
 
-        }
+
+
+            if (_Person.Save())
+            {
+                lblPersonID.Text = _Person.PersonId.ToString();
+                //change form mode to update.
+                _Mode = enMode.Update;
+                lblTitle.Text = "Update Person";
+
+                MessageBox.Show("Data Saved Successfully.", "Saved", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+
+                // Trigger the event to send data back to the caller form.
+                PersonInfoBack?.Invoke(_Person);
+            }
+            else
+                MessageBox.Show("Error: Data Is not Saved Successfully.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+
+            }
+
 
         private void RemoveOldImageAndCopyNewImage(string OldImagePath)
         {
@@ -186,7 +243,7 @@ namespace DVLD.People
 
         }
 
-        private void FillPersonOject()
+        private void _FillPersonOject()
         {
             _Person.NationalNo = txtNationalNo.Text;
             _Person.FirstName = txtFirstName.Text;
@@ -208,58 +265,6 @@ namespace DVLD.People
               destination = "E:\\Images\\" + guid + Path.GetExtension(imagePath);
             }
             _Person.ImagePath = destination;
-
-        }
-
-        private bool CheckInformationValidation()
-        {
-            bool isValid = true;
-
-            if (!IsValidInput(txtFirstName))
-            {
-                isValid = false;
-                errorProvider1.SetError(txtFirstName, "Invalid FirstName");
-            }
-            else
-                errorProvider1.SetError(txtFirstName, null);
-
-            if (!IsValidInput(txtSecondName))
-            {
-                isValid = false;
-                errorProvider1.SetError(txtSecondName, "Invalid SecondName");
-            }
-            else
-                errorProvider1.SetError(txtSecondName, null);
-
-            if (!IsValidInput(txtLastName))
-            {
-                isValid = false;
-                errorProvider1.SetError(txtLastName, "Invalid LastName");
-            }else
-                errorProvider1.SetError(txtLastName, null);
-
-            if (!IsValidInput(txtAddress))
-            {
-                isValid = false;
-                errorProvider1.SetError(txtAddress, "Invalid Address");
-            }else
-                errorProvider1.SetError(txtAddress, null);
-
-            if (!IsValidInput(txtPhone))
-            {
-                isValid = false;
-                errorProvider1.SetError(txtPhone, "Invalid Phone Number");
-            }else
-                errorProvider1.SetError(txtPhone, null);
-
-            if (!IsValidInput(txtNationalNo))
-            {
-                isValid = false;
-                errorProvider1.SetError(txtNationalNo, "This Field is required");
-            }else
-                errorProvider1.SetError(txtNationalNo, null);
-
-            return isValid;
 
         }
 
