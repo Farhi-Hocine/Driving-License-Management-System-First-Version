@@ -50,7 +50,6 @@
             this.Controls.Add(this.uctrlShowPersonDetails1);
             this.Name = "frmShowPersonDetails";
             this.Text = "frmShowPersonDetails";
-            this.Load += new System.EventHandler(this.frmShowPersonDetails_Load);
             this.ResumeLayout(false);
 
         }
