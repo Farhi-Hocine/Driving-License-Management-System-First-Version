@@ -11,6 +11,9 @@ namespace DVLD.Global
     {
  
         clsPerson _Person;
+
+        public clsPerson SelectedPersonInfo => _Person;
+
         public uctrlShowPersonDetails()
         {
             InitializeComponent();
@@ -61,10 +64,6 @@ namespace DVLD.Global
 
         }
 
-        private void groupBox1_Enter(object sender, EventArgs e)
-        {
-
-        }
 
         private void llEditPersonInfo_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
@@ -79,5 +78,6 @@ namespace DVLD.Global
            _Person = Person;
             LoadPerson(_Person);
         }
+
     }
 }

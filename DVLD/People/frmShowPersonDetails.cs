@@ -31,13 +31,11 @@ namespace DVLD.People
         private void uctrlShowPersonDetails1_Load(object sender, EventArgs e)
         {
 
-            
 
             if (uctrlShowPersonDetails1.LoadPerson(_Person))
                 uctrlShowPersonDetails1.EditLink.Enabled = true;
             else
                 MessageBox.Show("Person Not Found ", "",MessageBoxButtons.OK, MessageBoxIcon.Error);
-            
               
         }
 

@@ -162,8 +162,7 @@ namespace DVLD.People
         {
             if (dgvPeople.SelectedRows.Count > 0)
             {
-                int selectedPersonID = (int)dgvPeople.SelectedRows[0].Cells[0].Value;
-                frmShowPersonDetails frm = new frmShowPersonDetails(clsPerson.Find(selectedPersonID));
+                frmShowPersonDetails frm = new frmShowPersonDetails(clsPerson.Find((int)dgvPeople.SelectedRows[0].Cells[0].Value));
                 frm.ShowDialog();
 
                 peopleData = clsPerson.GetAllPeople();

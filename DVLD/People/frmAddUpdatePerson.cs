@@ -231,18 +231,6 @@ namespace DVLD.People
             }
 
 
-        private void RemoveOldImageAndCopyNewImage(string OldImagePath)
-        {
-
-            if (!string.IsNullOrEmpty(_Person.ImagePath))
-                File.Copy(pbPersonImage.ImageLocation, _Person.ImagePath);
-            
-            if (!string.IsNullOrEmpty(OldImagePath))
-                File.Delete(OldImagePath);
- 
-
-        }
-
         private void _FillPersonOject()
         {
             _Person.NationalNo = txtNationalNo.Text;
@@ -266,11 +254,6 @@ namespace DVLD.People
             }
             _Person.ImagePath = destination;
 
-        }
-
-        private bool IsValidInput(Control ctrl)
-        {
-            return (ctrl.Text != string.Empty) && !(string.IsNullOrWhiteSpace(ctrl.Text));
         }
 
         private void btnClose_Click(object sender, EventArgs e)
