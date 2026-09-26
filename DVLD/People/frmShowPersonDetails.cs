@@ -23,11 +23,6 @@ namespace DVLD.People
             _Person = Person;
         }
 
-        private void frmShowPersonDetails_Load(object sender, EventArgs e)
-        {
-
-        }
-
         private void uctrlShowPersonDetails1_Load(object sender, EventArgs e)
         {
 
