@@ -1,11 +1,9 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Data.SqlClient;
-using DVLD_DataAccess;
 
 namespace DVLD_DataAccess
 {
-    public class clsCountryDataAccess
+    public class clsCountryData
     {
         public static bool FindCountry(int ID,ref string countryname)
         {

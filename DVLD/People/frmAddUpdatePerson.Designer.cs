@@ -176,7 +176,7 @@
             this.rbFemale.TabIndex = 8;
             this.rbFemale.Text = "Female";
             this.rbFemale.UseVisualStyleBackColor = true;
-            this.rbFemale.CheckedChanged += new System.EventHandler(this.rbFemale_CheckedChanged);
+            this.rbFemale.Click += new System.EventHandler(this.rbFemale_Click);
             // 
             // rbMale
             // 
@@ -189,7 +189,7 @@
             this.rbMale.TabStop = true;
             this.rbMale.Text = "Male";
             this.rbMale.UseVisualStyleBackColor = true;
-            this.rbMale.CheckedChanged += new System.EventHandler(this.rbMale_CheckedChanged);
+            this.rbMale.Click += new System.EventHandler(this.rbMale_Click);
             // 
             // label5
             // 
@@ -383,6 +383,7 @@
             this.txtAddress.Name = "txtAddress";
             this.txtAddress.Size = new System.Drawing.Size(539, 94);
             this.txtAddress.TabIndex = 12;
+            this.txtAddress.Validating += new System.ComponentModel.CancelEventHandler(this.TextBoxValidating);
             // 
             // label12
             // 
@@ -403,8 +404,7 @@
             this.txtEmail.Name = "txtEmail";
             this.txtEmail.Size = new System.Drawing.Size(167, 35);
             this.txtEmail.TabIndex = 10;
-            this.txtEmail.TextChanged += new System.EventHandler(this.txtEmail_TextChanged);
-            this.txtEmail.Leave += new System.EventHandler(this.txtEmail_Leave);
+            this.txtEmail.Validating += new System.ComponentModel.CancelEventHandler(this.txtEmail_Validating);
             // 
             // label6
             // 
@@ -425,8 +425,8 @@
             this.txtPhone.Name = "txtPhone";
             this.txtPhone.Size = new System.Drawing.Size(167, 35);
             this.txtPhone.TabIndex = 9;
-            this.txtPhone.TextChanged += new System.EventHandler(this.txtPhone_TextChanged);
-            this.txtPhone.Leave += new System.EventHandler(this.txtPhone_Leave);
+            this.txtPhone.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtPhone_KeyPress);
+            this.txtPhone.Validating += new System.ComponentModel.CancelEventHandler(this.TextBoxValidating);
             // 
             // label4
             // 
@@ -459,6 +459,7 @@
             this.txtNationalNo.Size = new System.Drawing.Size(167, 35);
             this.txtNationalNo.TabIndex = 5;
             this.txtNationalNo.Leave += new System.EventHandler(this.txtNationalNo_Leave);
+            this.txtNationalNo.Validating += new System.ComponentModel.CancelEventHandler(this.TextBoxValidating);
             // 
             // label2
             // 
@@ -479,6 +480,7 @@
             this.txtLastName.Name = "txtLastName";
             this.txtLastName.Size = new System.Drawing.Size(167, 35);
             this.txtLastName.TabIndex = 4;
+            this.txtLastName.Validating += new System.ComponentModel.CancelEventHandler(this.TextBoxValidating);
             // 
             // txtThirdName
             // 
@@ -497,6 +499,7 @@
             this.txtSecondName.Name = "txtSecondName";
             this.txtSecondName.Size = new System.Drawing.Size(167, 35);
             this.txtSecondName.TabIndex = 2;
+            this.txtSecondName.Validating += new System.ComponentModel.CancelEventHandler(this.TextBoxValidating);
             // 
             // label1
             // 
@@ -517,7 +520,7 @@
             this.txtFirstName.Name = "txtFirstName";
             this.txtFirstName.Size = new System.Drawing.Size(167, 35);
             this.txtFirstName.TabIndex = 1;
-            this.txtFirstName.TextChanged += new System.EventHandler(this.txtFirstName_TextChanged);
+            this.txtFirstName.Validating += new System.ComponentModel.CancelEventHandler(this.TextBoxValidating);
             // 
             // pbPersonImage
             // 

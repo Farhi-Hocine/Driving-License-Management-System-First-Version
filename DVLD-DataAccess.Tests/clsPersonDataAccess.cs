@@ -26,7 +26,7 @@ namespace DVLD_DataAccess.Tests
             int gendor = 0;
 
             // Act
-            bool result = People.clsPersonDataAccess.GetPersonById(
+            bool result = People.clsPersonData.GetPersonById(
                 personID,
                 ref nationalNo,
                 ref firstName,
@@ -51,7 +51,7 @@ namespace DVLD_DataAccess.Tests
 
             // Act
 
-            DataTable dt = People.clsPersonDataAccess.GetAllPeople();
+            DataTable dt = People.clsPersonData.GetAllPeople();
 
             // Assert
             Assert.IsNotNull(dt);
@@ -64,7 +64,7 @@ namespace DVLD_DataAccess.Tests
 
             // Act
 
-            DataTable dt = People.clsPersonDataAccess.GetAllPeople();
+            DataTable dt = People.clsPersonData.GetAllPeople();
 
             // Assert
             Assert.IsTrue(dt.Rows.Count > 0);
@@ -74,7 +74,7 @@ namespace DVLD_DataAccess.Tests
         public void GetAllPeople_ContainsExpectedColumns()
         {
             // Act
-            DataTable dt = People.clsPersonDataAccess.GetAllPeople();
+            DataTable dt = People.clsPersonData.GetAllPeople();
 
             // Assert
             Assert.IsTrue(dt.Columns.Contains("PersonID"));
@@ -89,7 +89,7 @@ namespace DVLD_DataAccess.Tests
         public void GetColumnsNameFromPeopleTable_IsNotEmpty()
         {
             // Act
-            string[] arr = People.clsPersonDataAccess.GetColumnsNameFromPeopleTable();
+            string[] arr = People.clsPersonData.GetColumnsNameFromPeopleTable();
 
             // Assert
             Assert.IsTrue(arr.Length > 0);
@@ -101,7 +101,7 @@ namespace DVLD_DataAccess.Tests
         {
             string NatationalNo = "n4";
             // Act
-            bool Exist = People.clsPersonDataAccess.IsPersonExists(NatationalNo);
+            bool Exist = People.clsPersonData.Find(NatationalNo);
             // Assert
             Assert.IsTrue(Exist);
 
@@ -112,7 +112,7 @@ namespace DVLD_DataAccess.Tests
         {
             string NatationalNo = "N";
             // Act
-            bool Exist = People.clsPersonDataAccess.IsPersonExists(NatationalNo);
+            bool Exist = People.clsPersonData.Find(NatationalNo);
             // Assert
             Assert.IsFalse(Exist);
 
@@ -122,7 +122,7 @@ namespace DVLD_DataAccess.Tests
         public void GetAllCountries_ShouldNotBeEmpty()
         {
             // Act
-            string[] Countries = People.clsPersonDataAccess.GetAllCountries();
+            string[] Countries = People.clsPersonData.GetAllCountries();
             // Assert
             Assert.IsNotNull(Countries);
             Assert.IsTrue(Countries.Count() >0);
@@ -147,7 +147,7 @@ namespace DVLD_DataAccess.Tests
             int CountryID = 1; // adjust if your Countries table uses a different seed ID
 
             // Act
-            int newId = People.clsPersonDataAccess.AddNewPerson(
+            int newId = People.clsPersonData.AddNewPerson(
                  NationalNo,
                  FirstName,
                  SecondName,
@@ -178,7 +178,7 @@ namespace DVLD_DataAccess.Tests
             string imagePath = "";
             int gendor = 0;
 
-            bool found = People.clsPersonDataAccess.GetPersonById(
+            bool found = People.clsPersonData.GetPersonById(
                 newId,
                 ref nationalNo,
                 ref firstName,
@@ -219,7 +219,7 @@ namespace DVLD_DataAccess.Tests
             string imagePath = null;
             int countryID = 2;
 
-            int personId = People.clsPersonDataAccess.AddNewPerson(
+            int personId = People.clsPersonData.AddNewPerson(
                 nationalNo,
                 firstName,
                 secondName,
@@ -249,7 +249,7 @@ namespace DVLD_DataAccess.Tests
             int updatedCountryID = countryID;
             int updatedGendor = 0;
 
-            bool updateResult = People.clsPersonDataAccess.UpdatePerson(
+            bool updateResult = People.clsPersonData.UpdatePerson(
                 personId,
                 updatedNationalNo,
                 updatedFirstName,
@@ -281,7 +281,7 @@ namespace DVLD_DataAccess.Tests
             string img = "";
             int gotGendor = -1;
 
-            bool found = People.clsPersonDataAccess.GetPersonById(
+            bool found = People.clsPersonData.GetPersonById(
                 personId,
                 ref nat,
                 ref fn,

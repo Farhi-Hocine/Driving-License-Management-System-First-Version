@@ -24,7 +24,7 @@ namespace DVLD_Business
 
             string countryname = "";
 
-             if(clsCountryDataAccess.FindCountry( ID, ref countryname))
+             if(clsCountryData.FindCountry( ID, ref countryname))
                 return new clsCountry(ID, countryname);
             else
                 return null;

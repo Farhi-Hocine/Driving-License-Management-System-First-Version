@@ -1,5 +1,4 @@
-﻿using DVLD.Global;
-using DVLD_Business.People;
+﻿using DVLD_Business.People;
 using System;
 using System.Data;
 using System.Windows.Forms;
@@ -67,16 +66,9 @@ namespace DVLD.People
             }
             else
             {
-                try
-                {
-                    dv.RowFilter = Filter;
-                    dgvPeople.DataSource = dv;
-                }
-                catch (Exception ex)
-                {
-                    Console.WriteLine(ex.Message);
-                }
 
+                dv.RowFilter = Filter;
+                dgvPeople.DataSource = dv;
             }
         }
         private string CreateFilter()
@@ -152,13 +144,13 @@ namespace DVLD.People
 
                     if (clsPerson.DeletePerson(selectedPersonID))
                     {
-                        MessageBox.Show( "Successful Delete");
+                        MessageBox.Show("Successful Delete");
                         peopleData = clsPerson.GetAllPeople();
                         _LoadDgvPeopleWithData();
                     }
                     else
                     {
-                        MessageBox.Show("Person Can not be deleted because there are linked data to him !","",MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show("Person Can not be deleted because there are linked data to him !", "", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
 
                 }
@@ -170,8 +162,7 @@ namespace DVLD.People
         {
             if (dgvPeople.SelectedRows.Count > 0)
             {
-                int selectedPersonID = (int)dgvPeople.SelectedRows[0].Cells[0].Value;
-                frmShowPersonDetails frm = new frmShowPersonDetails(clsPerson.Find(selectedPersonID));
+                frmShowPersonDetails frm = new frmShowPersonDetails(clsPerson.Find((int)dgvPeople.SelectedRows[0].Cells[0].Value));
                 frm.ShowDialog();
 
                 peopleData = clsPerson.GetAllPeople();
