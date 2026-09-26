@@ -13,7 +13,7 @@ namespace DVLD
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new People.frmShowPeopleList());
+            Application.Run(new People.TestFormWithFilter());
         }
     }
 }
