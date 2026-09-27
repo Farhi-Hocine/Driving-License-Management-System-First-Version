@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Data;
 using System.Data.SqlClient;
+using System.Net;
+using System.Security.Policy;
 
 
 namespace DVLD_DataAccess.People
@@ -433,6 +435,61 @@ SELECT SCOPE_IDENTITY();";
             }
 
             return  numberOfRowAffected > 0;
+        }
+
+        public static bool GetPersonByNationalNo(string nationalNo, ref int id, ref string firstName, ref string secondName, ref string thirdName, ref string lastName, ref string email, ref string phone, ref string address, ref DateTime dateOfBirth, ref int countryID, ref string imagePath, ref int gendor)
+        {
+            SqlConnection connection = new SqlConnection(DVLD_DataAccess.clsDataAccessSettings.ConnectionString);
+
+            string query = @"select * from People Where NationalNo = @NationalNo;";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("NationalNo", nationalNo);
+
+
+            bool isFound = false;
+
+            try
+            {
+
+                connection.Open();
+
+                SqlDataReader reader = command.ExecuteReader();
+
+                if (reader.Read())
+                {
+                    isFound = true;
+                    id = (int)reader["PersonID"];
+                    firstName = (string)reader["FirstName"];
+                    secondName = (string)reader["SecondName"];
+                    thirdName = (reader["ThirdName"] != DBNull.Value) ? (string)reader["ThirdName"] : "";
+                    lastName = (string)reader["LastName"];
+                    email = reader["Email"] == DBNull.Value ? "" : (string)reader["Email"];
+                    phone = (string)reader["Phone"];
+                    address = (string)reader["Address"];
+                    dateOfBirth = (DateTime)reader["DateOfBirth"];
+                    imagePath = (reader["ImagePath"] != DBNull.Value) ? (string)reader["ImagePath"] : "";
+                    countryID = (int)reader["NationalityCountryID"];
+                    gendor = (byte)reader["Gendor"];
+
+
+                }
+                reader.Close();
+
+
+            }
+            catch (Exception ex)
+            {
+                isFound = false;
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return isFound;
+
         }
     }
 }

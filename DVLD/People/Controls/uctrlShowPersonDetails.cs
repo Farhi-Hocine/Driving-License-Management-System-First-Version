@@ -79,5 +79,9 @@ namespace DVLD.Global
             LoadPerson(_Person);
         }
 
+        private void groupBox1_Enter(object sender, EventArgs e)
+        {
+
+        }
     }
 }

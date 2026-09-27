@@ -133,6 +133,29 @@ namespace DVLD_Business.People
             return null;
 
         }
+        public static clsPerson Find(string NationalNo)
+        {
+            int ID = -1;
+            string firstName = "";
+            string secondName = "";
+            string thirdName = "";
+            string lastName = "";
+            string email = "";
+            string phone = "";
+            string address = "";
+            DateTime dateOfBirth = DateTime.Now;
+            string imagePath = "";
+            int countryID = -1, gendor = 0;
+
+            if (clsPersonData.GetPersonByNationalNo(NationalNo, ref ID, ref firstName, ref secondName, ref thirdName, ref lastName,
+                ref email, ref phone, ref address, ref dateOfBirth, ref countryID, ref imagePath, ref gendor))
+            {
+                return new clsPerson(ID, NationalNo, firstName, secondName, thirdName, lastName,
+                    email, phone, address, dateOfBirth, imagePath, countryID, gendor);
+            }
+            return null;
+
+        }
 
         public static DataTable GetAllPeople()
         {
