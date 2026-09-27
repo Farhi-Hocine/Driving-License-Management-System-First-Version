@@ -307,7 +307,84 @@ namespace DVLD_DataAccess.Tests
             Assert.AreEqual(updatedGendor, gotGendor, "Gendor was not updated.");
         }
 
+        [TestMethod]
+        public void GetPersonByNationalNo_ShouldReturnPerson()
+        {
+            // Arrange - insert a unique person to look up by NationalNo
+            string nationalNo = "NAT" + Guid.NewGuid().ToString("N").Substring(0, 8);
+            string firstName = "Lookup";
+            string secondName = "Test";
+            string thirdName = null;
+            string lastName = "User";
+            int gendor = 1;
+            string email = "lookup@example.com";
+            string phone = "5550001111";
+            string address = "Lookup Address";
+            DateTime dateOfBirth = new DateTime(1990, 4, 4);
+            string imagePath = null;
+            int countryID = 2;
 
+            int personId = People.clsPersonData.AddNewPerson(
+                nationalNo,
+                firstName,
+                secondName,
+                thirdName,
+                lastName,
+                email,
+                phone,
+                address,
+                dateOfBirth,
+                countryID,
+                imagePath,
+                gendor);
+
+            Assert.IsTrue(personId > 0, "Failed to insert person for GetPersonByNationalNo test.");
+
+            try
+            {
+                // Act - call GetPersonByNationalNo
+                int foundId = -1;
+                string foundFirst = "";
+                string foundSecond = "";
+                string foundThird = "";
+                string foundLast = "";
+                string foundEmail = "";
+                string foundPhone = "";
+                string foundAddress = "";
+                DateTime foundDob = DateTime.MinValue;
+                int foundCountry = -1;
+                string foundImage = "";
+                int foundGendor = -1;
+
+                bool found = People.clsPersonData.GetPersonByNationalNo(
+                    nationalNo,
+                    ref foundId,
+                    ref foundFirst,
+                    ref foundSecond,
+                    ref foundThird,
+                    ref foundLast,
+                    ref foundEmail,
+                    ref foundPhone,
+                    ref foundAddress,
+                    ref foundDob,
+                    ref foundCountry,
+                    ref foundImage,
+                    ref foundGendor);
+
+                // Assert
+                Assert.IsTrue(found, "GetPersonByNationalNo returned false for an existing NationalNo.");
+                Assert.AreEqual(personId, foundId, "Returned PersonID does not match inserted ID.");
+                Assert.AreEqual(firstName, foundFirst, "FirstName mismatch.");
+                Assert.AreEqual(lastName, foundLast, "LastName mismatch.");
+                Assert.AreEqual(countryID, foundCountry, "CountryID mismatch.");
+            }
+            finally
+            {
+                // Cleanup - remove inserted test data
+                bool deleted = People.clsPersonData.DeletPerson(personId);
+                Assert.IsTrue(deleted, "Cleanup failed: could not delete test person.");
+            }
+        }
 
     }
 }
