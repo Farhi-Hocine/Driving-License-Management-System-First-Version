@@ -1,12 +1,7 @@
 ﻿using DVLD_Business.Users;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
+using System.CodeDom.Compiler;
 using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace DVLD.User
@@ -14,6 +9,7 @@ namespace DVLD.User
     public partial class frmUsersList : Form
     {
         static private DataTable _AllUsers = clsUser.GetAllUsers();
+        private string ColumnName;
         public frmUsersList()
         {
             InitializeComponent();
@@ -22,6 +18,81 @@ namespace DVLD.User
         private void frmUsersList_Load(object sender, EventArgs e)
         {
             dgvUsers.DataSource = _AllUsers;
+        }
+
+        private void cbFilterBy_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            _DisplayTxtBoxOrCbBox();
+
+            ColumnName = _GetColumnName();
+        }
+
+        //Get the column name from the cbFilterBy and modify it to match the name of the data table column
+        private string _GetColumnName()
+        {
+            return cbFilterBy.Text.Replace(" ", "");
+        }
+
+        private void _DisplayTxtBoxOrCbBox()
+        {
+            _AllUsers.DefaultView.RowFilter = "";
+
+            if (cbFilterBy.Text == "None")
+            {
+                txtFilterValue.Visible = false;
+                cbIsActive.Visible = false;
+                return;
+            }
+            if (cbFilterBy.Text == "Is Active")
+            {
+                txtFilterValue.Clear();
+                txtFilterValue.Visible = false;
+                cbIsActive.Visible = true;
+                return;
+            }
+
+            txtFilterValue.Clear();
+            cbIsActive.Visible = false;
+            txtFilterValue.Visible = true;
+
+
+        }
+
+        private void txtFilterValue_TextChanged(object sender, EventArgs e)
+        {
+
+
+            _AllUsers.DefaultView.RowFilter = _CreateFilter();
+        }
+
+        private string _CreateFilter()
+        {
+
+            if (txtFilterValue.Visible)
+            {
+                if (ColumnName == "None" || string.IsNullOrEmpty(txtFilterValue.Text.Trim()))
+                    return string.Empty;
+
+                if (ColumnName == "PersonID" || ColumnName == "UserID")
+                    return string.Format("[{0}] = {1}", ColumnName, txtFilterValue.Text.Trim());
+
+                return string.Format("[{0}] LIKE '{1}%'", ColumnName, txtFilterValue.Text.Trim());
+            }
+
+            //cbIsActive is visible
+
+
+
+            if (cbIsActive.Text != "All")
+                return string.Format("[{0}] = {1}", ColumnName, cbIsActive.Text == "Yes");
+
+            return string.Empty;
+
+        }
+
+        private void cbIsActive_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            _AllUsers.DefaultView.RowFilter = _CreateFilter();
         }
     }
 }
