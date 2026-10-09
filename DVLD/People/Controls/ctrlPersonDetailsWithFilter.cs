@@ -15,6 +15,7 @@ namespace DVLD.People.Controls
     {
 
         clsPerson _Person;
+        int _PersonID =-1;
         public bool FilterEnabled
         {
             get { return gbFilters.Enabled; }
@@ -41,6 +42,10 @@ namespace DVLD.People.Controls
 
         private void txtFilterValue_KeyPress(object sender, KeyPressEventArgs e)
         {
+            // Check if the pressed key is Enter (character code 13)
+            if (e.KeyChar == (char)13)
+                btnFind.PerformClick();
+
             if (cbFilterBy.Text == "Person ID")
                     e.Handled = !char.IsDigit(e.KeyChar) && !char.IsControl(e.KeyChar);   
             
@@ -55,7 +60,6 @@ namespace DVLD.People.Controls
         {
             if (!this.ValidateChildren())
             {
-                MessageBox.Show("Error","Required Field missing",MessageBoxButtons.OK,MessageBoxIcon.Error);
                 return;
             }
 
@@ -71,6 +75,7 @@ namespace DVLD.People.Controls
 
             if(_Person != null)
             {
+                _PersonID = _Person.PersonId;
                 uctrlShowPersonDetails1.LoadPerson(_Person);
                 uctrlShowPersonDetails1.EditLink.Enabled = true;
             }
@@ -86,6 +91,24 @@ namespace DVLD.People.Controls
             }
             else
                 errorProvider1.Clear();
+        }
+
+        private void btnAddNewPerson_Click(object sender, EventArgs e)
+        {
+            
+            frmAddUpdatePerson frm = new frmAddUpdatePerson(-1);
+            frm.PersonInfoBack += Frm_PersonInfoBack;
+            frm.ShowDialog();
+        }
+
+        private void Frm_PersonInfoBack(clsPerson _Person)
+        {
+            uctrlShowPersonDetails1.LoadPerson(_Person);
+            _PersonID = _Person.PersonId;
+            cbFilterBy.SelectedIndex = 1;
+            txtFilterValue.Text = _Person.PersonId.ToString();
+            uctrlShowPersonDetails1.EditLink.Enabled = true;
+
         }
     }
 }
