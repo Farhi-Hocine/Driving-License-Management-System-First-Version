@@ -35,11 +35,6 @@ namespace DVLD.People.Controls
             cbFilterBy.SelectedIndex = 0;
         }
 
-        private void ctrlPersonDetailsWithFilter_Load(object sender, EventArgs e)
-        {
-
-        }
-
         private void txtFilterValue_KeyPress(object sender, KeyPressEventArgs e)
         {
             // Check if the pressed key is Enter (character code 13)
@@ -73,12 +68,19 @@ namespace DVLD.People.Controls
                 _Person = clsPerson.Find(txtFilterValue.Text.Trim());
             }
 
-            if(_Person != null)
+            if (_Person != null)
             {
                 _PersonID = _Person.PersonId;
                 uctrlShowPersonDetails1.LoadPerson(_Person);
                 uctrlShowPersonDetails1.EditLink.Enabled = true;
             }
+            else
+            {
+                MessageBox.Show("Person Not Found");
+                uctrlShowPersonDetails1.ResetToDefaultValues();
+
+            }
+                
         }
 
         private void txtFilterValue_Validating(object sender, CancelEventArgs e)
@@ -108,6 +110,11 @@ namespace DVLD.People.Controls
             cbFilterBy.SelectedIndex = 1;
             txtFilterValue.Text = _Person.PersonId.ToString();
             uctrlShowPersonDetails1.EditLink.Enabled = true;
+
+        }
+
+        private void ctrlPersonDetailsWithFilter_Load(object sender, EventArgs e)
+        {
 
         }
     }

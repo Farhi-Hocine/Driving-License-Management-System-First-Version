@@ -17,6 +17,7 @@ namespace DVLD.Global
         public uctrlShowPersonDetails()
         {
             InitializeComponent();
+
         }
 
         public LinkLabel EditLink
@@ -33,6 +34,7 @@ namespace DVLD.Global
             if (_Person == null)
             {
                 MessageBox.Show($"Person Not Found with ID ={Person.PersonId} ", "", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ResetToDefaultValues();
                 return false;
             }
             else
@@ -41,6 +43,23 @@ namespace DVLD.Global
                 return true;
             }
         }
+
+        public void ResetToDefaultValues()
+        {
+            lblCountry.Text = "[????]";
+            lblPhone.Text = "[????]";
+            lblDateOfBirth.Text = "[????]";
+            lblGendor.Text = "[????]";
+            lblAddress.Text = "[????]";
+            lblEmail.Text = "[????]";
+            lblNationalNo.Text = "[????]";
+            lblFullName.Text = "[????]";
+            lblPersonID.Text = "[????]";
+            pbPersonImage.Image = Properties.Resources.Male_512;
+            _Person = null;
+
+        }
+
         private void uctrlShowPersonDetails_Load(object sender, EventArgs e)
         {
             
