@@ -141,5 +141,25 @@ namespace DVLD.User
             _AllUsers = clsUser.GetAllUsers();
             dgvUsers.DataSource = _AllUsers;
         }
+
+        private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            DialogResult response = MessageBox.Show($"Do you Want To remove this User : {dgvUsers.SelectedRows[0].Cells[2].Value} with ID = {dgvUsers.SelectedRows[0].Cells[0].Value}",
+                "Be Carfull",MessageBoxButtons.YesNo,MessageBoxIcon.Warning);
+            if (response == DialogResult.Yes)
+            {
+                if (clsUser.DeleteUser(Convert.ToInt32(dgvUsers.SelectedRows[0].Cells[0].Value)))
+                {
+                    MessageBox.Show("Deletion Successfully", "Person Deleted");
+                    //Refesh Data
+                    _AllUsers = clsUser.GetAllUsers();
+                    dgvUsers.DataSource = _AllUsers;
+                }
+                else
+                    MessageBox.Show("Person is not deleted", "This User Has Related Data",MessageBoxButtons.OK,MessageBoxIcon.Error);
+
+            }
+
+        }
     }
 }
