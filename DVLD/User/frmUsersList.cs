@@ -122,5 +122,24 @@ namespace DVLD.User
             frmShowUserDetails frmUserDetails = new frmShowUserDetails((int)dgvUsers.SelectedRows[0].Cells[0].Value);
             frmUserDetails.ShowDialog();
         }
+
+        private void toolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+            frmAddUpdateUser frmAddUser = new frmAddUpdateUser();
+            frmAddUser.ShowDialog();
+            //Refresh Data
+            _AllUsers = clsUser.GetAllUsers();
+            dgvUsers.DataSource = _AllUsers;
+        }
+
+        private void ChangePasswordtoolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            
+            frmChangePassword frmChangePassword = new frmChangePassword(Convert.ToInt32(dgvUsers.SelectedRows[0].Cells[0].Value));
+            frmChangePassword.ShowDialog();
+            //Refresh
+            _AllUsers = clsUser.GetAllUsers();
+            dgvUsers.DataSource = _AllUsers;
+        }
     }
 }
