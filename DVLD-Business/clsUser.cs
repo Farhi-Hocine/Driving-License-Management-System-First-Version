@@ -20,7 +20,7 @@ namespace DVLD_Business.Users
         public clsUser()
         {
             UserID = -1;
-            Person.PersonId = -1;
+            Person = new clsPerson();
             Person = null;
             UserName = string.Empty;
             PassWord = string.Empty;
@@ -133,6 +133,11 @@ namespace DVLD_Business.Users
         public static bool DeleteUser(int userID)
         {
             return clsUserData.DeleteUser(userID);
+        }
+
+        public static bool DoesUserExist(string UserName)
+        {
+            return clsUserData.DoesUserExist(UserName);
         }
     }
 }
