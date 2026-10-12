@@ -94,5 +94,26 @@ namespace DVLD.User
         {
             _AllUsers.DefaultView.RowFilter = _CreateFilter();
         }
+
+        private void btnAddUser_Click(object sender, EventArgs e)
+        {
+            frmAddUpdateUser frm = new frmAddUpdateUser();
+            frm.ShowDialog();
+
+            //Refresh Data
+            _AllUsers = clsUser.GetAllUsers();
+        }
+
+        private void editToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int selectedUserID = (int)dgvUsers.SelectedRows[0].Cells[0].Value;
+            frmAddUpdateUser frmUpdate = new frmAddUpdateUser(selectedUserID);
+
+            frmUpdate.ShowDialog();
+
+            //Refresh Data
+            _AllUsers = clsUser.GetAllUsers();
+            dgvUsers.DataSource = _AllUsers;
+        }
     }
 }

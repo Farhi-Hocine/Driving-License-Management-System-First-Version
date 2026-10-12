@@ -117,5 +117,15 @@ namespace DVLD.People.Controls
         {
 
         }
+
+        public void LoadPersonInfo()
+        {
+            uctrlShowPersonDetails1.LoadPerson(_Person);
+
+            // Fill the text box of filter value
+            cbFilterBy.SelectedIndex = 1;// filter By PersonID
+            txtFilterValue.Text = _Person.PersonId.ToString();
+
+        }
     }
 }
