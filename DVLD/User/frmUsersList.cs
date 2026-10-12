@@ -115,5 +115,12 @@ namespace DVLD.User
             _AllUsers = clsUser.GetAllUsers();
             dgvUsers.DataSource = _AllUsers;
         }
+
+        private void showDetailsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            // show user deatails
+            frmShowUserDetails frmUserDetails = new frmShowUserDetails((int)dgvUsers.SelectedRows[0].Cells[0].Value);
+            frmUserDetails.ShowDialog();
+        }
     }
 }
