@@ -1,4 +1,5 @@
-﻿using DVLD.Globla_Classes;
+﻿using DVLD.Applications.Application_Types;
+using DVLD.Globla_Classes;
 using DVLD.Login;
 using DVLD.People;
 using DVLD.User;
@@ -72,7 +73,19 @@ namespace DVLD
 
         private void frmMain_FormClosed(object sender, FormClosedEventArgs e)
         {
-            _frmLogin.Close();
+            if (_frmLogin!=null)
+                _frmLogin.Close();
+        }
+
+        private void manageApplicationTypesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmListApplicationTypes frm = new frmListApplicationTypes();
+            frm.ShowDialog();
+        }
+
+        private void msMainMenue_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+        {
+
         }
     }
 }
