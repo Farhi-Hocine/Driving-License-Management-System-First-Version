@@ -346,5 +346,41 @@ namespace DVLD_DataAccess
             return isFound;
         }
 
+        public static bool ConfirmUserNameAndPassWord(string userName, string password)
+        {
+            bool isFound = false;
+
+            SqlConnection connection =
+                new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string query = @"
+                SELECT 1
+                FROM Users
+                WHERE UserName = @UserName and Password=@Password;";
+
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@UserName", userName);
+            command.Parameters.AddWithValue("@Password", password);
+
+            try
+            {
+                connection.Open();
+
+                object result = command.ExecuteScalar();
+
+                isFound = result != null;
+            }
+            catch (Exception)
+            {
+                isFound = false;
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return isFound;
+
+        }
     }
 }

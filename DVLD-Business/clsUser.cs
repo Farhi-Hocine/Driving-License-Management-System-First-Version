@@ -139,5 +139,11 @@ namespace DVLD_Business.Users
         {
             return clsUserData.DoesUserExist(UserName);
         }
+
+        public static bool ConfirmUserNameAndPassword(string UserName, string Password)
+        {
+            return clsUserData.ConfirmUserNameAndPassWord(UserName,Password);
+
+        }
     }
 }

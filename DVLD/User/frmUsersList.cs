@@ -61,13 +61,12 @@ namespace DVLD.User
         private void txtFilterValue_TextChanged(object sender, EventArgs e)
         {
 
-
             _AllUsers.DefaultView.RowFilter = _CreateFilter();
         }
 
         private string _CreateFilter()
         {
-
+            
             if (txtFilterValue.Visible)
             {
                 if (ColumnName == "None" || string.IsNullOrEmpty(txtFilterValue.Text.Trim()))

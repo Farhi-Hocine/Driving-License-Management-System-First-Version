@@ -1,12 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using DVLD_Business.Users;
+
 
 namespace DVLD.Globla_Classes
 {
     internal class clsGlobal
     {
+        public static clsUser CurrentUser;
     }
 }
