@@ -3,8 +3,10 @@ using DVLD.Globla_Classes;
 using DVLD.Login;
 using DVLD.People;
 using DVLD.User;
+using DVLD.Tests;
 using System;
 using System.Windows.Forms;
+using DVLD.Tests.Test_Types;
 
 namespace DVLD
 {
@@ -86,6 +88,12 @@ namespace DVLD
         private void msMainMenue_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
         {
 
+        }
+
+        private void manageTestTypesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmListTestTypes frm = new frmListTestTypes();
+            frm.ShowDialog();
         }
     }
 }
