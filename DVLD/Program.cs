@@ -1,4 +1,6 @@
-﻿using System;
+﻿using DVLD.Applications.Application_Types;
+using DVLD.Login;
+using System;
 using System.Windows.Forms;
 
 namespace DVLD
@@ -13,7 +15,7 @@ namespace DVLD
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new frmMain(null));
+            Application.Run(new frmLogin());
         }
     }
 }

@@ -7,6 +7,7 @@ using DVLD.Tests;
 using System;
 using System.Windows.Forms;
 using DVLD.Tests.Test_Types;
+using DVLD.Applications.Local_Driving_License;
 
 namespace DVLD
 {
@@ -93,6 +94,12 @@ namespace DVLD
         private void manageTestTypesToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmListTestTypes frm = new frmListTestTypes();
+            frm.ShowDialog();
+        }
+
+        private void localLicenseToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmAddUpdateLocalDrivingLicesnseApplication frm = new frmAddUpdateLocalDrivingLicesnseApplication();
             frm.ShowDialog();
         }
     }
