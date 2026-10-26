@@ -33,8 +33,11 @@ namespace DVLD.Applications.Local_Driving_License
             this.lblTitle = new System.Windows.Forms.Label();
             this.tcApplicationInfo = new System.Windows.Forms.TabControl();
             this.tpPersonalInfo = new System.Windows.Forms.TabPage();
+            this.btnApplicationInfoNext = new System.Windows.Forms.Button();
             this.ctrlPersonCardWithFilter1 = new DVLD.People.Controls.ctrlPersonDetailsWithFilter();
             this.tpApplicationInfo = new System.Windows.Forms.TabPage();
+            this.pictureBox2 = new System.Windows.Forms.PictureBox();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.label1 = new System.Windows.Forms.Label();
             this.lblCreatedByUser = new System.Windows.Forms.Label();
             this.lblFees = new System.Windows.Forms.Label();
@@ -45,9 +48,6 @@ namespace DVLD.Applications.Local_Driving_License
             this.label5 = new System.Windows.Forms.Label();
             this.lblLocalDrivingLicebseApplicationID = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
-            this.btnApplicationInfoNext = new System.Windows.Forms.Button();
-            this.pictureBox2 = new System.Windows.Forms.PictureBox();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
             this.pictureBox6 = new System.Windows.Forms.PictureBox();
             this.pictureBox4 = new System.Windows.Forms.PictureBox();
@@ -96,6 +96,20 @@ namespace DVLD.Applications.Local_Driving_License
             this.tpPersonalInfo.Text = "Personal Info";
             this.tpPersonalInfo.UseVisualStyleBackColor = true;
             // 
+            // btnApplicationInfoNext
+            // 
+            this.btnApplicationInfoNext.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnApplicationInfoNext.Image = global::DVLD.Properties.Resources.Next_32;
+            this.btnApplicationInfoNext.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.btnApplicationInfoNext.Location = new System.Drawing.Point(706, 404);
+            this.btnApplicationInfoNext.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.btnApplicationInfoNext.Name = "btnApplicationInfoNext";
+            this.btnApplicationInfoNext.Size = new System.Drawing.Size(126, 37);
+            this.btnApplicationInfoNext.TabIndex = 119;
+            this.btnApplicationInfoNext.Text = "Next";
+            this.btnApplicationInfoNext.UseVisualStyleBackColor = true;
+            this.btnApplicationInfoNext.Click += new System.EventHandler(this.btnApplicationInfoNext_Click);
+            // 
             // ctrlPersonCardWithFilter1
             // 
             this.ctrlPersonCardWithFilter1.AutoValidate = System.Windows.Forms.AutoValidate.EnableAllowFocusChange;
@@ -133,6 +147,26 @@ namespace DVLD.Applications.Local_Driving_License
             this.tpApplicationInfo.TabIndex = 1;
             this.tpApplicationInfo.Text = "Application Info.";
             this.tpApplicationInfo.UseVisualStyleBackColor = true;
+            // 
+            // pictureBox2
+            // 
+            this.pictureBox2.Image = global::DVLD.Properties.Resources.Number_32;
+            this.pictureBox2.Location = new System.Drawing.Point(229, 58);
+            this.pictureBox2.Name = "pictureBox2";
+            this.pictureBox2.Size = new System.Drawing.Size(31, 26);
+            this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox2.TabIndex = 144;
+            this.pictureBox2.TabStop = false;
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Image = global::DVLD.Properties.Resources.User_32__2;
+            this.pictureBox1.Location = new System.Drawing.Point(228, 210);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(31, 26);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox1.TabIndex = 143;
+            this.pictureBox1.TabStop = false;
             // 
             // label1
             // 
@@ -242,39 +276,6 @@ namespace DVLD.Applications.Local_Driving_License
             this.label4.TabIndex = 128;
             this.label4.Text = "D.L.Application ID:";
             // 
-            // btnApplicationInfoNext
-            // 
-            this.btnApplicationInfoNext.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.btnApplicationInfoNext.Image = global::DVLD.Properties.Resources.Next_32;
-            this.btnApplicationInfoNext.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.btnApplicationInfoNext.Location = new System.Drawing.Point(706, 404);
-            this.btnApplicationInfoNext.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.btnApplicationInfoNext.Name = "btnApplicationInfoNext";
-            this.btnApplicationInfoNext.Size = new System.Drawing.Size(126, 37);
-            this.btnApplicationInfoNext.TabIndex = 119;
-            this.btnApplicationInfoNext.Text = "Next";
-            this.btnApplicationInfoNext.UseVisualStyleBackColor = true;
-            // 
-            // pictureBox2
-            // 
-            this.pictureBox2.Image = global::DVLD.Properties.Resources.Number_32;
-            this.pictureBox2.Location = new System.Drawing.Point(229, 58);
-            this.pictureBox2.Name = "pictureBox2";
-            this.pictureBox2.Size = new System.Drawing.Size(31, 26);
-            this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox2.TabIndex = 144;
-            this.pictureBox2.TabStop = false;
-            // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Image = global::DVLD.Properties.Resources.User_32__2;
-            this.pictureBox1.Location = new System.Drawing.Point(228, 210);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(31, 26);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox1.TabIndex = 143;
-            this.pictureBox1.TabStop = false;
-            // 
             // pictureBox3
             // 
             this.pictureBox3.Image = global::DVLD.Properties.Resources.money_32;
@@ -349,6 +350,7 @@ namespace DVLD.Applications.Local_Driving_License
             this.Name = "frmAddUpdateLocalDrivingLicesnseApplication";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "frmAddUpdateApplication";
+            this.Load += new System.EventHandler(this.frmAddUpdateLocalDrivingLicesnseApplication_Load);
             this.tcApplicationInfo.ResumeLayout(false);
             this.tpPersonalInfo.ResumeLayout(false);
             this.tpApplicationInfo.ResumeLayout(false);

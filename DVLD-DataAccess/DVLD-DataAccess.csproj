@@ -45,6 +45,7 @@
     <Compile Include="clsApplicationData.cs" />
     <Compile Include="clsCountryData.cs" />
     <Compile Include="clsDataAccessSettings.cs" />
+    <Compile Include="clsLocalDrivingLicenseApplicationData.cs" />
     <Compile Include="clsPersonData.cs" />
     <Compile Include="clsTestType.cs" />
     <Compile Include="clsUserData.cs" />

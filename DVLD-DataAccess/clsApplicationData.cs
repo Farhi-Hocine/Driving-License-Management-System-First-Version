@@ -12,9 +12,118 @@ namespace DVLD_DataAccess
 {
     public class clsApplicationData
     {
-        public static int AddNewApplication(DateTime applicationDate, int applicantPersonID, int applicationTypeID, int applicationStatus, decimal paidFees, int userID)
+        public static bool UpdateApplication(int applicationID,
+       int applicantPersonID, int applicationTypeID, int applicationStatus, decimal paidFees)
         {
-            throw new NotImplementedException();
+            int rowsAffected = 0;
+
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string query = @"UPDATE Applications
+                         Set ApplicantPersonID = @ApplicantPersonID,
+                         ApplicationTypeID = @ApplicationTypeID,
+                         ApplicationStatus = @ApplicationStatus,
+                         LastStatusDate = @LastStatusDate,
+                         PaidFees = @PaidFees
+                     WHERE ApplicationID = @ApplicationID";
+
+            SqlCommand cmd = new SqlCommand(query, connection);
+
+            cmd.Parameters.AddWithValue("@ApplicationID", applicationID);
+            cmd.Parameters.AddWithValue("@ApplicantPersonID", applicantPersonID);
+            cmd.Parameters.AddWithValue("@ApplicationTypeID", applicationTypeID);
+            cmd.Parameters.AddWithValue("@ApplicationStatus", applicationStatus);
+            cmd.Parameters.AddWithValue("@LastStatusDate", DateTime.Now);
+            cmd.Parameters.AddWithValue("@PaidFees", paidFees);
+
+            try
+            {
+                connection.Open();
+
+                rowsAffected = cmd.ExecuteNonQuery();
+
+                connection.Close();
+            }
+            catch (Exception ex)
+            {
+                connection.Close();
+            }
+
+            return rowsAffected > 0;
+        }
+        public static int AddNewApplication(DateTime applicationDate, int applicantPersonID,
+            int applicationTypeID, int applicationStatus, decimal paidFees, int userID)
+        {
+            int ID = -1;
+
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string query = @"INSERT INTO Applications
+                     ([ApplicantPersonID], [ApplicationDate], [ApplicationTypeID],
+                      [ApplicationStatus],[LastStatusDate] ,[PaidFees], [CreatedByUserID])
+                     VALUES
+                     (@ApplicantPersonID, @ApplicationDate, @ApplicationTypeID,
+                      @ApplicationStatus,@LastStatusDate ,@PaidFees, @CreatedByUserID);
+
+                     SELECT SCOPE_IDENTITY();";
+
+            SqlCommand cmd = new SqlCommand(query, connection);
+
+            cmd.Parameters.AddWithValue("@ApplicantPersonID", applicantPersonID);
+            cmd.Parameters.AddWithValue("@ApplicationDate", applicationDate);
+            cmd.Parameters.AddWithValue("@ApplicationTypeID", applicationTypeID);
+            cmd.Parameters.AddWithValue("@ApplicationStatus", applicationStatus);
+            cmd.Parameters.AddWithValue("@LastStatusDate", DateTime.Now);
+            cmd.Parameters.AddWithValue("@PaidFees", paidFees);
+            cmd.Parameters.AddWithValue("@CreatedByUserID", userID);
+
+            try
+            {
+                connection.Open();
+
+                object result = cmd.ExecuteScalar();
+
+                if (result != null && int.TryParse(result.ToString(), out int value))
+                {
+                    ID = value;
+                }
+
+                connection.Close();
+            }
+            catch (Exception ex)
+            {
+                connection.Close();
+            }
+
+            return ID;
+        }
+        public static bool DeleteApplication(int applicationID)
+        {
+            int rowsAffected = 0;
+
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string query = @"DELETE FROM Applications
+                     WHERE ApplicationID = @ApplicationID";
+
+            SqlCommand cmd = new SqlCommand(query, connection);
+
+            cmd.Parameters.AddWithValue("@ApplicationID", applicationID);
+
+            try
+            {
+                connection.Open();
+
+                rowsAffected = cmd.ExecuteNonQuery();
+
+                connection.Close();
+            }
+            catch (Exception ex)
+            {
+                connection.Close();
+            }
+
+            return rowsAffected > 0;
         }
 
         public static DataTable GetAllApplications()
@@ -72,9 +181,5 @@ namespace DVLD_DataAccess
 
         }
 
-        public static bool UpdateApplication(int applicationID, DateTime applicationDate, int applicantPersonID, int applicationTypeID, int applicationStatus, decimal paidFees)
-        {
-            throw new NotImplementedException();
-        }
     }
 }

@@ -127,5 +127,10 @@ namespace DVLD.People.Controls
             txtFilterValue.Text = _Person.PersonId.ToString();
 
         }
+        public void FilterFocus()
+        {
+            txtFilterValue.Focus();
+        }
+
     }
 }

@@ -125,6 +125,128 @@ public class clsApplicationDataTest
         //--------------------------------------------------------------------
 
 
+        [TestMethod]
+        public void AddNewApplication_ShouldReturnNewID_AndPersistData()
+        {
+            // Arrange
+            DateTime applicationDate = DateTime.Now;
+            int applicantPersonID = 1; // Ensure this is a valid PersonID in your test DB
+            int applicationTypeID = 1; // Ensure this is a valid ApplicationTypeID in your test DB
+            int applicationStatus = 1; // Use a valid status
+            decimal paidFees = 100.50m;
+            int userID = 1; // Ensure this is a valid UserID in your test DB
+
+            // Act
+            int newId = DVLD_DataAccess.clsApplicationData.AddNewApplication(
+                applicationDate,
+                applicantPersonID,
+                applicationTypeID,
+                applicationStatus,
+                paidFees,
+                userID);
+
+            // Assert
+            Assert.IsTrue(newId > 0, "AddNewApplication should return a positive new ID.");
+
+            // Verify the inserted record
+            DateTime dbApplicationDate = DateTime.MinValue;
+            int dbApplicantPersonID = -1;
+            int dbApplicationTypeID = -1;
+            byte dbApplicationStatus = 0;
+            decimal dbPaidFees = -1;
+            int dbUserID = -1;
+
+            bool found = DVLD_DataAccess.clsApplicationData.GetApplicationByID(
+                newId,
+                ref dbApplicationDate,
+                ref dbApplicantPersonID,
+                ref dbApplicationTypeID,
+                ref dbApplicationStatus,
+                ref dbPaidFees,
+                ref dbUserID);
+
+            Assert.IsTrue(found, "Inserted application was not found.");
+            Assert.AreEqual(applicantPersonID, dbApplicantPersonID, "ApplicantPersonID mismatch.");
+            Assert.AreEqual(applicationTypeID, dbApplicationTypeID, "ApplicationTypeID mismatch.");
+            Assert.AreEqual((byte)applicationStatus, dbApplicationStatus, "ApplicationStatus mismatch.");
+            Assert.AreEqual(paidFees, dbPaidFees, "PaidFees mismatch.");
+            Assert.AreEqual(userID, dbUserID, "UserID mismatch.");
+
+            // Optional: Clean up (delete the inserted application)
+            bool deleted = DVLD_DataAccess.clsApplicationData.DeleteApplication(newId);
+            Assert.IsTrue(deleted, "Cleanup failed: could not delete test application.");
+        }
+
+        [TestMethod]
+        public void UpdateApplication_ShouldUpdateFieldsAndReturnTrue()
+        {
+            // Arrange: Insert a new application to update
+            DateTime originalDate = DateTime.Now.AddDays(-2);
+            int applicantPersonID = 1; // Use a valid PersonID in your test DB
+            int applicationTypeID = 1; // Use a valid ApplicationTypeID
+            int applicationStatus = 1;
+            decimal paidFees = 50.00m;
+            int userID = 1; // Use a valid UserID
+
+            int applicationID = DVLD_DataAccess.clsApplicationData.AddNewApplication(
+                originalDate,
+                applicantPersonID,
+                applicationTypeID,
+                applicationStatus,
+                paidFees,
+                userID);
+
+            Assert.IsTrue(applicationID > 0, "Failed to insert application for update test.");
+
+            try
+            {
+                // Act: Update the application
+                DateTime newDate = DateTime.Now;
+                int newApplicantPersonID = applicantPersonID;
+                int newApplicationTypeID = applicationTypeID;
+                int newApplicationStatus = 2;
+                decimal newPaidFees = 75.25m;
+
+                bool updated = DVLD_DataAccess.clsApplicationData.UpdateApplication(
+                    applicationID,
+                    newApplicantPersonID,
+                    newApplicationTypeID,
+                    newApplicationStatus,
+                    newPaidFees);
+
+                // Assert: Update should succeed
+                Assert.IsTrue(updated, "UpdateApplication should return true for existing record.");
+
+                // Verify: Fetch and check updated fields
+                DateTime dbApplicationDate = DateTime.MinValue;
+                int dbApplicantPersonID = -1;
+                int dbApplicationTypeID = -1;
+                byte dbApplicationStatus = 0;
+                decimal dbPaidFees = -1;
+                int dbUserID = -1;
+
+                bool found = DVLD_DataAccess.clsApplicationData.GetApplicationByID(
+                    applicationID,
+                    ref dbApplicationDate,
+                    ref dbApplicantPersonID,
+                    ref dbApplicationTypeID,
+                    ref dbApplicationStatus,
+                    ref dbPaidFees,
+                    ref dbUserID);
+
+                Assert.IsTrue(found, "Updated application was not found.");
+                Assert.AreEqual(newApplicantPersonID, dbApplicantPersonID, "ApplicantPersonID was not updated.");
+                Assert.AreEqual(newApplicationTypeID, dbApplicationTypeID, "ApplicationTypeID was not updated.");
+                Assert.AreEqual((byte)newApplicationStatus, dbApplicationStatus, "ApplicationStatus was not updated.");
+                Assert.AreEqual(newPaidFees, dbPaidFees, "PaidFees was not updated.");
+            }
+            finally
+            {
+                // Cleanup: Remove the test record
+                bool deleted = DVLD_DataAccess.clsApplicationData.DeleteApplication(applicationID);
+                Assert.IsTrue(deleted, "Cleanup failed: could not delete test application.");
+            }
+        }
     }
 }
 

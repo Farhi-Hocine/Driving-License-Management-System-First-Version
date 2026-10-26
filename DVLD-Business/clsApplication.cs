@@ -20,7 +20,7 @@ namespace DVLD_Business
             Completed = 3
         }
 
-        private enMode _Mode = enMode.AddNew;
+        protected enMode _Mode = enMode.AddNew;
 
         public int ApplicationID { get; set; }
 
@@ -124,7 +124,6 @@ namespace DVLD_Business
         {
             return clsApplicationData.UpdateApplication(
                 ApplicationID,
-                ApplicationDate,
                 ApplicantPersonID,
                 ApplicationTypeID,
                 (byte)ApplicationStatus,
@@ -188,6 +187,26 @@ namespace DVLD_Business
             ApplicationStatus = enApplicationStatus.Cancelled;
 
             return Save();
+        }
+
+
+        // Delete Application
+        protected bool _DeleteApplication()
+        {
+            if(clsApplicationData.DeleteApplication(ApplicationID))
+            {
+                ApplicationID = -1;
+                ApplicationDate = DateTime.Now;
+                ApplicantPersonID = -1;
+                UserID = -1;
+                ApplicationTypeID = -1;
+                ApplicationStatus = enApplicationStatus.New;
+                PaidFees = 0;
+                ApplicantPersonInfo = null;
+                return true;
+            }
+            return false;
+            
         }
     }
 }
