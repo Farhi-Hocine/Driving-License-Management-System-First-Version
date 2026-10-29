@@ -146,7 +146,8 @@ namespace DVLD.Applications.Local_Driving_License
 
                     if (result == DialogResult.Yes)
                     {
-
+                        frmLocalDrivingLicenseApplicationInfo frm = new frmLocalDrivingLicenseApplicationInfo(ApplID);
+                        frm.ShowDialog();
                     }
                 }
 

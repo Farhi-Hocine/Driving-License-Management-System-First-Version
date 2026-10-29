@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace DVLD_Business
 {
@@ -20,11 +21,11 @@ namespace DVLD_Business
             LicenseClassID = -1;
         }
 
-        public clsLocalDrivingLicenseApplication(int applicationID,DateTime applicationDate,
+        public clsLocalDrivingLicenseApplication(int applicationID,DateTime applicationDate,DateTime lastStatusDate,
             int applicantPersonID,int applicationTypeID,
             enApplicationStatus applicationStatus,decimal paidFees,
             int userID, int localLicenseApplicationID, int licenseClassID) :base( applicationID,
-             applicationDate,
+             applicationDate, lastStatusDate,
              applicantPersonID,
              applicationTypeID,
              applicationStatus,
@@ -96,7 +97,68 @@ namespace DVLD_Business
             return clsLocalDrivingLicenseApplicationData.UpdateLocalLicenseApplication(LocalLicenseApplicationID, LicenseClassID);
         }
 
+        static public clsLocalDrivingLicenseApplication FindByID(int localDrivingLicenseApplicationID)
+        {
 
+            int applicationID = -1;
+            DateTime applicationDate = DateTime.MinValue;
+            DateTime lastStatusDate = DateTime.MinValue;
+            int applicantPersonID = -1;
+            int userID = -1;
+            int applicationTypeID = -1;
+            byte applicationStatus = 0;
+            decimal paidFees = 0;
+            int licenseClassID = -1;
+
+            if (clsLocalDrivingLicenseApplicationData.GetLocalLicenseApplicationByID(
+                localDrivingLicenseApplicationID,
+                ref applicationID,
+                ref applicationDate,
+                ref lastStatusDate,
+                ref applicantPersonID,
+                ref applicationTypeID,
+                ref applicationStatus,
+                ref paidFees,
+                ref userID,
+                ref licenseClassID))
+            {
+                return new clsLocalDrivingLicenseApplication(
+                    applicationID,
+                    applicationDate,
+                    lastStatusDate,
+                    applicantPersonID,
+                    applicationTypeID,
+                    (enApplicationStatus)applicationStatus,
+                    paidFees,
+                    userID,localDrivingLicenseApplicationID,licenseClassID);
+            }
+
+            return null;
+        }
+
+        public static clsLocalDrivingLicenseApplication FindByApplicationID(int ApplicationID)
+        {
+            // 
+            int LocalDrivingLicenseApplicationID = -1, LicenseClassID = -1;
+
+            bool IsFound = clsLocalDrivingLicenseApplicationData.GetLocalDrivingLicenseApplicationInfoByApplicationID
+                (ApplicationID, ref LocalDrivingLicenseApplicationID, ref LicenseClassID);
+
+
+            if (IsFound)
+            {
+                //now we find the base application
+                clsApplication Application = clsApplication.Find(ApplicationID);
+
+                //we return new object of that person with the right data
+                return new clsLocalDrivingLicenseApplication(
+                    );
+            }
+            else
+                return null;
+
+
+        }
 
 
 

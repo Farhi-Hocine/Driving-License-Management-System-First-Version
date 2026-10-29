@@ -74,7 +74,7 @@ namespace DVLD_DataAccess
             cmd.Parameters.AddWithValue("@ApplicationDate", applicationDate);
             cmd.Parameters.AddWithValue("@ApplicationTypeID", applicationTypeID);
             cmd.Parameters.AddWithValue("@ApplicationStatus", applicationStatus);
-            cmd.Parameters.AddWithValue("@LastStatusDate", DateTime.Now);
+            cmd.Parameters.AddWithValue("@LastStatusDate", applicationDate);
             cmd.Parameters.AddWithValue("@PaidFees", paidFees);
             cmd.Parameters.AddWithValue("@CreatedByUserID", userID);
 
@@ -132,7 +132,7 @@ namespace DVLD_DataAccess
             throw new NotImplementedException();
         }
 
-        public static bool GetApplicationByID(int applicationID, ref DateTime applicationDate, ref int applicantPersonID, ref int applicationTypeID, ref byte applicationStatus, ref decimal paidFees, ref int userID)
+        public static bool GetApplicationByID(int applicationID, ref DateTime applicationDate,ref DateTime lastStatusDate , ref int applicantPersonID, ref int applicationTypeID, ref byte applicationStatus, ref decimal paidFees, ref int userID)
         {
             SqlConnection connection = new SqlConnection(DVLD_DataAccess.clsDataAccessSettings.ConnectionString);
 
@@ -140,7 +140,7 @@ namespace DVLD_DataAccess
 
             SqlCommand command = new SqlCommand(query, connection);
 
-            command.Parameters.AddWithValue("ApplicationID", applicationID);
+            command.Parameters.AddWithValue("@ApplicationID", applicationID);
 
 
             bool isFound = false;
@@ -155,7 +155,8 @@ namespace DVLD_DataAccess
                 if (reader.Read())
                 {
                     isFound = true;
-                    applicationDate = (DateTime)reader["LastStatusDate"];
+                    applicationDate = (DateTime)reader["ApplicationDate"];
+                    lastStatusDate = (DateTime)reader["LastStatusDate"];
                     applicantPersonID = (int)reader["ApplicantPersonID"];
                     applicationTypeID = (int)reader["ApplicationTypeID"];
                     applicationStatus = (byte)reader["ApplicationStatus"];
@@ -218,5 +219,7 @@ namespace DVLD_DataAccess
 
             return ApplicationID;
         }
+
+       
     }
 }

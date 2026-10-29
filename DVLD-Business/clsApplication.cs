@@ -26,6 +26,7 @@ namespace DVLD_Business
         public int ApplicationID { get; private set; }
 
         public DateTime ApplicationDate { get; set; }
+        public DateTime LastStatusDate { get; set; }
 
         public int ApplicantPersonID { get; set; }
         public int UserID { get; set; }
@@ -33,18 +34,46 @@ namespace DVLD_Business
         public int ApplicationTypeID { get; set; }
 
         public enApplicationStatus ApplicationStatus { get; set; }
+        public string StatusText
+        {
+            get
+            {
+
+                switch (ApplicationStatus)
+                {
+                    case enApplicationStatus.New:
+                        return "New";
+                    case enApplicationStatus.Cancelled:
+                        return "Cancelled";
+                    case enApplicationStatus.Completed:
+                        return "Completed";
+                    default:
+                        return "Unknown";
+                }
+            }
+
+        }
 
         public decimal PaidFees { get; set; }
 
         public clsPerson ApplicantPersonInfo { get; set; }
         public clsApplicationType ApplicationType { get; set; }
 
+        public string ApplicantFullName
+        {
+            get
+            {
+                return string.Format("{0} {1} {2}", ApplicantPersonInfo.FirstName, ApplicantPersonInfo.SecondName, ApplicantPersonInfo.LastName);
+            }
+        }
+
 
         // Default Constructor
         public clsApplication()
         {
             ApplicationID = -1;
-            ApplicationDate = DateTime.Now;
+            ApplicationDate = DateTime.MinValue;
+            LastStatusDate = DateTime.MinValue;
             ApplicantPersonID = -1;
             UserID = -1;
             ApplicationTypeID = -1;
@@ -61,6 +90,7 @@ namespace DVLD_Business
         public clsApplication(
             int applicationID,
             DateTime applicationDate,
+            DateTime lastStatusDate,
             int applicantPersonID,
             int applicationTypeID,
             enApplicationStatus applicationStatus,
@@ -69,6 +99,7 @@ namespace DVLD_Business
         {
             ApplicationID = applicationID;
             ApplicationDate = applicationDate;
+            LastStatusDate = lastStatusDate;
             ApplicantPersonID = applicantPersonID;
             ApplicationTypeID = applicationTypeID;
             ApplicationStatus = applicationStatus;
@@ -112,7 +143,7 @@ namespace DVLD_Business
         {
             ApplicationID =
                 clsApplicationData.AddNewApplication(
-                    ApplicationDate,
+                    DateTime.Now,
                     ApplicantPersonID,
                     ApplicationTypeID,
                     (byte)ApplicationStatus,
@@ -139,6 +170,7 @@ namespace DVLD_Business
         public static clsApplication Find(int applicationID)
         {
             DateTime applicationDate = DateTime.MinValue;
+            DateTime lastStatusDate = DateTime.MinValue;
             int applicantPersonID = -1;
             int userID = -1;
             int applicationTypeID = -1;
@@ -148,6 +180,7 @@ namespace DVLD_Business
             if (clsApplicationData.GetApplicationByID(
                 applicationID,
                 ref applicationDate,
+                ref lastStatusDate,
                 ref applicantPersonID,
                 ref applicationTypeID,
                 ref applicationStatus,
@@ -157,6 +190,7 @@ namespace DVLD_Business
                 return new clsApplication(
                     applicationID,
                     applicationDate,
+                    lastStatusDate,
                     applicantPersonID,
                     applicationTypeID,
                     (enApplicationStatus)applicationStatus,
@@ -197,10 +231,11 @@ namespace DVLD_Business
         // Delete Application
         protected bool _DeleteApplication()
         {
-            if(clsApplicationData.DeleteApplication(ApplicationID))
+            if (clsApplicationData.DeleteApplication(ApplicationID))
             {
                 ApplicationID = -1;
                 ApplicationDate = DateTime.Now;
+                LastStatusDate = DateTime.MinValue;
                 ApplicantPersonID = -1;
                 UserID = -1;
                 ApplicationTypeID = -1;
@@ -210,7 +245,7 @@ namespace DVLD_Business
                 return true;
             }
             return false;
-            
+
         }
 
         public static int DoesApplicantHaveActiveApplOfSameClass(int PersonID, int ApplicationClassID)
