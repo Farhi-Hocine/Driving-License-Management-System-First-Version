@@ -81,5 +81,15 @@ namespace DVLD.Globla_Classes
             sourceFile = destinationFile;
             return true;
         }
+
+        public static int CalculateAge(DateTime birthDate)
+        {
+            int age = DateTime.Today.Year - birthDate.Year;
+
+            if (birthDate.Date > DateTime.Today.AddYears(-age))
+                age--;
+
+            return age;
+        }
     }
 }

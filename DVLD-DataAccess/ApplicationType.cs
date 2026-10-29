@@ -15,7 +15,7 @@ namespace DVLD_DataAccess
     {
 
         public static bool GetApplicationTypeInfoByID(int ApplicationTypeID, 
-            ref string ApplicationTypeTitle, ref float ApplicationFees)
+            ref string ApplicationTypeTitle, ref decimal ApplicationFees)
             {
                 bool isFound = false;
 
@@ -39,7 +39,7 @@ namespace DVLD_DataAccess
                         isFound = true;
 
                         ApplicationTypeTitle = (string)reader["ApplicationTypeTitle"];
-                        ApplicationFees = Convert.ToSingle( reader["ApplicationFees"]);
+                        ApplicationFees = (decimal)reader["ApplicationFees"];
 
                   
 
@@ -109,7 +109,7 @@ namespace DVLD_DataAccess
 
             }
 
-        public static int AddNewApplicationType( string Title, float Fees)
+        public static int AddNewApplicationType( string Title, decimal Fees)
         {
             int ApplicationTypeID = -1;
 
@@ -153,7 +153,7 @@ namespace DVLD_DataAccess
 
         }
 
-        public static bool UpdateApplicationType(int ApplicationTypeID,string Title, float Fees)
+        public static bool UpdateApplicationType(int ApplicationTypeID,string Title, decimal Fees)
         {
 
             int rowsAffected = 0;

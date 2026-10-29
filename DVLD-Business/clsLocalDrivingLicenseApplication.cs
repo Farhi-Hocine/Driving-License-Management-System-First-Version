@@ -11,7 +11,7 @@ namespace DVLD_Business
     public class clsLocalDrivingLicenseApplication : clsApplication
     {
 
-        public int LocalLicenseApplicationID { get; set; }
+        public int LocalLicenseApplicationID { get;private set; }
         public int LicenseClassID { get; set; }
 
         public clsLocalDrivingLicenseApplication()
@@ -20,24 +20,18 @@ namespace DVLD_Business
             LicenseClassID = -1;
         }
 
-        public clsLocalDrivingLicenseApplication(int applicationID,
-            DateTime applicationDate,
-            int applicantPersonID,
-            int applicationTypeID,
-            enApplicationStatus applicationStatus,
-            decimal paidFees,
-            int userID, int localLicenseApplicationID, int licenseClassID)
+        public clsLocalDrivingLicenseApplication(int applicationID,DateTime applicationDate,
+            int applicantPersonID,int applicationTypeID,
+            enApplicationStatus applicationStatus,decimal paidFees,
+            int userID, int localLicenseApplicationID, int licenseClassID) :base( applicationID,
+             applicationDate,
+             applicantPersonID,
+             applicationTypeID,
+             applicationStatus,
+             paidFees,
+             userID)
         {
 
-            ApplicationID = applicationID;
-            ApplicationDate = applicationDate;
-            ApplicantPersonID = applicantPersonID;
-            ApplicationTypeID = applicationTypeID;
-            ApplicationStatus = applicationStatus;
-            PaidFees = paidFees;
-            UserID = userID;
-            ApplicantPersonInfo = clsPerson.Find(ApplicantPersonID);
-            _Mode = enMode.Update;
 
             LocalLicenseApplicationID = localLicenseApplicationID;
             LicenseClassID = licenseClassID;

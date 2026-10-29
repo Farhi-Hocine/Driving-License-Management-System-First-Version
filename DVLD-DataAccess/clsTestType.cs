@@ -15,7 +15,7 @@ namespace DVLD_DataAccess
     {
 
         public static bool GetTestTypeInfoByID(int TestTypeID, 
-            ref string TestTypeTitle, ref string TestDescription ,ref float TestFees)
+            ref string TestTypeTitle, ref string TestDescription ,ref decimal TestFees)
             {
                 bool isFound = false;
 
@@ -40,7 +40,7 @@ namespace DVLD_DataAccess
 
                         TestTypeTitle = (string)reader["TestTypeTitle"];
                         TestDescription = (string)reader["TestTypeDescription"];
-                        TestFees = Convert.ToSingle( reader["TestTypeFees"]);
+                        TestFees = (decimal)reader["TestTypeFees"];
 
                 }
                     else
@@ -106,7 +106,7 @@ namespace DVLD_DataAccess
 
             }
 
-        public static int AddNewTestType( string Title,string Description, float Fees)
+        public static int AddNewTestType( string Title,string Description, decimal Fees)
         {
             int TestTypeID = -1;
 
@@ -151,7 +151,7 @@ namespace DVLD_DataAccess
 
         }
 
-        public static bool UpdateTestType(int TestTypeID,string Title,string Description, float Fees)
+        public static bool UpdateTestType(int TestTypeID,string Title,string Description, decimal Fees)
         {
 
             int rowsAffected = 0;

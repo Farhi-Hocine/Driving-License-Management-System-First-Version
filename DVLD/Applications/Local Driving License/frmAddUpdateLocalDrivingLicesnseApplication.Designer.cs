@@ -53,6 +53,8 @@ namespace DVLD.Applications.Local_Driving_License
             this.pictureBox4 = new System.Windows.Forms.PictureBox();
             this.btnClose = new System.Windows.Forms.Button();
             this.btnSave = new System.Windows.Forms.Button();
+            this.label3 = new System.Windows.Forms.Label();
+            this.lblClassFees = new System.Windows.Forms.Label();
             this.tcApplicationInfo.SuspendLayout();
             this.tpPersonalInfo.SuspendLayout();
             this.tpApplicationInfo.SuspendLayout();
@@ -122,9 +124,12 @@ namespace DVLD.Applications.Local_Driving_License
             this.ctrlPersonCardWithFilter1.SelecectedPerson = null;
             this.ctrlPersonCardWithFilter1.Size = new System.Drawing.Size(837, 405);
             this.ctrlPersonCardWithFilter1.TabIndex = 123;
+            this.ctrlPersonCardWithFilter1.Load += new System.EventHandler(this.ctrlPersonCardWithFilter1_Load);
             // 
             // tpApplicationInfo
             // 
+            this.tpApplicationInfo.Controls.Add(this.lblClassFees);
+            this.tpApplicationInfo.Controls.Add(this.label3);
             this.tpApplicationInfo.Controls.Add(this.pictureBox2);
             this.tpApplicationInfo.Controls.Add(this.pictureBox1);
             this.tpApplicationInfo.Controls.Add(this.label1);
@@ -161,7 +166,7 @@ namespace DVLD.Applications.Local_Driving_License
             // pictureBox1
             // 
             this.pictureBox1.Image = global::DVLD.Properties.Resources.User_32__2;
-            this.pictureBox1.Location = new System.Drawing.Point(228, 210);
+            this.pictureBox1.Location = new System.Drawing.Point(238, 242);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(31, 26);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -172,7 +177,7 @@ namespace DVLD.Applications.Local_Driving_License
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(58, 210);
+            this.label1.Location = new System.Drawing.Point(58, 242);
             this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(149, 29);
@@ -183,7 +188,7 @@ namespace DVLD.Applications.Local_Driving_License
             // 
             this.lblCreatedByUser.AutoSize = true;
             this.lblCreatedByUser.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblCreatedByUser.Location = new System.Drawing.Point(267, 210);
+            this.lblCreatedByUser.Location = new System.Drawing.Point(267, 239);
             this.lblCreatedByUser.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblCreatedByUser.Name = "lblCreatedByUser";
             this.lblCreatedByUser.Size = new System.Drawing.Size(81, 29);
@@ -220,6 +225,7 @@ namespace DVLD.Applications.Local_Driving_License
             this.cbLicenseClass.Name = "cbLicenseClass";
             this.cbLicenseClass.Size = new System.Drawing.Size(270, 37);
             this.cbLicenseClass.TabIndex = 134;
+            this.cbLicenseClass.SelectedIndexChanged += new System.EventHandler(this.cbLicenseClass_SelectedIndexChanged);
             // 
             // label15
             // 
@@ -333,6 +339,29 @@ namespace DVLD.Applications.Local_Driving_License
             this.btnSave.TabIndex = 119;
             this.btnSave.Text = "Save";
             this.btnSave.UseVisualStyleBackColor = true;
+            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.Location = new System.Drawing.Point(58, 203);
+            this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(151, 29);
+            this.label3.TabIndex = 145;
+            this.label3.Text = "Class Fees:";
+            // 
+            // lblClassFees
+            // 
+            this.lblClassFees.AutoSize = true;
+            this.lblClassFees.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblClassFees.Location = new System.Drawing.Point(267, 210);
+            this.lblClassFees.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblClassFees.Name = "lblClassFees";
+            this.lblClassFees.Size = new System.Drawing.Size(71, 29);
+            this.lblClassFees.TabIndex = 146;
+            this.lblClassFees.Text = "[$$$]";
             // 
             // frmAddUpdateLocalDrivingLicesnseApplication
             // 
@@ -389,5 +418,7 @@ namespace DVLD.Applications.Local_Driving_License
         private System.Windows.Forms.Label lblCreatedByUser;
         private System.Windows.Forms.PictureBox pictureBox2;
         private DVLD.People.Controls.ctrlPersonDetailsWithFilter ctrlPersonCardWithFilter1;
+        private Label lblClassFees;
+        private Label label3;
     }
 }

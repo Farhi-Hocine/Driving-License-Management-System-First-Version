@@ -104,7 +104,7 @@ namespace DVLD.Applications.Application_Types
             }
 
             _ApplicationType.Title = txtTitle.Text.Trim();
-            _ApplicationType.Fees = Convert.ToSingle(txtFees.Text.Trim());
+            _ApplicationType.Fees =Convert.ToDecimal(txtFees.Text);
 
 
             if (_ApplicationType.Save())

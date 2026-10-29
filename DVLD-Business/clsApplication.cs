@@ -2,6 +2,7 @@
 using System;
 using System.Data;
 using DVLD_DataAccess;
+using DVLD_Buisness;
 
 namespace DVLD_Business
 {
@@ -22,7 +23,7 @@ namespace DVLD_Business
 
         protected enMode _Mode = enMode.AddNew;
 
-        public int ApplicationID { get; set; }
+        public int ApplicationID { get; private set; }
 
         public DateTime ApplicationDate { get; set; }
 
@@ -36,6 +37,7 @@ namespace DVLD_Business
         public decimal PaidFees { get; set; }
 
         public clsPerson ApplicantPersonInfo { get; set; }
+        public clsApplicationType ApplicationType { get; set; }
 
 
         // Default Constructor
@@ -49,6 +51,7 @@ namespace DVLD_Business
             ApplicationStatus = enApplicationStatus.New;
             PaidFees = 0;
             ApplicantPersonInfo = null;
+            ApplicationType = null;
 
             _Mode = enMode.AddNew;
         }
@@ -72,6 +75,7 @@ namespace DVLD_Business
             PaidFees = paidFees;
             UserID = userID;
             ApplicantPersonInfo = clsPerson.Find(ApplicantPersonID);
+            ApplicationType = clsApplicationType.Find(applicationTypeID);
 
             _Mode = enMode.Update;
         }
@@ -207,6 +211,11 @@ namespace DVLD_Business
             }
             return false;
             
+        }
+
+        public static int DoesApplicantHaveActiveApplOfSameClass(int PersonID, int ApplicationClassID)
+        {
+            return clsApplicationData.DoesApplicantHaveActiveApplOfSameClass(PersonID, ApplicationClassID);
         }
     }
 }

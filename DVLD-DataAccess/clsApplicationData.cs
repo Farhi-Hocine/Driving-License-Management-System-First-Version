@@ -7,6 +7,7 @@ using System.Net;
 using System.Security.Policy;
 using System.Text;
 using System.Threading.Tasks;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace DVLD_DataAccess
 {
@@ -181,5 +182,41 @@ namespace DVLD_DataAccess
 
         }
 
+        public static int DoesApplicantHaveActiveApplOfSameClass(int personID, int applicationClassID)
+        {
+            int ApplicationID = -1;
+
+
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string query = @"select LD.LocalDrivingLicenseApplicationID from Applications as A INNER JOIN LocalDrivingLicenseApplications AS LD On 
+                    A.ApplicationID = LD.ApplicationID and
+                    A.ApplicantPersonID = @PersonID and A.ApplicationStatus = 1 
+                    and LD.LicenseClassID = @ApplicationClassID;";
+
+            SqlCommand cmd = new SqlCommand(query, connection);
+
+            cmd.Parameters.AddWithValue("@PersonID", personID);
+            cmd.Parameters.AddWithValue("@ApplicationClassID", applicationClassID);
+
+            try
+            {
+                connection.Open();
+
+                 SqlDataReader reader =  cmd.ExecuteReader();
+                if (reader.Read())
+                {
+                    ApplicationID = (int)reader["LocalDrivingLicenseApplicationID"];
+                }
+
+                connection.Close();
+            }
+            catch (Exception ex)
+            {
+                connection.Close();
+            }
+
+            return ApplicationID;
+        }
     }
 }

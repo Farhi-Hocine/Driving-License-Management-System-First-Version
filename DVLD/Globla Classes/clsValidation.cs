@@ -28,7 +28,7 @@ namespace DVLD.Globla_Classes
             return regex.IsMatch(Number);
         }
 
-        public static bool ValidateFloat(string Number)
+        public static bool Validatedecimal(string Number)
         {
             var pattern = @"^[0-9]*(?:\.[0-9]*)?$";
 
@@ -39,7 +39,7 @@ namespace DVLD.Globla_Classes
 
         public static bool IsNumber(string Number)
         {
-            return (ValidateInteger(Number) || ValidateFloat(Number));
+            return (ValidateInteger(Number) || Validatedecimal(Number));
         }
     }
 }

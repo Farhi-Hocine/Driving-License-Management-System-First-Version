@@ -15,7 +15,7 @@ namespace DVLD_Buisness
         public clsTestType.enTestType ID { set; get; }
         public string Title { set; get; }
         public string Description { set; get; } 
-        public float Fees { set; get; }
+        public decimal Fees { set; get; }
         public clsTestType()
 
         {
@@ -27,7 +27,7 @@ namespace DVLD_Buisness
 
         }
 
-        public clsTestType(clsTestType.enTestType ID, string TestTypeTitel,string Description,float TestTypeFees)
+        public clsTestType(clsTestType.enTestType ID, string TestTypeTitel,string Description,decimal TestTypeFees)
 
         {
             this.ID = ID;
@@ -56,7 +56,7 @@ namespace DVLD_Buisness
 
         public static clsTestType Find(clsTestType.enTestType TestTypeID)
         {
-            string Title = "", Description=""; float Fees=0;
+            string Title = "", Description=""; decimal Fees=0;
 
             if (clsTestTypeData.GetTestTypeInfoByID((int) TestTypeID, ref Title,ref Description, ref Fees))
 
