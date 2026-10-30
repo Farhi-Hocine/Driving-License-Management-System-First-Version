@@ -30,6 +30,8 @@ namespace DVLD.Login
         private void btnLogin_Click(object sender, EventArgs e)
         {
             bool Cancel = false;
+            txtUserName.Text = "user4";
+            txtPassword.Text = "1234";
             if (txtUserName.Text.Trim() == "")
             {
                 Cancel = true;

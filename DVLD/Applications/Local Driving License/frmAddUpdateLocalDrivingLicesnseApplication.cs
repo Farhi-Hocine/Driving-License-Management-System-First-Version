@@ -2,6 +2,7 @@
 using DVLD_Buisness;
 using DVLD_Business;
 using DVLD_Business.People;
+using DVLD_Business.Users;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -36,7 +37,7 @@ namespace DVLD.Applications.Local_Driving_License
             }
             else
             {
-                //_LDApplication = clsLocalDrivingLicenseApplication.Find(_LDLApplicationID);
+                _LDApplication = clsLocalDrivingLicenseApplication.FindByID(_LDLApplicationID);
                 _Mode = enMode.Update;
             }
         }
@@ -77,7 +78,10 @@ namespace DVLD.Applications.Local_Driving_License
 
             if (_Mode == enMode.Update)
             {
+                ctrlPersonCardWithFilter1.SelecectedPerson = _LDApplication.ApplicantPersonInfo;
                 ctrlPersonCardWithFilter1.LoadPersonInfo();
+
+                _LoadApplicationInfo();
                 lblTitle.Text = "Update Local License Application";
 
                 return;
@@ -86,6 +90,15 @@ namespace DVLD.Applications.Local_Driving_License
             lblTitle.Text = "New Local License Application";
             lblApplicationDate.Text = DateTime.Now.Date.ToString("dd/MM/yyyy");
             lblCreatedByUser.Text = clsGlobal.CurrentUser.UserName.ToString();
+            lblFees.Text = _ApplicationType.Fees.ToString();
+        }
+
+        private void _LoadApplicationInfo()
+        {
+            lblLocalDrivingLicebseApplicationID.Text = _LDApplication.LocalLicenseApplicationID.ToString();
+            lblApplicationDate.Text = _LDApplication.ApplicationDate.ToString("dd/MMM/yyyy");
+            cbLicenseClass.SelectedValue = _LDApplication.LicenseClassID;
+            lblCreatedByUser.Text = clsUser.Find(_LDApplication.UserID).UserName;
             lblFees.Text = _ApplicationType.Fees.ToString();
         }
 
@@ -130,6 +143,28 @@ namespace DVLD.Applications.Local_Driving_License
                             lblTitle.Text = "Update Local License Application";
                             lblLocalDrivingLicebseApplicationID.Text = _LDApplication.LocalLicenseApplicationID.ToString();
                         }
+                        else
+                        {
+                            MessageBox.Show("Your New Application is not saved", "", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+                        }
+                    }
+                    else
+                    {
+                        // Update Mode
+                        _FillOjectWithInfo(_LDApplication);
+
+                        if (_LDApplication.Save())
+                        {
+                            MessageBox.Show("Your Application was updated Succesffuly", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        }
+                        else
+                        {
+                            MessageBox.Show("Your Updates are not saved", "", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+                        }
+
+
                     }
                 }
                 else
