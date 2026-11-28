@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace DVLD_Business
 {
-    internal class clsTestAppointment
+    public class clsTestAppointment
     {
 
 

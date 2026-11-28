@@ -36,11 +36,15 @@
             this.lblRecordsCount = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.dgvLicenseTestAppointments = new System.Windows.Forms.DataGridView();
+            this.TestAppointmentID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.AppointmentDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.PaidFees = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.IsLocked = new System.Windows.Forms.DataGridViewCheckBoxColumn();
             this.lblTitle = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
+            this.btnAddNewAppointment = new System.Windows.Forms.Button();
             this.btnClose = new System.Windows.Forms.Button();
             this.pbTestTypeImage = new System.Windows.Forms.PictureBox();
-            this.btnAddNewAppointment = new System.Windows.Forms.Button();
             this.ctrlDrivingLicenseApplicationInfo1 = new DVLD.Applications.Local_Driving_License.ctrlDrivingLicenseApplicationInfo();
             this.cmsApplications.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvLicenseTestAppointments)).BeginInit();
@@ -74,7 +78,7 @@
             // lblRecordsCount
             // 
             this.lblRecordsCount.AutoSize = true;
-            this.lblRecordsCount.Location = new System.Drawing.Point(118, 738);
+            this.lblRecordsCount.Location = new System.Drawing.Point(149, 730);
             this.lblRecordsCount.Name = "lblRecordsCount";
             this.lblRecordsCount.Size = new System.Drawing.Size(37, 29);
             this.lblRecordsCount.TabIndex = 131;
@@ -84,7 +88,7 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(20, 738);
+            this.label2.Location = new System.Drawing.Point(17, 726);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(139, 29);
             this.label2.TabIndex = 130;
@@ -96,10 +100,16 @@
             this.dgvLicenseTestAppointments.AllowUserToDeleteRows = false;
             this.dgvLicenseTestAppointments.AllowUserToResizeRows = false;
             this.dgvLicenseTestAppointments.BackgroundColor = System.Drawing.Color.White;
+            this.dgvLicenseTestAppointments.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
             this.dgvLicenseTestAppointments.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvLicenseTestAppointments.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.TestAppointmentID,
+            this.AppointmentDate,
+            this.PaidFees,
+            this.IsLocked});
             this.dgvLicenseTestAppointments.ContextMenuStrip = this.cmsApplications;
             this.dgvLicenseTestAppointments.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically;
-            this.dgvLicenseTestAppointments.Location = new System.Drawing.Point(20, 571);
+            this.dgvLicenseTestAppointments.Location = new System.Drawing.Point(17, 559);
             this.dgvLicenseTestAppointments.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.dgvLicenseTestAppointments.MultiSelect = false;
             this.dgvLicenseTestAppointments.Name = "dgvLicenseTestAppointments";
@@ -118,11 +128,48 @@
             this.dgvLicenseTestAppointments.TabIndex = 129;
             this.dgvLicenseTestAppointments.TabStop = false;
             // 
+            // TestAppointmentID
+            // 
+            this.TestAppointmentID.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.TestAppointmentID.DataPropertyName = "TestAppointmentID";
+            this.TestAppointmentID.HeaderText = "Appointment ID";
+            this.TestAppointmentID.MinimumWidth = 8;
+            this.TestAppointmentID.Name = "TestAppointmentID";
+            this.TestAppointmentID.ReadOnly = true;
+            // 
+            // AppointmentDate
+            // 
+            this.AppointmentDate.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.AppointmentDate.DataPropertyName = "AppointmentDate";
+            this.AppointmentDate.HeaderText = "Appointment Date";
+            this.AppointmentDate.MinimumWidth = 8;
+            this.AppointmentDate.Name = "AppointmentDate";
+            this.AppointmentDate.ReadOnly = true;
+            // 
+            // PaidFees
+            // 
+            this.PaidFees.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.PaidFees.DataPropertyName = "PaidFees";
+            this.PaidFees.HeaderText = "Paid Fees";
+            this.PaidFees.MinimumWidth = 8;
+            this.PaidFees.Name = "PaidFees";
+            this.PaidFees.ReadOnly = true;
+            // 
+            // IsLocked
+            // 
+            this.IsLocked.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.ColumnHeader;
+            this.IsLocked.DataPropertyName = "IsLocked";
+            this.IsLocked.HeaderText = "Is Locked";
+            this.IsLocked.MinimumWidth = 8;
+            this.IsLocked.Name = "IsLocked";
+            this.IsLocked.ReadOnly = true;
+            this.IsLocked.Width = 110;
+            // 
             // lblTitle
             // 
             this.lblTitle.Font = new System.Drawing.Font("Microsoft Sans Serif", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.lblTitle.Location = new System.Drawing.Point(285, 124);
+            this.lblTitle.Location = new System.Drawing.Point(276, 114);
             this.lblTitle.Name = "lblTitle";
             this.lblTitle.Size = new System.Drawing.Size(441, 39);
             this.lblTitle.TabIndex = 133;
@@ -133,11 +180,22 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(20, 534);
+            this.label1.Location = new System.Drawing.Point(17, 522);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(179, 29);
             this.label1.TabIndex = 135;
             this.label1.Text = "Appointments:";
+            // 
+            // btnAddNewAppointment
+            // 
+            this.btnAddNewAppointment.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAddNewAppointment.Image = global::DVLD.Properties.Resources.AddAppointment_32;
+            this.btnAddNewAppointment.Location = new System.Drawing.Point(855, 518);
+            this.btnAddNewAppointment.Name = "btnAddNewAppointment";
+            this.btnAddNewAppointment.Size = new System.Drawing.Size(49, 36);
+            this.btnAddNewAppointment.TabIndex = 137;
+            this.btnAddNewAppointment.UseVisualStyleBackColor = true;
+            this.btnAddNewAppointment.Click += new System.EventHandler(this.btnAddNewAppointment_Click);
             // 
             // btnClose
             // 
@@ -146,7 +204,7 @@
             this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnClose.Image = global::DVLD.Properties.Resources.Close_32;
             this.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnClose.Location = new System.Drawing.Point(772, 738);
+            this.btnClose.Location = new System.Drawing.Point(769, 726);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(135, 36);
             this.btnClose.TabIndex = 128;
@@ -158,7 +216,7 @@
             this.pbTestTypeImage.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.pbTestTypeImage.Image = global::DVLD.Properties.Resources.Vision_512;
             this.pbTestTypeImage.InitialImage = null;
-            this.pbTestTypeImage.Location = new System.Drawing.Point(444, 14);
+            this.pbTestTypeImage.Location = new System.Drawing.Point(435, 4);
             this.pbTestTypeImage.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.pbTestTypeImage.Name = "pbTestTypeImage";
             this.pbTestTypeImage.Size = new System.Drawing.Size(113, 104);
@@ -166,22 +224,11 @@
             this.pbTestTypeImage.TabIndex = 132;
             this.pbTestTypeImage.TabStop = false;
             // 
-            // btnAddNewAppointment
-            // 
-            this.btnAddNewAppointment.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnAddNewAppointment.Image = global::DVLD.Properties.Resources.AddAppointment_32;
-            this.btnAddNewAppointment.Location = new System.Drawing.Point(858, 530);
-            this.btnAddNewAppointment.Name = "btnAddNewAppointment";
-            this.btnAddNewAppointment.Size = new System.Drawing.Size(49, 36);
-            this.btnAddNewAppointment.TabIndex = 137;
-            this.btnAddNewAppointment.UseVisualStyleBackColor = true;
-            this.btnAddNewAppointment.Click += new System.EventHandler(this.btnAddNewAppointment_Click);
-            // 
             // ctrlDrivingLicenseApplicationInfo1
             // 
             this.ctrlDrivingLicenseApplicationInfo1.BackColor = System.Drawing.Color.White;
             this.ctrlDrivingLicenseApplicationInfo1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.ctrlDrivingLicenseApplicationInfo1.Location = new System.Drawing.Point(13, 157);
+            this.ctrlDrivingLicenseApplicationInfo1.Location = new System.Drawing.Point(4, 147);
             this.ctrlDrivingLicenseApplicationInfo1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.ctrlDrivingLicenseApplicationInfo1.Name = "ctrlDrivingLicenseApplicationInfo1";
             this.ctrlDrivingLicenseApplicationInfo1.Size = new System.Drawing.Size(909, 365);
@@ -230,5 +277,9 @@
         private DVLD.Applications.Local_Driving_License.ctrlDrivingLicenseApplicationInfo ctrlDrivingLicenseApplicationInfo1;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Button btnAddNewAppointment;
+        private System.Windows.Forms.DataGridViewTextBoxColumn TestAppointmentID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn AppointmentDate;
+        private System.Windows.Forms.DataGridViewTextBoxColumn PaidFees;
+        private System.Windows.Forms.DataGridViewCheckBoxColumn IsLocked;
     }
 }

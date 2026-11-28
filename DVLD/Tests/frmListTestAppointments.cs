@@ -1,13 +1,8 @@
 ﻿using DVLD.Properties;
 using DVLD_Buisness;
+using DVLD_Business;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace DVLD.Tests
@@ -16,17 +11,26 @@ namespace DVLD.Tests
     {
         clsTestType _TestType = null;
         int _LDApplicationID = -1;
+        DataTable _AllTestAppointments = null;
         public frmListTestAppointments(int lDApplicationID, clsTestType.enTestType testType = clsTestType.enTestType.VisionTest)
         {
             InitializeComponent();
             _TestType = clsTestType.Find(testType);
             _LDApplicationID = lDApplicationID;
+
+            //Enhance UI
+            dgvLicenseTestAppointments.AutoGenerateColumns = false;
         }
 
         private void frmListTestAppointments_Load(object sender, EventArgs e)
         {
             _LoadImageAndTitle();
             ctrlDrivingLicenseApplicationInfo1.LoadApplicationInfoByLocalDrivingAppID(_LDApplicationID);
+
+            _AllTestAppointments = clsTestAppointment.GetAllAppointmentWithApplicationIDAndTestType(_LDApplicationID, _TestType.ID);
+            dgvLicenseTestAppointments.DataSource = _AllTestAppointments;
+
+
 
         }
 
