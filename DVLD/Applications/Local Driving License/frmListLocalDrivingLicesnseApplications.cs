@@ -1,4 +1,5 @@
 ﻿using DVLD.Tests;
+using DVLD_Buisness;
 using DVLD_Business;
 using System;
 using System.Collections.Generic;
@@ -162,7 +163,10 @@ namespace DVLD.Applications.Local_Driving_License
 
         private void scheduleVisionTestToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            frmListTestAppointments frm = new frmListTestAppointments();
+
+            frmListTestAppointments frm = new frmListTestAppointments((int)dgvLocalDrivingLicenseApplications.SelectedRows[0]
+                                                                        .Cells["LocalDrivingLicenseApplicationID"].Value
+                                                                        ,clsTestType.enTestType.VisionTest);
             frm.ShowDialog();
         }
 
@@ -179,6 +183,22 @@ namespace DVLD.Applications.Local_Driving_License
             scheduleWrittenTestToolStripMenuItem.Enabled = NumPassedTest == 1;
             scheduleStreetTestToolStripMenuItem.Enabled = NumPassedTest == 2;
 
+        }
+
+        private void scheduleWrittenTestToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmListTestAppointments frm = new frmListTestAppointments((int)dgvLocalDrivingLicenseApplications.SelectedRows[0]
+                                                            .Cells["LocalDrivingLicenseApplicationID"].Value
+                                                            , clsTestType.enTestType.WrittenTest);
+            frm.ShowDialog();
+        }
+
+        private void scheduleStreetTestToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmListTestAppointments frm = new frmListTestAppointments((int)dgvLocalDrivingLicenseApplications.SelectedRows[0]
+                                                            .Cells["LocalDrivingLicenseApplicationID"].Value
+                                                            , clsTestType.enTestType.StreetTest);
+            frm.ShowDialog();
         }
     }
 }
