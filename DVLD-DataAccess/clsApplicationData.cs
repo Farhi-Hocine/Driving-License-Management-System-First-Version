@@ -132,7 +132,7 @@ namespace DVLD_DataAccess
             throw new NotImplementedException();
         }
 
-        public static bool GetApplicationByID(int applicationID, ref DateTime applicationDate,ref DateTime lastStatusDate , ref int applicantPersonID, ref int applicationTypeID, ref byte applicationStatus, ref decimal paidFees, ref int userID)
+        public static bool GetApplicationByID(int applicationID, ref DateTime applicationDate, ref DateTime lastStatusDate, ref int applicantPersonID, ref int applicationTypeID, ref byte applicationStatus, ref decimal paidFees, ref int userID)
         {
             SqlConnection connection = new SqlConnection(DVLD_DataAccess.clsDataAccessSettings.ConnectionString);
 
@@ -204,7 +204,7 @@ namespace DVLD_DataAccess
             {
                 connection.Open();
 
-                 SqlDataReader reader =  cmd.ExecuteReader();
+                SqlDataReader reader = cmd.ExecuteReader();
                 if (reader.Read())
                 {
                     ApplicationID = (int)reader["LocalDrivingLicenseApplicationID"];
@@ -220,6 +220,37 @@ namespace DVLD_DataAccess
             return ApplicationID;
         }
 
-       
+        public static byte GetNumberOfPassedTest(int localLicenseApplicationID)
+        {
+
+            byte Num = 0;
+
+
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string query = @"SELECT count(LDA.LocalDrivingLicenseApplicationID)
+             FROM   LocalDrivingLicenseApplications as LDA INNER JOIN
+             TestAppointments as TA ON LDA.LocalDrivingLicenseApplicationID=@ID and LDA.LocalDrivingLicenseApplicationID = TA.LocalDrivingLicenseApplicationID INNER JOIN
+             Tests as T ON TA.TestAppointmentID = T.TestAppointmentID and T.TestResult =1;";
+
+            SqlCommand cmd = new SqlCommand(query, connection);
+
+            cmd.Parameters.AddWithValue("@ID", localLicenseApplicationID);
+
+            try
+            {
+                connection.Open();
+
+                Num = (byte)cmd.ExecuteScalar();
+
+                connection.Close();
+            }
+            catch (Exception ex)
+            {
+                connection.Close();
+            }
+
+            return Num;
+        }
     }
 }

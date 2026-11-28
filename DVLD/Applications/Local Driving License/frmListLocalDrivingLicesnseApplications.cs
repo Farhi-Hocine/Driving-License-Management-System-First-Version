@@ -170,10 +170,15 @@ namespace DVLD.Applications.Local_Driving_License
         {
             // Check the status of the application
             string ApplicationStatus = (string)dgvLocalDrivingLicenseApplications.SelectedRows[0].Cells["Status"].Value;
-            if ( ApplicationStatus != "New")
-                ScheduleTestsMenue.Enabled = false;
-            else
-                ScheduleTestsMenue.Enabled = true;
+            ScheduleTestsMenue.Enabled = (ApplicationStatus == "New");
+
+
+            // Check Number of Passed Test
+            int NumPassedTest = (int)dgvLocalDrivingLicenseApplications.SelectedRows[0].Cells["PassedTestCount"].Value;
+            scheduleVisionTestToolStripMenuItem.Enabled = NumPassedTest == 0;
+            scheduleWrittenTestToolStripMenuItem.Enabled = NumPassedTest == 1;
+            scheduleStreetTestToolStripMenuItem.Enabled = NumPassedTest == 2;
+
         }
     }
 }

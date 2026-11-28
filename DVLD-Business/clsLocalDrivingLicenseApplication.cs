@@ -165,5 +165,10 @@ namespace DVLD_Business
         {
             return clsLocalDrivingLicenseApplicationData.GetAllLocalDrivingLicenseApplications();
         }
+
+        public byte GetNumberOfPassedTest()
+        {
+            return clsApplicationData.GetNumberOfPassedTest(LocalLicenseApplicationID);
+        }
     }
 }
