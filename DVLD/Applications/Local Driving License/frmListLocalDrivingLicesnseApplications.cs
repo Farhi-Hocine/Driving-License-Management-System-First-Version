@@ -165,5 +165,15 @@ namespace DVLD.Applications.Local_Driving_License
             frmListTestAppointments frm = new frmListTestAppointments();
             frm.ShowDialog();
         }
+
+        private void cmsApplications_Opening(object sender, CancelEventArgs e)
+        {
+            // Check the status of the application
+            string ApplicationStatus = (string)dgvLocalDrivingLicenseApplications.SelectedRows[0].Cells["Status"].Value;
+            if ( ApplicationStatus != "New")
+                ScheduleTestsMenue.Enabled = false;
+            else
+                ScheduleTestsMenue.Enabled = true;
+        }
     }
 }
