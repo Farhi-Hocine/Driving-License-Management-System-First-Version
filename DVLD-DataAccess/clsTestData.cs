@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace DVLD_DataAccess
 {
-    internal class TestData
+    internal class clsTestData
     {
     }
 }
