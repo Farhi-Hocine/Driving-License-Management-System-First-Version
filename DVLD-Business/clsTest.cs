@@ -1,5 +1,6 @@
 ﻿
 using DVLD_DataAccess;
+using System;
 using System.Data;
 
 namespace DVLD_Business
@@ -141,6 +142,32 @@ namespace DVLD_Business
         public static bool DeleteTest(int testID)
         {
             return clsTestData.DeleteTest(testID);
+        }
+
+        public static clsTest FindByTestAppointmentID(int TestAppointmentID)
+        {
+            int testID = -1;
+            bool testResult = false;
+            string notes = null;
+            int createdByUserID = -1;
+
+            if (clsTestData.GetTestInfoByTestAppointmentID(
+                TestAppointmentID,
+                ref testID,
+                ref testResult,
+                ref notes,
+                ref createdByUserID))
+            {
+                return new clsTest(
+                    testID,
+                    TestAppointmentID,
+                    testResult,
+                    notes,
+                    createdByUserID
+                );
+            }
+
+            return null;
         }
     }
 }

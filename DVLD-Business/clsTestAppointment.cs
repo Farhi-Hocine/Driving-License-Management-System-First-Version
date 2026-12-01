@@ -207,5 +207,34 @@ namespace DVLD_Business
         {
             return clsTestAppointmentData.DoesApplicantTookATest(lDApplicationID,  (int)testType);
         }
+
+        /// <summary>
+        /// Get the last testAppointment scheduled in this Local Driving Application according to test type
+        /// </summary>
+        public static clsTestAppointment GetLastScheduledTestAppointment(int lDApplicationID, clsTestType.enTestType testTypeID)
+        {
+            int testAppointmentID = -1;
+            DateTime appointmentDate = DateTime.Now;
+            decimal paidFees = 0;
+            int createdByUserID = -1;
+            bool isLocked = false;
+            int? retakeTestApplicationID = null;
+            if (clsTestAppointmentData.GetLastScheduledTestAppointment(lDApplicationID, (int)testTypeID,
+                ref testAppointmentID,
+                ref appointmentDate,
+                ref paidFees,
+                ref createdByUserID
+                , ref isLocked,
+                ref retakeTestApplicationID))
+            {
+                return new clsTestAppointment(testAppointmentID, testTypeID, lDApplicationID, appointmentDate,
+                    paidFees, createdByUserID, isLocked, retakeTestApplicationID);
+            }
+            else
+                return null;
+
+        } 
+
+
     }
 }

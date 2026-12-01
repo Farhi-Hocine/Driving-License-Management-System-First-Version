@@ -368,5 +368,52 @@ namespace DVLD_DataAccess
             return NumOfTests > 0;
 
         }
+
+        public static bool GetLastScheduledTestAppointment(int lDApplicationID, int testTypeID,ref int testAppointmentID,ref DateTime appointmentDate,
+            ref decimal paidFees,ref int createdByUserID,ref bool isLocked,ref int? retakeTestApplicationID)
+        {
+
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string query = @"select Top 1 * from TestAppointments as TA 
+                                where TA.LocalDrivingLicenseApplicationID =@lDApplicationID and TA.TestTypeID= @testTypeID
+                                order by TA.TestAppointmentID desc;";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@lDApplicationID", lDApplicationID);
+            command.Parameters.AddWithValue("@testTypeID", testTypeID);
+            bool isExist = false;
+            try
+            {
+                connection.Open();
+
+                SqlDataReader reader = command.ExecuteReader();
+                if (reader.Read())
+                {
+                    testAppointmentID = Convert.ToInt32(reader["TestAppointmentID"]);
+                    appointmentDate = (DateTime)reader["AppointmentDate"];
+                    paidFees = (decimal)reader["PaidFees"];
+                    createdByUserID = (int)reader["CreatedByUserID"];
+                    isLocked = (bool)reader["IsLocked"];
+                    retakeTestApplicationID = reader["RetakeTestApplicationID"]==DBNull.Value?null: (int?)reader["RetakeTestApplicationID"];
+
+                    isExist = true;
+                }
+                reader.Close();
+            }
+            catch (Exception ex)
+            {
+                // Console.WriteLine("Error: " + ex.Message);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return isExist;
+
+
+        }
     }
 }

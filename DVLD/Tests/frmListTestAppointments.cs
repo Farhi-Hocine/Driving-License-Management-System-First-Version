@@ -63,8 +63,29 @@ namespace DVLD.Tests
         private void btnAddNewAppointment_Click(object sender, EventArgs e)
         {
             // Add new test appointment
-            frmScheduleTest frm = new frmScheduleTest(_LDApplicationID,_TestType.ID);
-            frm.ShowDialog();
+            clsTestAppointment TestAppointment = clsTestAppointment.GetLastScheduledTestAppointment(_LDApplicationID, _TestType.ID);
+            if (TestAppointment!=null)
+            {
+                if (TestAppointment.IsLocked)
+                {
+                    if(!clsTest.FindByTestAppointmentID(TestAppointment.TestAppointmentID).TestResult)
+                    {
+                        frmScheduleTest frm = new frmScheduleTest(_LDApplicationID, _TestType.ID);
+                        frm.ShowDialog();
+                    }else
+                        MessageBox.Show("This person already passed this test before, you can only retake faild test", "Not Allowed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+                }
+                else
+                    MessageBox.Show("Person Already have an active appointment for this test, You cannot add new appointment", "Not allowed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            else
+            {
+                frmScheduleTest frm = new frmScheduleTest(_LDApplicationID, _TestType.ID);
+                frm.ShowDialog();
+            }
+
+
         }
     }
 }

@@ -247,5 +247,64 @@ namespace DVLD_DataAccess
 
             return rowsAffected > 0;
         }
+
+        // Get Test By Test Appointment ID
+        public static bool GetTestInfoByTestAppointmentID(
+            int testAppointmentID,
+            ref int testID,
+            ref bool testResult,
+            ref string notes,
+            ref int createdByUserID)
+        {
+            bool isFound = false;
+
+            SqlConnection connection =
+                new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string query = @"
+        SELECT *
+        FROM Tests
+        WHERE TestAppointmentID = @TestAppointmentID;";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue(
+                "@TestAppointmentID", testAppointmentID);
+
+            try
+            {
+                connection.Open();
+
+                SqlDataReader reader = command.ExecuteReader();
+
+                if (reader.Read())
+                {
+                    testID = Convert.ToInt32(reader["TestID"]);
+
+                    testResult = Convert.ToBoolean(reader["TestResult"]);
+
+                    notes = reader["Notes"] == DBNull.Value
+                        ? null
+                        : Convert.ToString(reader["Notes"]);
+
+                    createdByUserID =
+                        Convert.ToInt32(reader["CreatedByUserID"]);
+
+                    isFound = true;
+                }
+
+                reader.Close();
+            }
+            catch (Exception ex)
+            {
+                // Console.WriteLine("Error: " + ex.Message);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return isFound;
+        }
     }
 }
