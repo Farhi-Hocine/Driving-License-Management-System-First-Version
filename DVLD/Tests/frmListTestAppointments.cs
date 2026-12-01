@@ -30,8 +30,6 @@ namespace DVLD.Tests
             _AllTestAppointments = clsTestAppointment.GetAllAppointmentWithApplicationIDAndTestType(_LDApplicationID, _TestType.ID);
             dgvLicenseTestAppointments.DataSource = _AllTestAppointments;
 
-
-
         }
 
         private void _LoadImageAndTitle()
@@ -86,6 +84,45 @@ namespace DVLD.Tests
             }
 
 
+        }
+
+        private void cmsApplications_Opening(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+            if (dgvLicenseTestAppointments.RowCount != 0)
+            {
+                if((bool)dgvLicenseTestAppointments.SelectedRows[0].Cells["IsLocked"].Value)
+                {
+                    editToolStripMenuItem.Enabled= false;
+                    takeTestToolStripMenuItem.Enabled= false;
+                }
+                else
+                {
+                    editToolStripMenuItem.Enabled = true;
+                    takeTestToolStripMenuItem.Enabled = true;
+                }
+
+            }
+
+        }
+
+        private void editToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+            if (dgvLicenseTestAppointments.RowCount != 0)
+            {
+                if ((bool)dgvLicenseTestAppointments.SelectedRows[0].Cells["IsLocked"].Value)
+                {
+                    MessageBox.Show("You can not edit this appointment because it is already took .");
+                }
+                else
+                {
+
+                    frmScheduleTest frm = new frmScheduleTest((int)dgvLicenseTestAppointments.SelectedRows[0].Cells["TestAppointmentID"].Value);
+                    frm.ShowDialog();
+
+                }
+
+            }
         }
     }
 }
