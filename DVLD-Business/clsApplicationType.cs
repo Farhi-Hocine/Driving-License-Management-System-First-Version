@@ -9,6 +9,16 @@ namespace DVLD_Buisness
     {
 
         public enum enMode { AddNew = 0, Update = 1 };
+        public enum enTypes
+        {
+            enNewLocalDrivingLicense = 1,
+            enRenewDrivingLicense = 2,
+            enReplacementForLostDrivingLicense = 3,
+            enReplacementForDamagedDrivingLicense = 4,
+            enReleaseDetainedDrivingLicense = 5,
+            enNewInternationalLicense = 6,
+            enRetakeTest = 7
+        }
         public enMode Mode = enMode.AddNew;
 
 

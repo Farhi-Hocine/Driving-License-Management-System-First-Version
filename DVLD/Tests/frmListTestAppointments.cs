@@ -62,7 +62,8 @@ namespace DVLD.Tests
 
         private void btnAddNewAppointment_Click(object sender, EventArgs e)
         {
-            frmScheduleTest frm = new frmScheduleTest();
+            // Add new test appointment
+            frmScheduleTest frm = new frmScheduleTest(_LDApplicationID,_TestType.ID);
             frm.ShowDialog();
         }
     }

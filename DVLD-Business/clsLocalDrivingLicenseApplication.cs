@@ -16,6 +16,15 @@ namespace DVLD_Business
         public int LocalLicenseApplicationID { get;private set; }
         public int LicenseClassID { get; set; }
 
+        public clsLicenseClasses LicenseClassInfo
+        {
+            get
+            {
+                return clsLicenseClasses.Find(LicenseClassID);
+
+            }
+        }
+
         public clsLocalDrivingLicenseApplication()
         {
             LocalLicenseApplicationID = -1;

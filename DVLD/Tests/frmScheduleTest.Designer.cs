@@ -1,4 +1,6 @@
-﻿namespace DVLD.Tests
+﻿using DVLD_Buisness;
+
+namespace DVLD.Tests
 {
     partial class frmScheduleTest
     {
@@ -34,7 +36,7 @@
             // ctrlScheduleTest1
             // 
             this.ctrlScheduleTest1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.ctrlScheduleTest1.Location = new System.Drawing.Point(-1, -2);
+            this.ctrlScheduleTest1.Location = new System.Drawing.Point(6, 4);
             this.ctrlScheduleTest1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.ctrlScheduleTest1.Name = "ctrlScheduleTest1";
             this.ctrlScheduleTest1.Size = new System.Drawing.Size(533, 722);
@@ -53,12 +55,13 @@
             this.Name = "frmScheduleTest";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Schedule Test";
+            this.Load += new System.EventHandler(this.frmScheduleTest_Load);
             this.ResumeLayout(false);
 
         }
 
         #endregion
 
-        private DVLD.Tests.Controls.ctrlScheduleTest ctrlScheduleTest1;
+        private Controls.ctrlScheduleTest ctrlScheduleTest1;
     }
 }
