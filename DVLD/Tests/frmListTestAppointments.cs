@@ -32,6 +32,11 @@ namespace DVLD.Tests
 
         }
 
+        private void _RefreshData()
+        {
+            _AllTestAppointments = clsTestAppointment.GetAllAppointmentWithApplicationIDAndTestType(_LDApplicationID, _TestType.ID);
+            dgvLicenseTestAppointments.DataSource = _AllTestAppointments;
+        }
         private void _LoadImageAndTitle()
         {
             //Choose Image
@@ -70,7 +75,9 @@ namespace DVLD.Tests
                     {
                         frmScheduleTest frm = new frmScheduleTest(_LDApplicationID, _TestType.ID);
                         frm.ShowDialog();
-                    }else
+                        _RefreshData();
+                    }
+                    else
                         MessageBox.Show("This person already passed this test before, you can only retake faild test", "Not Allowed", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
                 }
@@ -81,6 +88,8 @@ namespace DVLD.Tests
             {
                 frmScheduleTest frm = new frmScheduleTest(_LDApplicationID, _TestType.ID);
                 frm.ShowDialog();
+                _RefreshData();
+
             }
 
 

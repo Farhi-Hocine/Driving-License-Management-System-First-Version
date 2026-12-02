@@ -1,4 +1,5 @@
-﻿using DVLD.Properties;
+﻿using DVLD.Globla_Classes;
+using DVLD.Properties;
 using DVLD_Buisness;
 using DVLD_Business;
 using System;
@@ -10,6 +11,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static DVLD_Business.clsApplication;
 
 namespace DVLD.Tests.Controls
 {
@@ -32,6 +34,7 @@ namespace DVLD.Tests.Controls
         public ctrlScheduleTest()
         {
             InitializeComponent();
+
         }
 
         /// <summary>
@@ -39,12 +42,16 @@ namespace DVLD.Tests.Controls
         /// </summary>
         public void LoadTestAppointmentInfo(int LDApplicationID, clsTestType.enTestType TestTypeID)
         {
+
             _Mode = enMode.enAddNew;
             _TestTypeID = TestTypeID;
             _TestType = clsTestType.Find(_TestTypeID);
             _LDApplicationID = LDApplicationID;
             _LDApplication = clsLocalDrivingLicenseApplication.FindByID(_LDApplicationID);
             _IsFirstTest = !clsTestAppointment.DoesApplicantAlreadyTakeATest(LDApplicationID, TestTypeID);
+
+            dtpTestDate.Value = DateTime.Now;
+            dtpTestDate.MinDate = DateTime.Now;
 
             _LoadImageAndTitle();
             _LoadLDApplicationInfo();
@@ -66,6 +73,7 @@ namespace DVLD.Tests.Controls
             _RetakeTestApplication = _TestAppointment.RetakeTestApplicationInfo;
             _IsFirstTest = (_RetakeTestApplication == null);
 
+            dtpTestDate.Value = _TestAppointment.AppointmentDate;
 
             _LoadImageAndTitle();
             _LoadLDApplicationInfo();
@@ -132,5 +140,54 @@ namespace DVLD.Tests.Controls
             }
         }
 
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            if (!_HandleRetakeApplication())
+                return;
+
+            if (_Mode == enMode.enAddNew)
+                _TestAppointment = new clsTestAppointment();
+
+            _TestAppointment.TestTypeID = _TestTypeID;
+            _TestAppointment.LocalDrivingLicenseApplicationID = _LDApplicationID;
+            _TestAppointment.AppointmentDate = dtpTestDate.Value;
+            _TestAppointment.PaidFees = _TestType.Fees;
+            _TestAppointment.CreatedByUserID = clsGlobal.CurrentUser.UserID;
+            _TestAppointment.IsLocked = false;
+            
+            _TestAppointment.RetakeTestApplicationID = _RetakeTestApplication == null ?null:(int?)_RetakeTestApplication.ApplicationID;
+
+            if (_TestAppointment.Save())
+            {
+                _Mode = enMode.enUpdate;
+                MessageBox.Show("Data Saved Successfully.", "Saved", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                if (_RetakeTestApplication!=null)
+                    lblRetakeTestAppID.Text = _RetakeTestApplication.ApplicationID.ToString();
+
+
+            }
+            else
+                MessageBox.Show("Error: Data Is not Saved Successfully.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+        }
+
+        private bool _HandleRetakeApplication()
+        {
+            if (_Mode == enMode.enUpdate  || _IsFirstTest)
+                return true;
+
+            // add new mode
+            _RetakeTestApplication = new clsApplication();
+            _RetakeTestApplication.ApplicationDate = DateTime.Now;
+            _RetakeTestApplication.LastStatusDate = DateTime.Now;
+            _RetakeTestApplication.ApplicantPersonID = _LDApplication.ApplicantPersonID;
+            _RetakeTestApplication.UserID = clsGlobal.CurrentUser.UserID;
+            _RetakeTestApplication.ApplicationTypeID = (int)clsApplicationType.enTypes.enRetakeTest;
+            _RetakeTestApplication.PaidFees = _TestType.Fees;
+
+            return _RetakeTestApplication.Save();
+
+
+        }
     }
 }
