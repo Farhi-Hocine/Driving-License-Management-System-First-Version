@@ -32,7 +32,7 @@ namespace DVLD_Business
 
         public clsLocalDrivingLicenseApplication LDApplicationInfo()
         {
-            return clsLocalDrivingLicenseApplication.FindByApplicationID(LocalDrivingLicenseApplicationID);
+            return clsLocalDrivingLicenseApplication.FindByID(LocalDrivingLicenseApplicationID);
         }
 
 
@@ -205,7 +205,7 @@ namespace DVLD_Business
 
         public static bool DoesApplicantAlreadyTakeATest(int lDApplicationID, clsTestType.enTestType testType)
         {
-            return clsTestAppointmentData.DoesApplicantTookATest(lDApplicationID,  (int)testType);
+            return clsTestAppointmentData.DoesApplicantTookATest(lDApplicationID, (int)testType);
         }
 
         /// <summary>
@@ -233,8 +233,14 @@ namespace DVLD_Business
             else
                 return null;
 
-        } 
+        }
 
-
+        /// <summary>
+        /// change the status IsLocked to true 
+        /// </summary>
+        public bool Lock()
+        {
+            return clsTestAppointmentData.Lock(TestAppointmentID);
+        }
     }
 }

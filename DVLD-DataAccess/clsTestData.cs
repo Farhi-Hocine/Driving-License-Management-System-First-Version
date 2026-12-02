@@ -42,8 +42,12 @@ namespace DVLD_DataAccess
 
             command.Parameters.AddWithValue("@TestAppointmentID", testAppointmentID);
             command.Parameters.AddWithValue("@TestResult", testResult);
-            command.Parameters.AddWithValue("@Notes",
-                (object)notes ?? DBNull.Value);
+
+            if (string.IsNullOrEmpty(notes.Trim()))
+                command.Parameters.AddWithValue("@Notes",DBNull.Value);
+            else
+                command.Parameters.AddWithValue("@Notes", notes);
+
             command.Parameters.AddWithValue("@CreatedByUserID", createdByUserID);
 
             try

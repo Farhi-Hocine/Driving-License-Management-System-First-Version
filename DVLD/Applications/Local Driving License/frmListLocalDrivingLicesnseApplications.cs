@@ -24,6 +24,11 @@ namespace DVLD.Applications.Local_Driving_License
 
 
 
+        void _RefreshData()
+        {
+            _dtAllLocalDrivingLicenseApplications = clsLocalDrivingLicenseApplication.GetAllLocalDrivingLicenseApplications();
+            dgvLocalDrivingLicenseApplications.DataSource = _dtAllLocalDrivingLicenseApplications;
+        }
         private void frmListLocalDrivingLicesnseApplications_Load(object sender, EventArgs e)
         {
             _dtAllLocalDrivingLicenseApplications = clsLocalDrivingLicenseApplication.GetAllLocalDrivingLicenseApplications();
@@ -168,6 +173,7 @@ namespace DVLD.Applications.Local_Driving_License
                                                                         .Cells["LocalDrivingLicenseApplicationID"].Value
                                                                         ,clsTestType.enTestType.VisionTest);
             frm.ShowDialog();
+            _RefreshData();
         }
 
         private void cmsApplications_Opening(object sender, CancelEventArgs e)
@@ -191,6 +197,8 @@ namespace DVLD.Applications.Local_Driving_License
                                                             .Cells["LocalDrivingLicenseApplicationID"].Value
                                                             , clsTestType.enTestType.WrittenTest);
             frm.ShowDialog();
+            _RefreshData();
+
         }
 
         private void scheduleStreetTestToolStripMenuItem_Click(object sender, EventArgs e)
@@ -199,6 +207,7 @@ namespace DVLD.Applications.Local_Driving_License
                                                             .Cells["LocalDrivingLicenseApplicationID"].Value
                                                             , clsTestType.enTestType.StreetTest);
             frm.ShowDialog();
+            _RefreshData();
         }
     }
 }

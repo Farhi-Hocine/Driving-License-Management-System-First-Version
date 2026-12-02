@@ -363,6 +363,7 @@
             this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "ctrlSecheduledTest";
             this.Size = new System.Drawing.Size(583, 577);
+            this.Load += new System.EventHandler(this.ctrlSecheduledTest_Load_1);
             this.gbTestType.ResumeLayout(false);
             this.gbTestType.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).EndInit();

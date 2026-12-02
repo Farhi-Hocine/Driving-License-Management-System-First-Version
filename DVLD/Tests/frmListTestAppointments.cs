@@ -133,5 +133,12 @@ namespace DVLD.Tests
 
             }
         }
+
+        private void takeTestToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmTakeTest frm = new frmTakeTest((int)dgvLicenseTestAppointments.SelectedRows[0].Cells["TestAppointmentID"].Value);
+            frm.ShowDialog();
+            _RefreshData();
+        }
     }
 }

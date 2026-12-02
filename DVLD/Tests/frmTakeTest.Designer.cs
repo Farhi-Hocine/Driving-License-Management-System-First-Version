@@ -39,7 +39,6 @@ namespace DVLD.Tests
             this.btnSave = new System.Windows.Forms.Button();
             this.pictureBox7 = new System.Windows.Forms.PictureBox();
             this.pictureBox4 = new System.Windows.Forms.PictureBox();
-            this.lblUserMessage = new System.Windows.Forms.Label();
             this.ctrlSecheduledTest1 = new DVLD.Tests.Controls.ctrlSecheduledTest();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox7)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).BeginInit();
@@ -49,7 +48,7 @@ namespace DVLD.Tests
             // 
             this.label10.AutoSize = true;
             this.label10.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label10.Location = new System.Drawing.Point(65, 633);
+            this.label10.Location = new System.Drawing.Point(12, 589);
             this.label10.Margin = new System.Windows.Forms.Padding(9, 0, 9, 0);
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(89, 29);
@@ -60,7 +59,7 @@ namespace DVLD.Tests
             // 
             this.label8.AutoSize = true;
             this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label8.Location = new System.Drawing.Point(60, 597);
+            this.label8.Location = new System.Drawing.Point(10, 558);
             this.label8.Margin = new System.Windows.Forms.Padding(9, 0, 9, 0);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(94, 29);
@@ -71,7 +70,7 @@ namespace DVLD.Tests
             // 
             this.rbPass.AutoSize = true;
             this.rbPass.Checked = true;
-            this.rbPass.Location = new System.Drawing.Point(179, 599);
+            this.rbPass.Location = new System.Drawing.Point(129, 560);
             this.rbPass.Name = "rbPass";
             this.rbPass.Size = new System.Drawing.Size(91, 33);
             this.rbPass.TabIndex = 194;
@@ -82,7 +81,7 @@ namespace DVLD.Tests
             // rbFail
             // 
             this.rbFail.AutoSize = true;
-            this.rbFail.Location = new System.Drawing.Point(247, 599);
+            this.rbFail.Location = new System.Drawing.Point(197, 560);
             this.rbFail.Name = "rbFail";
             this.rbFail.Size = new System.Drawing.Size(78, 33);
             this.rbFail.TabIndex = 195;
@@ -91,10 +90,10 @@ namespace DVLD.Tests
             // 
             // txtNotes
             // 
-            this.txtNotes.Location = new System.Drawing.Point(179, 633);
+            this.txtNotes.Location = new System.Drawing.Point(126, 589);
             this.txtNotes.Multiline = true;
             this.txtNotes.Name = "txtNotes";
-            this.txtNotes.Size = new System.Drawing.Size(408, 91);
+            this.txtNotes.Size = new System.Drawing.Size(452, 60);
             this.txtNotes.TabIndex = 196;
             // 
             // btnClose
@@ -103,10 +102,10 @@ namespace DVLD.Tests
             this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.btnClose.Image = global::DVLD.Properties.Resources.Close_32;
             this.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnClose.Location = new System.Drawing.Point(314, 736);
+            this.btnClose.Location = new System.Drawing.Point(261, 660);
             this.btnClose.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnClose.Name = "btnClose";
-            this.btnClose.Size = new System.Drawing.Size(126, 37);
+            this.btnClose.Size = new System.Drawing.Size(139, 37);
             this.btnClose.TabIndex = 198;
             this.btnClose.Text = "Close";
             this.btnClose.UseVisualStyleBackColor = true;
@@ -117,21 +116,22 @@ namespace DVLD.Tests
             this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.btnSave.Image = global::DVLD.Properties.Resources.Save_32;
             this.btnSave.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnSave.Location = new System.Drawing.Point(450, 737);
+            this.btnSave.Location = new System.Drawing.Point(428, 660);
             this.btnSave.Margin = new System.Windows.Forms.Padding(6, 8, 6, 8);
             this.btnSave.Name = "btnSave";
-            this.btnSave.Size = new System.Drawing.Size(137, 36);
+            this.btnSave.Size = new System.Drawing.Size(150, 36);
             this.btnSave.TabIndex = 197;
             this.btnSave.Text = "Save";
             this.btnSave.UseVisualStyleBackColor = true;
+            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
             // 
             // pictureBox7
             // 
             this.pictureBox7.Image = global::DVLD.Properties.Resources.Notes_32;
-            this.pictureBox7.Location = new System.Drawing.Point(131, 633);
+            this.pictureBox7.Location = new System.Drawing.Point(78, 589);
             this.pictureBox7.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.pictureBox7.Name = "pictureBox7";
-            this.pictureBox7.Size = new System.Drawing.Size(31, 26);
+            this.pictureBox7.Size = new System.Drawing.Size(44, 26);
             this.pictureBox7.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox7.TabIndex = 193;
             this.pictureBox7.TabStop = false;
@@ -139,46 +139,31 @@ namespace DVLD.Tests
             // pictureBox4
             // 
             this.pictureBox4.Image = global::DVLD.Properties.Resources.Number_32;
-            this.pictureBox4.Location = new System.Drawing.Point(131, 597);
+            this.pictureBox4.Location = new System.Drawing.Point(81, 558);
             this.pictureBox4.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.pictureBox4.Name = "pictureBox4";
-            this.pictureBox4.Size = new System.Drawing.Size(31, 26);
+            this.pictureBox4.Size = new System.Drawing.Size(44, 26);
             this.pictureBox4.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox4.TabIndex = 190;
             this.pictureBox4.TabStop = false;
-            // 
-            // lblUserMessage
-            // 
-            this.lblUserMessage.AutoSize = true;
-            this.lblUserMessage.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblUserMessage.ForeColor = System.Drawing.Color.Red;
-            this.lblUserMessage.Location = new System.Drawing.Point(308, 601);
-            this.lblUserMessage.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
-            this.lblUserMessage.Name = "lblUserMessage";
-            this.lblUserMessage.Size = new System.Drawing.Size(363, 29);
-            this.lblUserMessage.TabIndex = 199;
-            this.lblUserMessage.Text = "You cannot change the results";
-            this.lblUserMessage.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.lblUserMessage.Visible = false;
             // 
             // ctrlSecheduledTest1
             // 
             this.ctrlSecheduledTest1.BackColor = System.Drawing.Color.White;
             this.ctrlSecheduledTest1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.ctrlSecheduledTest1.Location = new System.Drawing.Point(13, 14);
+            this.ctrlSecheduledTest1.Location = new System.Drawing.Point(-7, -21);
             this.ctrlSecheduledTest1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.ctrlSecheduledTest1.Name = "ctrlSecheduledTest1";
-            this.ctrlSecheduledTest1.Size = new System.Drawing.Size(588, 582);
+            this.ctrlSecheduledTest1.Size = new System.Drawing.Size(574, 582);
             this.ctrlSecheduledTest1.TabIndex = 0;
             // 
             // frmTakeTest
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(14F, 29F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
+            this.AutoSize = true;
             this.AutoValidate = System.Windows.Forms.AutoValidate.EnableAllowFocusChange;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(603, 784);
-            this.Controls.Add(this.lblUserMessage);
+            this.ClientSize = new System.Drawing.Size(603, 718);
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.btnSave);
             this.Controls.Add(this.txtNotes);
@@ -193,7 +178,7 @@ namespace DVLD.Tests
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
             this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "frmTakeTest";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Take Test";
             this.Load += new System.EventHandler(this.frmTakeTest_Load);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox7)).EndInit();
@@ -215,6 +200,5 @@ namespace DVLD.Tests
         private System.Windows.Forms.TextBox txtNotes;
         private System.Windows.Forms.Button btnSave;
         private System.Windows.Forms.Button btnClose;
-        private System.Windows.Forms.Label lblUserMessage;
     }
 }
