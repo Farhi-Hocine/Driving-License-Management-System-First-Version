@@ -232,5 +232,61 @@ namespace DVLD_DataAccess
 
             return rowsAffected > 0;
         }
+
+
+        // Get Driver By PersonID
+        public static bool GetDriverInfoByPersonID(
+            int personID,
+            ref int driverID,
+            ref int createdByUserID,
+            ref DateTime createdDate)
+        {
+            bool isFound = false;
+
+            SqlConnection connection =
+                new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string query = @"
+        SELECT *
+        FROM Drivers
+        WHERE PersonID = @PersonID;";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@PersonID", personID);
+
+            try
+            {
+                connection.Open();
+
+                SqlDataReader reader = command.ExecuteReader();
+
+                if (reader.Read())
+                {
+                    driverID = Convert.ToInt32(reader["DriverID"]);
+
+                    createdByUserID =
+                        Convert.ToInt32(reader["CreatedByUserID"]);
+
+                    createdDate =
+                        Convert.ToDateTime(reader["CreatedDate"]);
+
+                    isFound = true;
+                }
+
+                reader.Close();
+            }
+            catch (Exception ex)
+            {
+                // Console.WriteLine("Error: " + ex.Message);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return isFound;
+        }
+
     }
 }

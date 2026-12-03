@@ -323,5 +323,84 @@ namespace DVLD_DataAccess
 
             return rowsAffected > 0;
         }
+
+
+        // Get License By ApplicationID
+        public static bool GetLicenseInfoByApplicationID(
+            int applicationID,
+            ref int licenseID,
+            ref int driverID,
+            ref int licenseClass,
+            ref DateTime issueDate,
+            ref DateTime expirationDate,
+            ref string notes,
+            ref decimal paidFees,
+            ref bool isActive,
+            ref byte issueReason,
+            ref int? createdByUserID)
+        {
+            bool isFound = false;
+
+            SqlConnection connection =
+                new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string query = @"
+        SELECT *
+        FROM Licenses
+        WHERE ApplicationID = @ApplicationID;";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@ApplicationID", applicationID);
+
+            try
+            {
+                connection.Open();
+
+                SqlDataReader reader = command.ExecuteReader();
+
+                if (reader.Read())
+                {
+                    licenseID = Convert.ToInt32(reader["LicenseID"]);
+
+                    driverID = Convert.ToInt32(reader["DriverID"]);
+
+                    licenseClass = Convert.ToInt32(reader["LicenseClass"]);
+
+                    issueDate = Convert.ToDateTime(reader["IssueDate"]);
+
+                    expirationDate = Convert.ToDateTime(reader["ExpirationDate"]);
+
+                    notes = reader["Notes"] == DBNull.Value
+                        ? null
+                        : Convert.ToString(reader["Notes"]);
+
+                    paidFees = Convert.ToDecimal(reader["PaidFees"]);
+
+                    isActive = Convert.ToBoolean(reader["IsActive"]);
+
+                    issueReason = Convert.ToByte(reader["IssueReason"]);
+
+                    createdByUserID = reader["CreatedByUserID"] == DBNull.Value
+                        ? (int?)null
+                        : Convert.ToInt32(reader["CreatedByUserID"]);
+
+                    isFound = true;
+                }
+
+                reader.Close();
+            }
+            catch (Exception ex)
+            {
+                // Console.WriteLine("Error: " + ex.Message);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return isFound;
+        }
+
     }
 }

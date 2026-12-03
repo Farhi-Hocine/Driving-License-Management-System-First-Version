@@ -171,7 +171,7 @@ namespace DVLD.Applications.Local_Driving_License
 
             frmListTestAppointments frm = new frmListTestAppointments((int)dgvLocalDrivingLicenseApplications.SelectedRows[0]
                                                                         .Cells["LocalDrivingLicenseApplicationID"].Value
-                                                                        ,clsTestType.enTestType.VisionTest);
+                                                                        , clsTestType.enTestType.VisionTest);
             frm.ShowDialog();
             _RefreshData();
         }
@@ -180,14 +180,26 @@ namespace DVLD.Applications.Local_Driving_License
         {
             // Check the status of the application
             string ApplicationStatus = (string)dgvLocalDrivingLicenseApplications.SelectedRows[0].Cells["Status"].Value;
-            ScheduleTestsMenue.Enabled = (ApplicationStatus == "New");
+            int NumPassedTest = (int)dgvLocalDrivingLicenseApplications.SelectedRows[0].Cells["PassedTestCount"].Value;
+
+
+            ScheduleTestsMenue.Enabled = (ApplicationStatus == "New" && NumPassedTest < 3);
 
 
             // Check Number of Passed Test
-            int NumPassedTest = (int)dgvLocalDrivingLicenseApplications.SelectedRows[0].Cells["PassedTestCount"].Value;
             scheduleVisionTestToolStripMenuItem.Enabled = NumPassedTest == 0;
             scheduleWrittenTestToolStripMenuItem.Enabled = NumPassedTest == 1;
             scheduleStreetTestToolStripMenuItem.Enabled = NumPassedTest == 2;
+
+            clsLocalDrivingLicenseApplication localDrivingLicenseApplication =
+                clsLocalDrivingLicenseApplication.FindByID((int)dgvLocalDrivingLicenseApplications.SelectedRows[0].Cells[0].Value);
+
+            bool HasLicense = localDrivingLicenseApplication.IsLicenseIssued();
+            issueDrivingLicenseFirstTimeToolStripMenuItem.Enabled = NumPassedTest == 3 && !HasLicense;
+
+            showLicenseToolStripMenuItem.Enabled = HasLicense;
+            showPersonLicenseHistoryToolStripMenuItem.Enabled = HasLicense;
+            
 
         }
 
@@ -208,6 +220,17 @@ namespace DVLD.Applications.Local_Driving_License
                                                             , clsTestType.enTestType.StreetTest);
             frm.ShowDialog();
             _RefreshData();
+        }
+
+        private void issueDrivingLicenseFirstTimeToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            clsLocalDrivingLicenseApplication LDApplication = clsLocalDrivingLicenseApplication.FindByID((int)dgvLocalDrivingLicenseApplications.SelectedRows[0].Cells[0].Value);
+
+            if (LDApplication != null)
+            {
+                
+
+            }
         }
     }
 }

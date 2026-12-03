@@ -67,6 +67,12 @@ namespace DVLD_Business
             }
         }
 
+        public clsLicense LicenseInfo
+        {
+            get { return _GetLicenseByApplicationID(); } 
+        }
+
+      
 
         // Default Constructor
         public clsApplication()
@@ -252,5 +258,16 @@ namespace DVLD_Business
         {
             return clsApplicationData.DoesApplicantHaveActiveApplOfSameClass(PersonID, ApplicationClassID);
         }
+
+        private clsLicense _GetLicenseByApplicationID()
+        {
+            return clsLicense.FindByApplicationID(ApplicationID);
+        }
+
+        public bool IsLicenseIssued()
+        {
+            return _GetLicenseByApplicationID() != null;
+        }
+
     }
 }

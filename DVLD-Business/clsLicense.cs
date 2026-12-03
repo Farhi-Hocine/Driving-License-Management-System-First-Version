@@ -195,5 +195,52 @@ namespace DVLD_Business
         {
             return clsLicenseData.DeleteLicense(licenseID);
         }
+
+
+        // Find License By ApplicationID
+        public static clsLicense FindByApplicationID(int applicationID)
+        {
+            int licenseID = -1;
+            int driverID = -1;
+            int licenseClass = -1;
+            DateTime issueDate = DateTime.Now;
+            DateTime expirationDate = DateTime.Now;
+            string notes = null;
+            decimal paidFees = 0;
+            bool isActive = false;
+            byte issueReason = 0;
+            int? createdByUserID = null;
+
+            if (clsLicenseData.GetLicenseInfoByApplicationID(
+                applicationID,
+                ref licenseID,
+                ref driverID,
+                ref licenseClass,
+                ref issueDate,
+                ref expirationDate,
+                ref notes,
+                ref paidFees,
+                ref isActive,
+                ref issueReason,
+                ref createdByUserID))
+            {
+                return new clsLicense(
+                    licenseID,
+                    applicationID,
+                    driverID,
+                    licenseClass,
+                    issueDate,
+                    expirationDate,
+                    notes,
+                    paidFees,
+                    isActive,
+                    issueReason,
+                    createdByUserID
+                );
+            }
+
+            return null;
+        }
+
     }
 }

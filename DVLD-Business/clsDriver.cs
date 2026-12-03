@@ -132,5 +132,30 @@ namespace DVLD_Business
         {
             return clsDriverData.DeleteDriver(driverID);
         }
+
+        // Find Driver By PersonID
+        public static clsDriver FindByPersonID(int personID)
+        {
+            int driverID = -1;
+            int createdByUserID = -1;
+            DateTime createdDate = DateTime.Now;
+
+            if (clsDriverData.GetDriverInfoByPersonID(
+                personID,
+                ref driverID,
+                ref createdByUserID,
+                ref createdDate))
+            {
+                return new clsDriver(
+                    driverID,
+                    personID,
+                    createdByUserID,
+                    createdDate
+                );
+            }
+
+            return null;
+        }
+
     }
 }
