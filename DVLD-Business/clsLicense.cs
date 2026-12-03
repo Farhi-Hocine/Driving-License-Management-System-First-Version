@@ -10,6 +10,8 @@ namespace DVLD_Business
         public enum enMode { AddNew = 0, Update = 1 };
 
         private enMode _Mode = enMode.AddNew;
+        public enum enIssueReason { FirstTime = 1, Renew = 2, DamagedReplacement = 3, LostReplacement = 4 };
+
 
         public int LicenseID { get; set; }
         public int ApplicationID { get; set; }
@@ -20,8 +22,33 @@ namespace DVLD_Business
         public string Notes { get; set; }
         public decimal PaidFees { get; set; }
         public bool IsActive { get; set; }
-        public byte IssueReason { get; set; }
+        public enIssueReason IssueReason { get; set; }
         public int? CreatedByUserID { get; set; }
+
+        public clsDriver DriverInfo { get; }
+        public string IssueReasonText
+        {
+            get
+            {
+
+                switch (IssueReason)
+                {
+                    case enIssueReason.FirstTime:
+                        return "First Time";
+                    case enIssueReason.Renew:
+                        return "Renew";
+                    case enIssueReason.DamagedReplacement:
+                        return "Replacement for Damaged";
+                    case enIssueReason.LostReplacement:
+                        return "Replacement for Lost";
+                    default:
+                        return "First Time";
+                }
+
+            }
+         }
+
+        public clsLicenseClasses LicenseClassInfo { get; }
 
 
         // Default Constructor
@@ -38,6 +65,8 @@ namespace DVLD_Business
             IsActive = true;
             IssueReason = 0;
             CreatedByUserID = null;
+            DriverInfo = null;
+            LicenseClassInfo = null;
 
             _Mode = enMode.AddNew;
         }
@@ -54,7 +83,7 @@ namespace DVLD_Business
             string notes,
             decimal paidFees,
             bool isActive,
-            byte issueReason,
+            enIssueReason issueReason,
             int? createdByUserID)
         {
             LicenseID = licenseID;
@@ -68,6 +97,9 @@ namespace DVLD_Business
             IsActive = isActive;
             IssueReason = issueReason;
             CreatedByUserID = createdByUserID;
+
+            DriverInfo = clsDriver.Find(DriverID);
+            LicenseClassInfo= clsLicenseClasses.Find(LicenseClass); ;
 
             _Mode = enMode.Update;
         }
@@ -110,7 +142,7 @@ namespace DVLD_Business
                 Notes,
                 PaidFees,
                 IsActive,
-                IssueReason,
+                (byte)IssueReason,
                 CreatedByUserID
             );
 
@@ -131,7 +163,7 @@ namespace DVLD_Business
                 Notes,
                 PaidFees,
                 IsActive,
-                IssueReason,
+                (byte)IssueReason,
                 CreatedByUserID
             );
         }
@@ -174,7 +206,7 @@ namespace DVLD_Business
                     notes,
                     paidFees,
                     isActive,
-                    issueReason,
+                    (enIssueReason)issueReason,
                     createdByUserID
                 );
             }
@@ -234,7 +266,7 @@ namespace DVLD_Business
                     notes,
                     paidFees,
                     isActive,
-                    issueReason,
+                    (enIssueReason)issueReason,
                     createdByUserID
                 );
             }

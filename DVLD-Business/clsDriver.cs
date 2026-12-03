@@ -1,4 +1,5 @@
 ﻿
+using DVLD_Business.People;
 using DVLD_DataAccess;
 using System;
 using System.Data;
@@ -16,6 +17,8 @@ namespace DVLD_Business
         public int CreatedByUserID { get; set; }
         public DateTime CreatedDate { get; set; }
 
+        public clsPerson PersonInfo { get; set; }
+
 
         // Default Constructor
         public clsDriver()
@@ -24,6 +27,7 @@ namespace DVLD_Business
             PersonID = -1;
             CreatedByUserID = -1;
             CreatedDate = DateTime.Now;
+            PersonInfo = null;
 
             _Mode = enMode.AddNew;
         }
@@ -40,6 +44,7 @@ namespace DVLD_Business
             PersonID = personID;
             CreatedByUserID = createdByUserID;
             CreatedDate = createdDate;
+            PersonInfo = clsPerson.Find(PersonID);
 
             _Mode = enMode.Update;
         }
