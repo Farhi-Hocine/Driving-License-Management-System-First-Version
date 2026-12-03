@@ -1,4 +1,5 @@
-﻿using DVLD.Tests;
+﻿using DVLD.Licenses.Local_Licenses;
+using DVLD.Tests;
 using DVLD_Buisness;
 using DVLD_Business;
 using System;
@@ -231,6 +232,14 @@ namespace DVLD.Applications.Local_Driving_License
                 
 
             }
+        }
+
+        private void showLicenseToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            clsLocalDrivingLicenseApplication LDApplication = clsLocalDrivingLicenseApplication.FindByID((int)dgvLocalDrivingLicenseApplications.SelectedRows[0].Cells[0].Value);
+
+            frmShowLicenseInfo frm = new frmShowLicenseInfo(LDApplication.LicenseInfo.LicenseID);
+            frm.ShowDialog();
         }
     }
 }
