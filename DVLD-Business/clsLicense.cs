@@ -1,6 +1,7 @@
 ﻿
 using DVLD_DataAccess;
 using System;
+using System.ComponentModel;
 using System.Data;
 
 namespace DVLD_Business
@@ -11,6 +12,7 @@ namespace DVLD_Business
 
         private enMode _Mode = enMode.AddNew;
         public enum enIssueReason { FirstTime = 1, Renew = 2, DamagedReplacement = 3, LostReplacement = 4 };
+
 
 
         public int LicenseID { get; set; }
@@ -46,7 +48,7 @@ namespace DVLD_Business
                 }
 
             }
-         }
+        }
 
         public clsLicenseClasses LicenseClassInfo { get; }
 
@@ -99,7 +101,7 @@ namespace DVLD_Business
             CreatedByUserID = createdByUserID;
 
             DriverInfo = clsDriver.Find(DriverID);
-            LicenseClassInfo= clsLicenseClasses.Find(LicenseClass); ;
+            LicenseClassInfo = clsLicenseClasses.Find(LicenseClass); ;
 
             _Mode = enMode.Update;
         }
@@ -274,5 +276,54 @@ namespace DVLD_Business
             return null;
         }
 
+        public bool IssueLicense(int LDApplicationID,int UserID, string note)
+        {
+            if (_Mode == enMode.Update)
+                return false;
+
+            clsLocalDrivingLicenseApplication _LocalDrivingLicenseApplication = clsLocalDrivingLicenseApplication.FindByID(LDApplicationID);
+
+            ApplicationID = _LocalDrivingLicenseApplication.ApplicationID;
+            LicenseClass = _LocalDrivingLicenseApplication.LicenseClassID;
+            IssueDate = DateTime.Now;
+            ExpirationDate = DateTime.Now.AddYears(_LocalDrivingLicenseApplication.LicenseClassInfo.DefaultValidityLength);
+            Notes = note;
+            PaidFees = _LocalDrivingLicenseApplication.PaidFees;
+            IsActive = true;
+            IssueReason = clsLicense.enIssueReason.FirstTime;
+            CreatedByUserID = UserID;
+
+
+            if (!clsDriver.IsThisPersonADriver(_LocalDrivingLicenseApplication.ApplicantPersonID))
+            {
+                // Add New Driver
+                clsDriver NewDriver = new clsDriver();
+                NewDriver.PersonID = _LocalDrivingLicenseApplication.ApplicantPersonID;
+                NewDriver.CreatedByUserID = UserID;
+                NewDriver.CreatedDate = DateTime.Now;
+                if (NewDriver.Save())
+                {
+                    DriverID = NewDriver.DriverID;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+            else
+            {
+                DriverID = clsDriver.FindByPersonID(_LocalDrivingLicenseApplication.ApplicantPersonID).DriverID;
+            }
+
+            if (!this.Save())
+                return false;
+
+            // Change the status of the application
+            _LocalDrivingLicenseApplication.ApplicationStatus = clsApplication.enApplicationStatus.Completed;
+            _LocalDrivingLicenseApplication.Save();
+            return true;
+
+
+        }
     }
 }

@@ -229,7 +229,12 @@ namespace DVLD.Applications.Local_Driving_License
 
             if (LDApplication != null)
             {
-                
+                if (LDApplication.CanIssueLicense())
+                {
+                    frmIssueDriverLicenseFirstTime frm = new frmIssueDriverLicenseFirstTime(LDApplication.LocalLicenseApplicationID);
+                    frm.ShowDialog();
+                    _RefreshData();
+                }
 
             }
         }

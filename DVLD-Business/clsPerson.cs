@@ -24,6 +24,7 @@ namespace DVLD_Business.People
         public int CountryID { set; get; }
         public clsCountry CountryInfo;
 
+
         public string FullName
         {
             get { return FirstName + " " + SecondName + " " + ThirdName + " " + LastName; }

@@ -241,7 +241,7 @@ namespace DVLD_DataAccess
             {
                 connection.Open();
 
-                Num = (byte)cmd.ExecuteScalar();
+                Num = Convert.ToByte(cmd.ExecuteScalar());
 
                 connection.Close();
             }

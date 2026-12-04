@@ -61,15 +61,24 @@ namespace DVLD.Applications.Local_Driving_License
 
         private void _FillLocalDrivingLicenseApplicationInfo()
         {
-            //_LicenseID = _LocalDrivingLicenseApplication.GetActiveLicenseID();
+            clsLicense License = _LocalDrivingLicenseApplication.LicenseInfo;
 
-            ////incase there is license enable the show link.
-            //llShowLicenceInfo.Enabled = (_LicenseID != -1);
+            if (License != null)
+            {
+                _LicenseID = License.LicenseID;
+                llShowLicenceInfo.Enabled = true;
+            }
+            else
+            {
+                llShowLicenceInfo.Enabled = false;
+
+            }
+
 
 
             lblLocalDrivingLicenseApplicationID.Text = _LocalDrivingLicenseApplication.LocalLicenseApplicationID.ToString();
             lblAppliedFor.Text = clsLicenseClasses.Find(_LocalDrivingLicenseApplication.LicenseClassID).ClassName;
-            //lblPassedTests.Text = _LocalDrivingLicenseApplication.GetPassedTestCount().ToString() + "/3";
+            lblPassedTests.Text = _LocalDrivingLicenseApplication.GetNumberOfPassedTest().ToString() + "/3";
             ctrlApplicationBasicInfo1.LoadApplicationInfo(_LocalDrivingLicenseApplication.ApplicationID);
 
         }

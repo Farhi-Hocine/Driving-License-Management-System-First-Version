@@ -162,5 +162,10 @@ namespace DVLD_Business
             return null;
         }
 
+        public static bool IsThisPersonADriver(int PersonID)
+        {
+            return FindByPersonID(PersonID) != null;
+        }
+
     }
 }

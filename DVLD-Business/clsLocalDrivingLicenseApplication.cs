@@ -179,5 +179,10 @@ namespace DVLD_Business
         {
             return clsApplicationData.GetNumberOfPassedTest(LocalLicenseApplicationID);
         }
+
+        public bool CanIssueLicense()
+        {
+            return GetNumberOfPassedTest() == 3 && base.ApplicationStatus == enApplicationStatus.New;
+        }
     }
 }
